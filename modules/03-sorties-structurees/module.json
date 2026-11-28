@@ -1,0 +1,20 @@
+{
+  "id": "03",
+  "kind": "module",
+  "title": "Sorties structurées : obtenir du JSON fiable",
+  "summary": "Quand la réponse de Claude est lue par un programme, « réponds en JSON » ne suffit pas. Sorties structurées, JSON Schema, Zod et Pydantic comme source unique, stop_reason, validation métier et outils stricts.",
+  "duration": "2 h",
+  "objectives": [
+    "Expliquer pourquoi une consigne « réponds en JSON » ne garantit pas un résultat exploitable",
+    "Écrire un schéma de sortie avec Zod ou Pydantic et l'envoyer avec output_config.format",
+    "Connaître ce que JSON Schema permet dans une sortie structurée (enum, required, additionalProperties) et ce qu'il ne permet pas",
+    "Traiter stop_reason avant de lire le JSON : refus, troncature, réponse complète",
+    "Valider côté client les contraintes et les règles métier que le schéma ne garantit pas",
+    "Choisir entre sortie structurée et outil strict, et remplacer l'ancien tool_choice forcé"
+  ],
+  "exercise": {
+    "dir": "03-trieur-inbox",
+    "title": "Trieur de boîte mail",
+    "pitch": "Un programme qui trie les mails du service client de Cordée en fiches JSON (catégorie, urgence, langue, résumé, actions) et signale les urgences."
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+.env
+.progress/
+dist/
+__pycache__/
+*.pyc
+exercises/*/out/
+.idea/

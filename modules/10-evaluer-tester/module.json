@@ -1,0 +1,20 @@
+{
+  "id": "10",
+  "kind": "module",
+  "title": "Évaluer et tester : savoir si ton service marche",
+  "summary": "Deux étages pour savoir si un service IA marche : des tests déterministes sans LLM, grâce à un faux serveur (la technique de cette plateforme), et des évaluations de la qualité avec un jeu de données, des métriques et un LLM-juge. Régressions, seuil bloquant en CI, comparaison de modèles, coût et variance.",
+  "duration": "3 h",
+  "objectives": [
+    "Tester un programme qui appelle Claude sans dépendre du modèle, avec un faux serveur et ANTHROPIC_BASE_URL",
+    "Construire un jeu d'évaluation équilibré, avec des cas difficiles et une vérité terrain fiable",
+    "Choisir le correcteur adapté : exact, programmatique ou LLM-juge (grille, sortie structurée, biais, calibration)",
+    "Calculer l'exactitude, la précision et le rappel par classe et la matrice de confusion",
+    "Bloquer une régression en CI avec un seuil, en séparant les pannes des mauvaises réponses",
+    "Comparer deux prompts ou deux modèles en tenant compte du coût et de la variance"
+  ],
+  "exercise": {
+    "dir": "10-banc-d-essai",
+    "title": "Banc d'essai du trieur",
+    "pitch": "Un banc d'évaluation qui mesure le trieur de mails de Cordée sur un jeu étiqueté : métriques exactes, résumés notés par un LLM-juge, rapport et seuil bloquant pour la CI."
+  }
+}

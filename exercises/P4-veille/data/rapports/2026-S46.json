@@ -1,0 +1,123 @@
+{
+  "semaine": "2026-S46",
+  "genere_le": "2026-11-16T07:03:41+01:00",
+  "periode": {
+    "du": "2026-11-09",
+    "au": "2026-11-15"
+  },
+  "faits": [
+    {
+      "id": "f-2026S46-01",
+      "sujet": "dahu",
+      "type": "produit",
+      "titre": "Dahu Équipement lance une marque propre de baudriers, « Dahu Pro »",
+      "resume": "Trois baudriers à marque propre, de 59 € à 79 €, positionnés face à nos Salève (59,90 €) et Grand Roc (89 €).",
+      "importance": "moyenne",
+      "date_fait": "2026-11-12",
+      "sources": [
+        {
+          "url": "https://dahu-equipement.example/marque/dahu-pro",
+          "titre": "Baudriers Dahu Pro : notre marque propre | Dahu Équipement",
+          "extrait": "Découvrez Dahu Pro, nos baudriers conçus à Grenoble, de 59 € à 79 €."
+        }
+      ],
+      "empreinte": "dahu|produit|baudriers-dahu-pro"
+    },
+    {
+      "id": "f-2026S46-02",
+      "sujet": "cairn",
+      "type": "service",
+      "titre": "Cairn & Crampon loue des packs alpinisme à Chamonix",
+      "resume": "Pack crampons, piolet et baudrier à 35 € par jour, en concurrence directe avec notre location de Chamonix.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-10",
+      "sources": [
+        {
+          "url": "https://cairn-crampon.example/chamonix/location",
+          "titre": "Location de packs alpinisme à Chamonix | Cairn & Crampon",
+          "extrait": "Pack alpinisme complet : 35 € la journée, 150 € la semaine."
+        }
+      ],
+      "empreinte": "cairn|service|location-packs-chamonix"
+    },
+    {
+      "id": "f-2026S46-03",
+      "sujet": "vire-vertical",
+      "type": "partenariat",
+      "titre": "Vire-Vertical s'associe à un réseau de 14 salles de bloc",
+      "resume": "Remise de 15 % pour les abonnés du réseau sur toute la gamme Vire-Vertical.",
+      "importance": "basse",
+      "date_fait": "2026-11-11",
+      "sources": [
+        {
+          "url": "https://vire-vertical.example/blog/partenariat-salles",
+          "titre": "Vire-Vertical x 14 salles de bloc",
+          "extrait": "Abonnés du réseau : -15 % sur toute la gamme."
+        }
+      ],
+      "empreinte": "vire-vertical|partenariat|reseau-salles-bloc"
+    },
+    {
+      "id": "f-2026S46-04",
+      "sujet": "rocher-gris",
+      "type": "prix",
+      "titre": "Les Ateliers du Rocher Gris passent le ressemelage de chaussons à 42 €",
+      "resume": "Contre 45 € dans notre atelier d'Annecy.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-09",
+      "sources": [
+        {
+          "url": "https://rocher-gris.example/tarifs",
+          "titre": "Tarifs de l'atelier | Les Ateliers du Rocher Gris",
+          "extrait": "Ressemelage de chaussons : 42 € (délai 2 semaines)."
+        }
+      ],
+      "empreinte": "rocher-gris|prix|ressemelage-chaussons"
+    },
+    {
+      "id": "f-2026S46-05",
+      "sujet": "seconde-main",
+      "type": "tendance",
+      "titre": "La seconde main pèse 11 % des ventes outdoor en volume",
+      "resume": "Baromètre trimestriel de l'Observatoire de l'outdoor (2e trimestre 2026).",
+      "importance": "basse",
+      "date_fait": "2026-11-13",
+      "sources": [
+        {
+          "url": "https://observatoire-outdoor.example/barometre-2026-t2",
+          "titre": "Baromètre de l'outdoor, 2e trimestre 2026",
+          "extrait": "La seconde main atteint 11 % des ventes en volume."
+        }
+      ],
+      "empreinte": "seconde-main|tendance|barometre-part-seconde-main"
+    },
+    {
+      "id": "f-2026S46-06",
+      "sujet": "prix-epi",
+      "type": "prix",
+      "titre": "Corde à simple 9,8 mm 60 m : prix médian de 165 €",
+      "resume": "Relevé sur 9 sites ; notre Arête 60 m est à 169 €.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-14",
+      "sources": [
+        {
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "titre": "Cordes à simple 60 m : les prix",
+          "extrait": "Prix médian relevé sur 9 sites : 165 €."
+        }
+      ],
+      "empreinte": "prix-epi|prix|corde-simple-98-60m"
+    }
+  ],
+  "sans_nouvelle": [
+    "bivouac-express",
+    "reglementation"
+  ],
+  "non_couverts": [],
+  "cout": {
+    "usd": 1.12,
+    "recherches": 24,
+    "input_tokens": 168400,
+    "output_tokens": 14950
+  }
+}

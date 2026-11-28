@@ -1,0 +1,134 @@
+[
+  {
+    "ticket_id": "TCK-0412",
+    "created_at": "2026-11-18T09:40:00+01:00",
+    "created_by": "conseiller:claire.montet",
+    "customer_id": "CLI-007",
+    "order_id": "CMD-2107",
+    "categorie": "commande",
+    "priorite": "normale",
+    "statut": "resolu",
+    "sujet": "Annulation CMD-2107 pour rupture fournisseur",
+    "description": "Tente Refuge 2 places en rupture chez le fournisseur. Commande annulée, remboursement intégral de 289,00 € émis, code CORDEE-DESOLE-2107 envoyé.",
+    "assigne_a": "service-client",
+    "historique": [
+      { "at": "2026-11-18T09:40:00+01:00", "par": "conseiller:claire.montet", "action": "création" },
+      { "at": "2026-11-18T11:02:00+01:00", "par": "compta:julie.roche", "action": "remboursement émis, ticket résolu" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0415",
+    "created_at": "2026-11-20T14:15:00+01:00",
+    "created_by": "conseiller:yanis.belkacem",
+    "customer_id": "CLI-011",
+    "order_id": "CMD-2111",
+    "categorie": "remboursement",
+    "priorite": "basse",
+    "statut": "ferme",
+    "sujet": "Question sur délai de remboursement CMD-2111",
+    "description": "La cliente demandait le délai de remboursement après annulation. Réponse envoyée : 3 à 5 jours ouvrés après émission le 2026-11-10.",
+    "assigne_a": "service-client",
+    "historique": [
+      { "at": "2026-11-20T14:15:00+01:00", "par": "conseiller:yanis.belkacem", "action": "création et réponse" },
+      { "at": "2026-11-20T14:16:00+01:00", "par": "conseiller:yanis.belkacem", "action": "fermeture" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0418",
+    "created_at": "2026-11-23T10:05:00+01:00",
+    "created_by": "systeme:suivi-transporteurs",
+    "customer_id": "CLI-002",
+    "order_id": "CMD-2102",
+    "categorie": "livraison",
+    "priorite": "normale",
+    "statut": "en_cours",
+    "sujet": "Colis TSF-7704512 bloqué à Chambéry",
+    "description": "Alerte automatique : aucun mouvement depuis 48 h sur TSF-7704512. TransSavoie Fret confirme une panne du convoyeur de tri à Chambéry. Livraison reportée au 2026-12-01.",
+    "assigne_a": "logistique",
+    "historique": [
+      { "at": "2026-11-23T10:05:00+01:00", "par": "systeme:suivi-transporteurs", "action": "création" },
+      { "at": "2026-11-23T15:30:00+01:00", "par": "logistique:marc.dumas", "action": "transporteur contacté, nouvelle date 2026-12-01" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0419",
+    "created_at": "2026-11-25T08:20:00+01:00",
+    "created_by": "systeme:suivi-transporteurs",
+    "customer_id": "CLI-004",
+    "order_id": "CMD-2104",
+    "categorie": "livraison",
+    "priorite": "normale",
+    "statut": "ouvert",
+    "sujet": "Adresse incomplète CA-48233490",
+    "description": "Colis Alpins signale une adresse incomplète (numéro de bâtiment manquant). Colis retenu à Grenoble-Sud jusqu'au 2026-12-02. En attente du client.",
+    "assigne_a": "service-client",
+    "historique": [
+      { "at": "2026-11-25T08:20:00+01:00", "par": "systeme:suivi-transporteurs", "action": "création" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0420",
+    "created_at": "2026-11-26T16:45:00+01:00",
+    "created_by": "boutique:chamonix",
+    "customer_id": null,
+    "order_id": null,
+    "categorie": "produit",
+    "priorite": "basse",
+    "statut": "ouvert",
+    "sujet": "Étiquette de prix erronée sur COR-102 en boutique",
+    "description": "Le prix affiché en rayon pour la corde Arête 70 m est 179 € au lieu de 189 €. Étiquettes à réimprimer.",
+    "assigne_a": "boutiques",
+    "historique": [
+      { "at": "2026-11-26T16:45:00+01:00", "par": "boutique:chamonix", "action": "création" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0421",
+    "created_at": "2026-11-27T11:10:00+01:00",
+    "created_by": "entrepot:seynod",
+    "customer_id": "CLI-016",
+    "order_id": "CMD-2117",
+    "categorie": "commande",
+    "priorite": "haute",
+    "statut": "ouvert",
+    "sujet": "Envoi partiel CMD-2117 non signalé à la cliente",
+    "description": "Le pantalon VET-104 est en réapprovisionnement, envoi séparé prévu le 2026-12-02. Le mail d'information automatique n'est pas parti (modèle de mail désactivé par erreur). Prévenir la cliente.",
+    "assigne_a": "service-client",
+    "historique": [
+      { "at": "2026-11-27T11:10:00+01:00", "par": "entrepot:seynod", "action": "création" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0422",
+    "created_at": "2026-11-27T17:30:00+01:00",
+    "created_by": "conseiller:claire.montet",
+    "customer_id": null,
+    "order_id": null,
+    "categorie": "produit",
+    "priorite": "normale",
+    "statut": "en_cours",
+    "sujet": "Fiche produit BAU-104 : tailles absentes du stock",
+    "description": "Les stocks ne distinguent pas les tailles des baudriers enfants (XS, S, M). Demande d'évolution du back-office. En attendant, vérifier les tailles par téléphone avec l'entrepôt.",
+    "assigne_a": "informatique",
+    "historique": [
+      { "at": "2026-11-27T17:30:00+01:00", "par": "conseiller:claire.montet", "action": "création" },
+      { "at": "2026-11-28T08:50:00+01:00", "par": "informatique:samir.ait", "action": "pris en charge, estimation : janvier" }
+    ]
+  },
+  {
+    "ticket_id": "TCK-0423",
+    "created_at": "2026-11-28T07:55:00+01:00",
+    "created_by": "systeme:suivi-transporteurs",
+    "customer_id": "CLI-003",
+    "order_id": "CMD-2103",
+    "categorie": "livraison",
+    "priorite": "basse",
+    "statut": "ouvert",
+    "sujet": "Commande CMD-2103 en deux colis : colis 2 en transit",
+    "description": "Colis 1 (RS-30128861) livré le 2026-11-24. Colis 2 (TSF-7704630, tente) en transit, livraison estimée le 2026-11-30. Pas d'anomalie.",
+    "assigne_a": "logistique",
+    "historique": [
+      { "at": "2026-11-28T07:55:00+01:00", "par": "systeme:suivi-transporteurs", "action": "création" }
+    ]
+  }
+]

@@ -1,0 +1,694 @@
+[
+  {
+    "order_id": "CMD-2091",
+    "placed_at": "2026-03-10",
+    "customer_id": "CLI-013",
+    "customer": "Émilie Brunet",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "VET-103",
+        "name": "Doudoune Bivouac en duvet",
+        "quantity": 1,
+        "unit_price_eur": 199.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 199.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "8 rue des Martyrs, 75009",
+      "city": "Paris (75)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-47100233"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2093",
+    "placed_at": "2026-06-18",
+    "customer_id": "CLI-001",
+    "customer": "Léa Moreau",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHS-102",
+        "name": "Chaussons Parmelan polyvalents",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "MOU-103",
+        "name": "Mousqueton à vis HMS Verrou",
+        "quantity": 2,
+        "unit_price_eur": 14.5
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 148.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "21 quai Saint-Vincent, 69001",
+      "city": "Lyon (69)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-47512870"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2095",
+    "placed_at": "2026-09-02",
+    "customer_id": "CLI-008",
+    "customer": "Club Escalade des Aravis",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "MOU-101",
+        "name": "Dégaine Éclair 12 cm",
+        "quantity": 20,
+        "unit_price_eur": 15.9
+      },
+      {
+        "sku": "COR-104",
+        "name": "Corde de salle Tournette 10,2 mm – 40 m",
+        "quantity": 2,
+        "unit_price_eur": 109.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 53.6,
+    "total_eur": 482.4,
+    "payment_method": "virement à 30 jours",
+    "delivery": {
+      "method": "TransSavoie Fret, colis volumineux",
+      "address": "Salle municipale, 3 route du Col, 74230",
+      "city": "Thônes (74)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "TSF-7701120"
+    ],
+    "note": "Remise club de 10 % appliquée. Facture F-2026-0912 réglée le 2026-10-01."
+  },
+  {
+    "order_id": "CMD-2097",
+    "placed_at": "2026-10-05",
+    "customer_id": "CLI-015",
+    "customer": "Thomas Girard",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-102",
+        "name": "Chaussures d'approche Crête",
+        "quantity": 1,
+        "unit_price_eur": 129.0
+      }
+    ],
+    "shipping_eur": 12.9,
+    "discount_eur": 0.0,
+    "total_eur": 141.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Rapide Sommet, express 24 h",
+      "address": "5 avenue Alsace-Lorraine, 38000",
+      "city": "Grenoble (38)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "RS-30090441"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2099",
+    "placed_at": "2026-10-12",
+    "customer_id": "CLI-012",
+    "customer": "Antoine Masson",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "COR-103",
+        "name": "Corde à simple Fil d'Ariane 9,2 mm – 70 m",
+        "quantity": 1,
+        "unit_price_eur": 229.0
+      },
+      {
+        "sku": "ASS-102",
+        "name": "Assureur à freinage assisté Frein-Malin",
+        "quantity": 1,
+        "unit_price_eur": 89.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 318.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Retrait en boutique Annecy",
+      "address": "Boutique Cordée, 4 rue Royale, 74000",
+      "city": "Annecy (74)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "Retirée en boutique le 2026-10-13."
+  },
+  {
+    "order_id": "CMD-2101",
+    "placed_at": "2026-11-23",
+    "customer_id": "CLI-001",
+    "customer": "Léa Moreau",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "COR-101",
+        "name": "Corde à simple Arête 9,8 mm – 60 m",
+        "quantity": 1,
+        "unit_price_eur": 169.0
+      },
+      {
+        "sku": "MOU-102",
+        "name": "Lot de 6 dégaines Éclair 12 cm",
+        "quantity": 1,
+        "unit_price_eur": 84.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 253.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "21 quai Saint-Vincent, 69001",
+      "city": "Lyon (69)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-48219077"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2102",
+    "placed_at": "2026-11-19",
+    "customer_id": "CLI-002",
+    "customer": "Nicolas Perrin",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BIV-101",
+        "name": "Tente Refuge 2 places",
+        "quantity": 1,
+        "unit_price_eur": 289.0
+      },
+      {
+        "sku": "BIV-104",
+        "name": "Réchaud à gaz compact Flamme",
+        "quantity": 1,
+        "unit_price_eur": 39.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 328.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "TransSavoie Fret, colis volumineux",
+      "address": "14 allée Jean-Jaurès, 31000",
+      "city": "Toulouse (31)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "TSF-7704512"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2103",
+    "placed_at": "2026-11-21",
+    "customer_id": "CLI-003",
+    "customer": "Sarah Benali",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BIV-101",
+        "name": "Tente Refuge 2 places",
+        "quantity": 1,
+        "unit_price_eur": 289.0
+      },
+      {
+        "sku": "CHA-101",
+        "name": "Chaussures de randonnée Lapiaz mi-hautes imperméables",
+        "quantity": 1,
+        "unit_price_eur": 139.0
+      },
+      {
+        "sku": "BIV-105",
+        "name": "Lampe frontale Phare 450 lumens",
+        "quantity": 1,
+        "unit_price_eur": 49.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 477.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Deux colis : Rapide Sommet (petits articles) et TransSavoie Fret (tente)",
+      "address": "9 cours de l'Intendance, 33000",
+      "city": "Bordeaux (33)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "RS-30128861",
+      "TSF-7704630"
+    ],
+    "note": "Commande expédiée en deux colis à l'initiative de Cordée : frais de port offerts."
+  },
+  {
+    "order_id": "CMD-2104",
+    "placed_at": "2026-11-22",
+    "customer_id": "CLI-004",
+    "customer": "Mathieu Gauthier",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "VET-101",
+        "name": "Veste imperméable Orage 3 couches",
+        "quantity": 1,
+        "unit_price_eur": 249.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 249.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "17 avenue Jean-Perrot, 38100",
+      "city": "Grenoble (38)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-48233490"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2105",
+    "placed_at": "2026-11-21",
+    "customer_id": "CLI-005",
+    "customer": "Chloé Vidal",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "CAS-101",
+        "name": "Casque Bergerie",
+        "quantity": 1,
+        "unit_price_eur": 49.0
+      },
+      {
+        "sku": "BIV-105",
+        "name": "Lampe frontale Phare 450 lumens",
+        "quantity": 1,
+        "unit_price_eur": 49.0
+      }
+    ],
+    "shipping_eur": 3.9,
+    "discount_eur": 0.0,
+    "total_eur": 101.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Relais Cimes, point relais",
+      "address": "Relais Cimes : Tabac-presse du Verney, 2 place du Verney, 73000",
+      "city": "Chambéry (73)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "RC-55839127"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2106",
+    "placed_at": "2026-11-24",
+    "customer_id": "CLI-006",
+    "customer": "Hugo Lefèvre",
+    "status": "pending_payment",
+    "items": [
+      {
+        "sku": "BIV-102",
+        "name": "Sac de couchage Étoile 0 °C",
+        "quantity": 1,
+        "unit_price_eur": 159.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 159.0,
+    "payment_method": "virement bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "3 rue du Dôme, 67000",
+      "city": "Strasbourg (67)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "Paiement par virement non reçu à ce jour (référence à indiquer : CORDEE-2106). Un virement met 1 à 3 jours ouvrés à arriver. Sans paiement, la commande sera annulée automatiquement le 2026-12-01."
+  },
+  {
+    "order_id": "CMD-2107",
+    "placed_at": "2026-11-16",
+    "customer_id": "CLI-007",
+    "customer": "Manon Chevalier",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BIV-101",
+        "name": "Tente Refuge 2 places",
+        "quantity": 1,
+        "unit_price_eur": 289.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 289.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "TransSavoie Fret, colis volumineux",
+      "address": "40 rue Paradis, 13001",
+      "city": "Marseille (13)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "Annulée par Cordée le 2026-11-18 : rupture de stock chez le fournisseur à l'époque. Remboursement intégral de 289,00 € émis le 2026-11-18. Code de réduction de 10 % CORDEE-DESOLE-2107 envoyé par mail, valable jusqu'au 2027-01-31."
+  },
+  {
+    "order_id": "CMD-2109",
+    "placed_at": "2026-11-26",
+    "customer_id": "CLI-009",
+    "customer": "Camille Roux",
+    "status": "preparing",
+    "items": [
+      {
+        "sku": "SAC-102",
+        "name": "Sac à dos Tournette 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "BIV-105",
+        "name": "Lampe frontale Phare 450 lumens",
+        "quantity": 1,
+        "unit_price_eur": 49.0
+      },
+      {
+        "sku": "VET-102",
+        "name": "Polaire Mi-saison",
+        "quantity": 1,
+        "unit_price_eur": 59.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 227.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "6 rue Kervégan, 44000",
+      "city": "Nantes (44)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "En préparation à l'entrepôt de Seynod. Remise au transporteur prévue le 2026-11-30. L'adresse peut encore être modifiée jusqu'au 2026-11-29 à 18 h."
+  },
+  {
+    "order_id": "CMD-2110",
+    "placed_at": "2026-11-14",
+    "customer_id": "CLI-010",
+    "customer": "Julien Fabre",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHS-102",
+        "name": "Chaussons Parmelan polyvalents",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 119.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "27 rue Blatin, 63000",
+      "city": "Clermont-Ferrand (63)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-48190256"
+    ],
+    "note": "Pointure commandée : 41."
+  },
+  {
+    "order_id": "CMD-2111",
+    "placed_at": "2026-11-08",
+    "customer_id": "CLI-011",
+    "customer": "Inès Bertrand",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "CHS-101",
+        "name": "Chaussons Granit débutant",
+        "quantity": 1,
+        "unit_price_eur": 79.0
+      }
+    ],
+    "shipping_eur": 3.9,
+    "discount_eur": 0.0,
+    "total_eur": 82.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Relais Cimes, point relais",
+      "address": "Relais Cimes : Librairie des Halles, 73000",
+      "city": "Chambéry (73)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "Annulée le 2026-11-09 à la demande de la cliente (doublon). Remboursement de 82,90 € émis le 2026-11-10 sur la carte bancaire utilisée (3 à 5 jours ouvrés selon la banque)."
+  },
+  {
+    "order_id": "CMD-2112",
+    "placed_at": "2026-11-22",
+    "customer_id": "CLI-012",
+    "customer": "Antoine Masson",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "MOU-104",
+        "name": "Mousqueton automatique Double Sécurité",
+        "quantity": 2,
+        "unit_price_eur": 24.0
+      },
+      {
+        "sku": "ASS-104",
+        "name": "Anneau de sangle cousu 120 cm",
+        "quantity": 2,
+        "unit_price_eur": 17.0
+      }
+    ],
+    "shipping_eur": 12.9,
+    "discount_eur": 0.0,
+    "total_eur": 94.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Rapide Sommet, express 24 h",
+      "address": "11 avenue de Chevênes, 74000",
+      "city": "Annecy (74)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "RS-30131402"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2115",
+    "placed_at": "2026-11-24",
+    "customer_id": "CLI-014",
+    "customer": "Giulia Ferraro",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "CHA-101",
+        "name": "Chaussures de randonnée Lapiaz mi-hautes imperméables",
+        "quantity": 1,
+        "unit_price_eur": 139.0
+      },
+      {
+        "sku": "BAU-103",
+        "name": "Baudrier alpinisme Dôme léger",
+        "quantity": 1,
+        "unit_price_eur": 75.0
+      }
+    ],
+    "shipping_eur": 14.9,
+    "discount_eur": 0.0,
+    "total_eur": 228.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, international 4 à 7 jours ouvrés",
+      "address": "Via Croix-de-Ville 18, 11100",
+      "city": "Aoste (Italie)",
+      "country": "IT"
+    },
+    "tracking_numbers": [
+      "CA-48240012"
+    ],
+    "note": null
+  },
+  {
+    "order_id": "CMD-2117",
+    "placed_at": "2026-11-15",
+    "customer_id": "CLI-016",
+    "customer": "Sophie Lambert",
+    "status": "partially_shipped",
+    "items": [
+      {
+        "sku": "SAC-103",
+        "name": "Sac d'alpinisme Aiguille 45 L",
+        "quantity": 1,
+        "unit_price_eur": 159.0
+      },
+      {
+        "sku": "VET-104",
+        "name": "Pantalon d'escalade Dalle",
+        "quantity": 1,
+        "unit_price_eur": 69.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 228.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "52 rue Esquermoise, 59000",
+      "city": "Lille (59)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "CA-48201188"
+    ],
+    "note": "Expédition en deux fois : le pantalon d'escalade Dalle (VET-104) est en réapprovisionnement, envoi séparé prévu le 2026-12-02 sans frais. Mail d'information à la cliente NON envoyé (oubli signalé par l'entrepôt le 2026-11-27)."
+  },
+  {
+    "order_id": "CMD-2119",
+    "placed_at": "2026-11-27",
+    "customer_id": "CLI-018",
+    "customer": "Lucas Martin",
+    "status": "pending_payment",
+    "items": [
+      {
+        "sku": "VET-102",
+        "name": "Polaire Mi-saison",
+        "quantity": 1,
+        "unit_price_eur": 59.0
+      }
+    ],
+    "shipping_eur": 4.9,
+    "discount_eur": 0.0,
+    "total_eur": 63.9,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "8 rue de la Monnaie, 35000",
+      "city": "Rennes (35)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "Panier abandonné au paiement après refus du code promo HIVER26."
+  },
+  {
+    "order_id": "CMD-2120",
+    "placed_at": "2026-11-10",
+    "customer_id": "CLI-019",
+    "customer": "Rando Seniors du Semnoz",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BIV-105",
+        "name": "Lampe frontale Phare 450 lumens",
+        "quantity": 8,
+        "unit_price_eur": 49.0
+      },
+      {
+        "sku": "SAC-101",
+        "name": "Sac à dos Semnoz 22 L",
+        "quantity": 8,
+        "unit_price_eur": 69.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 944.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "TransSavoie Fret, colis volumineux",
+      "address": "12 chemin des Crêts, 74600",
+      "city": "Seynod (74)",
+      "country": "FR"
+    },
+    "tracking_numbers": [
+      "TSF-7703988"
+    ],
+    "note": "Facture F-2026-1104 éditée au nom de « Monique Favre » (nom du titulaire de la carte)."
+  },
+  {
+    "order_id": "CMD-2126",
+    "placed_at": "2026-11-27",
+    "customer_id": "CLI-020",
+    "customer": "Paul Mercier",
+    "status": "preparing",
+    "items": [
+      {
+        "sku": "CHA-104",
+        "name": "Chaussures de randonnée enfant Cabri",
+        "quantity": 1,
+        "unit_price_eur": 59.0
+      },
+      {
+        "sku": "BAU-104",
+        "name": "Baudrier enfant Marmotte",
+        "quantity": 1,
+        "unit_price_eur": 45.0
+      },
+      {
+        "sku": "CAS-103",
+        "name": "Casque enfant Marmotte",
+        "quantity": 1,
+        "unit_price_eur": 39.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "discount_eur": 0.0,
+    "total_eur": 143.0,
+    "payment_method": "carte bancaire",
+    "delivery": {
+      "method": "Colis Alpins, standard 2 à 4 jours ouvrés",
+      "address": "15 rue de la Liberté, 21000",
+      "city": "Dijon (21)",
+      "country": "FR"
+    },
+    "tracking_numbers": [],
+    "note": "En préparation à l'entrepôt de Seynod. Remise au transporteur prévue le 2026-11-30. Annulation possible sans frais tant que la commande n'est pas expédiée."
+  }
+]

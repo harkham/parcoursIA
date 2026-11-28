@@ -1,0 +1,20 @@
+{
+  "id": "08",
+  "kind": "module",
+  "title": "Contexte, cache et coûts : passer à l'échelle sans se ruiner",
+  "summary": "Une fenêtre de 1 M de tokens ne veut pas dire qu'il faut la remplir. Compter avant d'envoyer, mettre en cache le préfixe stable, traquer ce qui l'invalide, choisir effort et modèle, passer en lot ce qui peut attendre, et garder le contexte sous contrôle avec la compaction et le context editing.",
+  "duration": "2 h 30",
+  "objectives": [
+    "Estimer le coût d'une requête avant de l'envoyer avec count_tokens",
+    "Poser un point de cache (cache_control) sur un préfixe stable et vérifier les lectures dans usage",
+    "Repérer et supprimer les invalidateurs silencieux du cache : date, identifiant, JSON non trié, outils ou modèle qui changent",
+    "Calculer le coût réel d'un traitement à partir de usage, cache compris, et le comparer au coût sans cache",
+    "Traiter en lot avec la Batch API ce qui peut attendre, et ranger ses résultats par custom_id",
+    "Situer la compaction et le context editing, et classer les leviers de coût par ordre d'impact"
+  ],
+  "exercise": {
+    "dir": "08-faq-economique",
+    "title": "FAQ économique",
+    "pitch": "Un outil qui répond aux questions des conseillers à partir du manuel interne de Cordée, en payant le manuel une fois au lieu de dix grâce au cache, avec un rapport de coût chiffré."
+  }
+}

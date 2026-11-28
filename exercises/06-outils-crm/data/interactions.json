@@ -1,0 +1,170 @@
+[
+  {
+    "customer_id": "CLI-0001",
+    "date": "2024-03-20",
+    "channel": "mail",
+    "order_id": "CMD-0702",
+    "summary": "Chausson droit décousu au talon après quatre séances. Photo reçue, défaut de couture confirmé par l'atelier."
+  },
+  {
+    "customer_id": "CLI-0001",
+    "date": "2024-03-22",
+    "channel": "mail",
+    "order_id": "CMD-0702",
+    "summary": "Échange accepté et bon d'achat de 25 € envoyé. Client satisfait de la rapidité."
+  },
+  {
+    "customer_id": "CLI-0002",
+    "date": "2025-06-10",
+    "channel": "téléphone",
+    "order_id": "CMD-0874",
+    "summary": "Semelle de la chaussure gauche qui se décolle après deux randonnées. Retour atelier organisé."
+  },
+  {
+    "customer_id": "CLI-0002",
+    "date": "2026-11-09",
+    "channel": "chat",
+    "order_id": "CMD-1039",
+    "summary": "Commande passée deux fois par erreur. Annulation du doublon CMD-1039 et remboursement lancé."
+  },
+  {
+    "customer_id": "CLI-0003",
+    "date": "2026-11-27",
+    "channel": "téléphone",
+    "order_id": "CMD-1042",
+    "summary": "La cliente s'inquiète du délai de sa corde : colis annoncé pour lundi. Elle part en falaise le week-end suivant."
+  },
+  {
+    "customer_id": "CLI-0004",
+    "date": "2024-10-02",
+    "channel": "mail",
+    "order_id": "CMD-0788",
+    "summary": "Crash pad retourné : mousse trop ferme pour ses cours en bloc. Remboursement effectué."
+  },
+  {
+    "customer_id": "CLI-0004",
+    "date": "2025-04-29",
+    "channel": "téléphone",
+    "order_id": "CMD-0861",
+    "summary": "Commande de sangles annulée : erreur de quantité, le client voulait 10 sangles de 60 cm."
+  },
+  {
+    "customer_id": "CLI-0004",
+    "date": "2025-09-15",
+    "channel": "mail",
+    "order_id": "CMD-0911",
+    "summary": "Colis arrivé avec 4 jours de retard, juste avant un stage. Bon d'achat de 10 € accordé."
+  },
+  {
+    "customer_id": "CLI-0004",
+    "date": "2026-02-20",
+    "channel": "téléphone",
+    "order_id": null,
+    "summary": "Demande de tarif professionnel pour l'équipement de ses groupes. Transmis au service commercial."
+  },
+  {
+    "customer_id": "CLI-0004",
+    "date": "2026-11-17",
+    "channel": "mail",
+    "order_id": "CMD-1041",
+    "summary": "Informé de l'expédition en deux fois : le crash pad est en réapprovisionnement, envoi prévu le 3 décembre."
+  },
+  {
+    "customer_id": "CLI-0007",
+    "date": "2025-12-18",
+    "channel": "mail",
+    "order_id": "CMD-0956",
+    "summary": "Lot de mousquetons à vis reçu à la place de mousquetons à virgule. Article manquant renvoyé, bon de 15 € accordé."
+  },
+  {
+    "customer_id": "CLI-0008",
+    "date": "2026-11-18",
+    "channel": "mail",
+    "order_id": "CMD-1045",
+    "summary": "Tente Bivouac UL annulée pour rupture fournisseur. La cliente demande une alternative de poids équivalent."
+  },
+  {
+    "customer_id": "CLI-0009",
+    "date": "2026-11-26",
+    "channel": "mail",
+    "order_id": "CMD-1046",
+    "summary": "Tente toujours pas livrée, le client part en montagne le 5 décembre et menace d'annuler."
+  },
+  {
+    "customer_id": "CLI-0010",
+    "date": "2026-11-25",
+    "channel": "chat",
+    "order_id": "CMD-1047",
+    "summary": "Petits articles reçus, la tente arrive séparément. Cliente rassurée sur la livraison du second colis."
+  },
+  {
+    "customer_id": "CLI-0011",
+    "date": "2026-05-20",
+    "channel": "téléphone",
+    "order_id": "CMD-1002",
+    "summary": "Livraison de la tente en retard d'une semaine à cause d'un transporteur. Bon de 10 € accordé."
+  },
+  {
+    "customer_id": "CLI-0012",
+    "date": "2026-11-25",
+    "channel": "téléphone",
+    "order_id": "CMD-1048",
+    "summary": "Colis bloqué pour adresse incomplète. Le client complète le numéro d'appartement."
+  },
+  {
+    "customer_id": "CLI-0016",
+    "date": "2026-11-12",
+    "channel": "mail",
+    "order_id": "CMD-1037",
+    "summary": "Corde reçue avec une gaine légèrement abîmée sur un mètre. Photo demandée, en attente de réponse du client."
+  },
+  {
+    "customer_id": "CLI-0018",
+    "date": "2024-05-06",
+    "channel": "téléphone",
+    "order_id": "CMD-0728",
+    "summary": "Le club demande une facture au nom de l'association pour sa subvention. Facture renvoyée."
+  },
+  {
+    "customer_id": "CLI-0022",
+    "date": "2026-01-21",
+    "channel": "chat",
+    "order_id": "CMD-0963",
+    "summary": "Question sur l'entretien de la membrane de la veste. Fiche d'entretien envoyée."
+  },
+  {
+    "customer_id": "CLI-0024",
+    "date": "2026-04-02",
+    "channel": "mail",
+    "order_id": "CMD-0990",
+    "summary": "Commande groupée pour l'école d'escalade du club. Geste fidélité de 30 € accordé pour le volume annuel."
+  },
+  {
+    "customer_id": "CLI-0026",
+    "date": "2026-06-30",
+    "channel": "chat",
+    "order_id": "CMD-1015",
+    "summary": "Commande annulée par le client : il a trouvé un crash pad d'occasion."
+  },
+  {
+    "customer_id": "CLI-0029",
+    "date": "2026-07-12",
+    "channel": "mail",
+    "order_id": "CMD-1018",
+    "summary": "Chaussons trop serrés, le client demande la pointure au-dessus. Échange réalisé."
+  },
+  {
+    "customer_id": "CLI-0033",
+    "date": "2026-09-15",
+    "channel": "téléphone",
+    "order_id": "CMD-1027",
+    "summary": "Baudrier reçu dans la mauvaise taille (S au lieu de M). Échange envoyé en express."
+  },
+  {
+    "customer_id": "CLI-0034",
+    "date": "2026-07-20",
+    "channel": "mail",
+    "order_id": "CMD-1021",
+    "summary": "Le réchaud fuit au raccord de la cartouche. Remplacement envoyé, pas de geste demandé."
+  }
+]

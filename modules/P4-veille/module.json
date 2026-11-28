@@ -1,0 +1,20 @@
+{
+  "id": "P4",
+  "kind": "projet",
+  "title": "Veille concurrentielle : projet final",
+  "summary": "Un agent de veille hebdomadaire qui suit les concurrents de Cordée avec l'outil serveur de recherche web : gestion de pause_turn et des erreurs d'outil serveur, rapport sourcé en Markdown et JSON, déduplication avec les semaines précédentes, plafond de coût et exécution planifiée.",
+  "duration": "2 jours",
+  "objectives": [
+    "Utiliser les outils serveur web_search et web_fetch : déclaration, filtres de domaines, plafond de recherches, pause_turn",
+    "Distinguer une erreur d'outil serveur (réponse 200 avec un contenu d'erreur) d'une absence de résultat et d'une erreur d'API",
+    "Extraire des sources fiables des citations et vérifier en code que chaque fait du rapport est sourcé",
+    "Séparer recherche et structuration en deux appels, et transmettre les notes sans leurs citations",
+    "Dédupliquer avec une mémoire fichier des rapports précédents : nouveau, mise à jour, déjà signalé",
+    "Maîtriser le coût (tokens et recherches), planifier l'exécution et tester sans API avec des réponses enregistrées"
+  ],
+  "exercise": {
+    "dir": "P4-veille",
+    "title": "Veille concurrentielle",
+    "pitch": "Chaque lundi à 7 h, un rapport sourcé sur ce qu'ont fait les concurrents de Cordée la semaine passée, sans doublon avec les semaines précédentes et sans un mot inventé."
+  }
+}

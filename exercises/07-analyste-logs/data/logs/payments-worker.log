@@ -1,0 +1,110 @@
+[2026-11-27 21:00:00] INFO          démarrage du worker de paiements (concurrence 4, prestataire : Vertige Paiements)
+[2026-11-27 21:09:30] INFO          CMD-48191 : paiement autorisé (Vertige Paiements, 283 ms)
+[2026-11-27 21:09:31] INFO          CMD-48191 : statut mis à jour (payée)
+[2026-11-27 21:09:59] INFO          CMD-48192 : paiement autorisé (Vertige Paiements, 390 ms)
+[2026-11-27 21:10:00] INFO          CMD-48192 : statut mis à jour (payée)
+[2026-11-27 21:10:15] INFO          CMD-48193 : paiement autorisé (Vertige Paiements, 360 ms)
+[2026-11-27 21:10:16] INFO          CMD-48193 : statut mis à jour (payée)
+[2026-11-27 21:11:33] INFO          CMD-48194 : paiement autorisé (Vertige Paiements, 255 ms)
+[2026-11-27 21:11:34] INFO          CMD-48194 : statut mis à jour (payée)
+[2026-11-27 21:12:26] INFO          CMD-48195 : paiement autorisé (Vertige Paiements, 394 ms)
+[2026-11-27 21:12:27] INFO          CMD-48195 : statut mis à jour (payée)
+[2026-11-27 21:13:57] INFO          CMD-48196 : paiement autorisé (Vertige Paiements, 328 ms)
+[2026-11-27 21:13:58] INFO          CMD-48196 : statut mis à jour (payée)
+[2026-11-27 21:15:35] INFO          CMD-48197 : paiement autorisé (Vertige Paiements, 271 ms)
+[2026-11-27 21:15:36] INFO          CMD-48197 : statut mis à jour (payée)
+[2026-11-27 21:16:15] INFO          CMD-48198 : paiement autorisé (Vertige Paiements, 363 ms)
+[2026-11-27 21:16:16] INFO          CMD-48198 : statut mis à jour (payée)
+[2026-11-27 21:16:51] INFO          CMD-48199 : paiement autorisé (Vertige Paiements, 301 ms)
+[2026-11-27 21:16:52] INFO          CMD-48199 : statut mis à jour (payée)
+[2026-11-27 21:18:27] INFO          CMD-48200 : paiement autorisé (Vertige Paiements, 328 ms)
+[2026-11-27 21:18:28] INFO          CMD-48200 : statut mis à jour (payée)
+[2026-11-27 21:20:41] INFO          CMD-48201 : paiement autorisé (Vertige Paiements, 392 ms)
+[2026-11-27 21:20:42] INFO          CMD-48201 : statut mis à jour (payée)
+[2026-11-27 21:31:19] INFO          CMD-48203 : paiement autorisé (Vertige Paiements, 321 ms)
+[2026-11-27 21:31:20] INFO          CMD-48203 : statut mis à jour (payée)
+[2026-11-27 21:31:25] INFO          CMD-48202 : paiement autorisé (Vertige Paiements, 358 ms)
+[2026-11-27 21:31:26] INFO          CMD-48202 : statut mis à jour (payée)
+[2026-11-27 21:31:26] INFO          CMD-48204 : paiement autorisé (Vertige Paiements, 398 ms)
+[2026-11-27 21:31:27] INFO          CMD-48204 : statut mis à jour (payée)
+[2026-11-27 21:34:13] INFO          CMD-48205 : paiement autorisé (Vertige Paiements, 400 ms)
+[2026-11-27 21:34:14] INFO          CMD-48205 : statut mis à jour (payée)
+[2026-11-27 21:34:56] INFO          CMD-48206 : paiement autorisé (Vertige Paiements, 360 ms)
+[2026-11-27 21:34:57] INFO          CMD-48206 : statut mis à jour (payée)
+[2026-11-27 21:35:39] INFO          CMD-48207 : paiement autorisé (Vertige Paiements, 278 ms)
+[2026-11-27 21:35:40] INFO          CMD-48207 : statut mis à jour (payée)
+[2026-11-27 21:37:16] INFO          CMD-48208 : paiement autorisé (Vertige Paiements, 314 ms)
+[2026-11-27 21:37:17] INFO          CMD-48208 : statut mis à jour (payée)
+[2026-11-27 21:37:34] INFO          CMD-48209 : paiement autorisé (Vertige Paiements, 376 ms)
+[2026-11-27 21:37:35] INFO          CMD-48209 : statut mis à jour (payée)
+[2026-11-27 21:38:38] INFO          CMD-48210 : paiement autorisé (Vertige Paiements, 271 ms)
+[2026-11-27 21:38:39] INFO          CMD-48210 : statut mis à jour (payée)
+[2026-11-27 21:40:06] INFO          CMD-48211 : paiement autorisé (Vertige Paiements, 340 ms)
+[2026-11-27 21:40:07] INFO          CMD-48211 : statut mis à jour (payée)
+[2026-11-27 21:40:48] INFO          CMD-48212 : paiement autorisé (Vertige Paiements, 283 ms)
+[2026-11-27 21:40:49] INFO          CMD-48212 : statut mis à jour (payée)
+[2026-11-27 21:40:58] INFO          CMD-48213 : paiement autorisé (Vertige Paiements, 392 ms)
+[2026-11-27 21:40:59] INFO          CMD-48213 : statut mis à jour (payée)
+[2026-11-27 21:41:19] INFO          CMD-48214 : paiement autorisé (Vertige Paiements, 318 ms)
+[2026-11-27 21:41:20] INFO          CMD-48214 : statut mis à jour (payée)
+[2026-11-27 21:43:38] INFO          CMD-48216 : paiement autorisé (Vertige Paiements, 298 ms)
+[2026-11-27 21:43:39] INFO          CMD-48216 : statut mis à jour (payée)
+[2026-11-27 21:45:15] AVERTISSEMENT file de reprise : 6 commandes en attente de mise à jour
+[2026-11-27 21:47:01] INFO          CMD-48218 : paiement autorisé (Vertige Paiements, 347 ms)
+[2026-11-27 21:47:06] ERREUR        CMD-48218 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 21:47:31] AVERTISSEMENT Vertige Paiements : page de statut « performances dégradées » (début 21:47)
+[2026-11-27 21:49:57] AVERTISSEMENT CMD-48221 : Vertige Paiements n'a pas répondu dans le délai (10 s), nouvel essai 1/3
+[2026-11-27 21:50:08] INFO          CMD-48221 : paiement autorisé au 2e essai (Vertige Paiements, 1749 ms)
+[2026-11-27 21:50:13] ERREUR        CMD-48221 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 21:50:15] AVERTISSEMENT file de reprise : 5 commandes en attente de mise à jour
+[2026-11-27 21:51:19] AVERTISSEMENT CMD-48224 : Vertige Paiements n'a pas répondu dans le délai (10 s), nouvel essai 1/3
+[2026-11-27 21:51:30] INFO          CMD-48224 : paiement autorisé au 2e essai (Vertige Paiements, 1104 ms)
+[2026-11-27 21:51:35] ERREUR        CMD-48224 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 21:51:46] AVERTISSEMENT CMD-48226 : Vertige Paiements n'a pas répondu dans le délai (10 s), nouvel essai 1/3
+[2026-11-27 21:51:57] INFO          CMD-48226 : paiement autorisé au 2e essai (Vertige Paiements, 1744 ms)
+[2026-11-27 21:52:02] ERREUR        CMD-48226 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 21:53:40] INFO          Vertige Paiements : page de statut « opérationnel » (incident clos à 21:53)
+[2026-11-27 21:55:15] AVERTISSEMENT file de reprise : 6 commandes en attente de mise à jour
+[2026-11-27 21:56:48] INFO          CMD-48231 : paiement autorisé (Vertige Paiements, 282 ms)
+[2026-11-27 21:56:53] ERREUR        CMD-48231 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:00:15] AVERTISSEMENT file de reprise : 9 commandes en attente de mise à jour
+[2026-11-27 22:05:15] AVERTISSEMENT file de reprise : 12 commandes en attente de mise à jour
+[2026-11-27 22:05:45] INFO          CMD-48238 : paiement autorisé (Vertige Paiements, 370 ms)
+[2026-11-27 22:05:50] ERREUR        CMD-48238 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:06:29] INFO          CMD-48240 : paiement autorisé (Vertige Paiements, 316 ms)
+[2026-11-27 22:06:34] ERREUR        CMD-48240 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:08:03] INFO          CMD-48243 : paiement autorisé (Vertige Paiements, 369 ms)
+[2026-11-27 22:08:08] ERREUR        CMD-48243 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:09:12] INFO          CMD-48246 : paiement autorisé (Vertige Paiements, 379 ms)
+[2026-11-27 22:09:17] ERREUR        CMD-48246 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:10:02] INFO          CMD-48248 : paiement autorisé (Vertige Paiements, 406 ms)
+[2026-11-27 22:10:03] INFO          CMD-48248 : statut mis à jour (payée)
+[2026-11-27 22:10:15] AVERTISSEMENT file de reprise : 16 commandes en attente de mise à jour
+[2026-11-27 22:10:55] INFO          CMD-48249 : paiement autorisé (Vertige Paiements, 369 ms)
+[2026-11-27 22:11:00] ERREUR        CMD-48249 : mise à jour du statut impossible (pool DB épuisé, attente > 5000 ms), commande placée en file de reprise
+[2026-11-27 22:13:05] INFO          file de reprise : 14 commandes mises à jour, 0 échec
+[2026-11-27 22:13:30] INFO          CMD-48251 : paiement autorisé (Vertige Paiements, 337 ms)
+[2026-11-27 22:13:31] INFO          CMD-48251 : statut mis à jour (payée)
+[2026-11-27 22:14:48] INFO          CMD-48252 : paiement autorisé (Vertige Paiements, 372 ms)
+[2026-11-27 22:14:49] INFO          CMD-48252 : statut mis à jour (payée)
+[2026-11-27 22:15:09] INFO          CMD-48253 : paiement autorisé (Vertige Paiements, 282 ms)
+[2026-11-27 22:15:10] INFO          CMD-48253 : statut mis à jour (payée)
+[2026-11-27 22:15:15] INFO          file de reprise : vide
+[2026-11-27 22:16:39] INFO          CMD-48254 : paiement autorisé (Vertige Paiements, 366 ms)
+[2026-11-27 22:16:40] INFO          CMD-48254 : statut mis à jour (payée)
+[2026-11-27 22:17:58] INFO          CMD-48255 : paiement autorisé (Vertige Paiements, 281 ms)
+[2026-11-27 22:17:59] INFO          CMD-48255 : statut mis à jour (payée)
+[2026-11-27 22:18:59] INFO          CMD-48256 : paiement autorisé (Vertige Paiements, 416 ms)
+[2026-11-27 22:19:00] INFO          CMD-48256 : statut mis à jour (payée)
+[2026-11-27 22:19:49] INFO          CMD-48257 : paiement autorisé (Vertige Paiements, 289 ms)
+[2026-11-27 22:19:50] INFO          CMD-48257 : statut mis à jour (payée)
+[2026-11-27 22:19:56] INFO          CMD-48258 : paiement autorisé (Vertige Paiements, 279 ms)
+[2026-11-27 22:19:57] INFO          CMD-48258 : statut mis à jour (payée)
+[2026-11-27 22:20:33] INFO          CMD-48259 : paiement autorisé (Vertige Paiements, 420 ms)
+[2026-11-27 22:20:34] INFO          CMD-48259 : statut mis à jour (payée)
+[2026-11-27 22:21:30] INFO          CMD-48260 : paiement autorisé (Vertige Paiements, 373 ms)
+[2026-11-27 22:21:31] INFO          CMD-48260 : statut mis à jour (payée)
+[2026-11-27 22:28:35] INFO          CMD-48261 : paiement autorisé (Vertige Paiements, 419 ms)
+[2026-11-27 22:28:36] INFO          CMD-48261 : statut mis à jour (payée)
+[2026-11-27 22:29:49] INFO          CMD-48262 : paiement autorisé (Vertige Paiements, 260 ms)
+[2026-11-27 22:29:50] INFO          CMD-48262 : statut mis à jour (payée)

@@ -1,0 +1,20 @@
+{
+  "id": "13",
+  "kind": "module",
+  "title": "MCP, partie 2 : clients, ressources et intégration",
+  "summary": "Passe de l'autre côté du protocole : ton agent devient client MCP, découvre les outils d'un serveur, les donne à Claude et route chaque appel. Ressources, prompts, transport HTTP avec jeton, connecteur MCP de l'API et sécurité face aux serveurs non fiables.",
+  "duration": "3 h",
+  "objectives": [
+    "Connecter un agent à un serveur MCP stdio avec le SDK officiel, en TypeScript et en Python, et fermer la connexion proprement",
+    "Convertir les outils MCP en outils Claude et router chaque tool_use vers tools/call, isError compris",
+    "Lire une ressource et l'injecter dans le contexte, obtenir un prompt et le transformer en messages",
+    "Exposer et consommer un serveur MCP en HTTP streamable protégé par un jeton",
+    "Choisir entre client maison, helpers du SDK et connecteur MCP de l'API selon le cas",
+    "Se protéger d'un serveur non fiable : descriptions et résultats piégés, liste blanche d'outils, confirmation, environnement minimal"
+  ],
+  "exercise": {
+    "dir": "13-agent-mcp",
+    "title": "Agent MCP",
+    "pitch": "Un agent de conseil qui se branche au serveur MCP du catalogue Cordée, découvre ses outils, sa ressource et son prompt, et répond aux clients en routant chaque appel d'outil vers le serveur."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "00",
+  "kind": "module",
+  "title": "Démarrage : ton premier appel à Claude",
+  "summary": "Clé API, SDK TypeScript et Python, anatomie d'une requête et d'une réponse, tokens et coût. Et le fonctionnement de la plateforme.",
+  "duration": "1 h",
+  "objectives": [
+    "Configurer une clé API de façon sûre (.env, jamais dans le code)",
+    "Envoyer une requête à l'API Messages avec le SDK officiel, en TypeScript et en Python",
+    "Lire une réponse : blocs de contenu, stop_reason, usage",
+    "Estimer le coût d'un appel à partir des tokens consommés",
+    "Utiliser la plateforme : pnpm verify, pnpm review, pnpm ex"
+  ],
+  "exercise": {
+    "dir": "00-hello-claude",
+    "title": "Hello Claude",
+    "pitch": "Un petit outil en ligne de commande qui pose une question à Claude et affiche la réponse avec sa consommation de tokens et son coût."
+  }
+}

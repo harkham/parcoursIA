@@ -1,0 +1,117 @@
+{
+  "id": "msg_01JL8F6Mmp4XothDKqhsdkTT",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "Eq7bUUiQGJyddmSb5Mu4uqgYazfHm02ruEoWt0SLJ6ULqtkYKRdOwYeV4mfPY0MKDEJ97yr4n/6Slcs4jHcT81PU2eBizggIffMUdUWFe3yLZDqtUiNzJW9sDK/9UNq7pz"
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01bgt0YcahnhiLnhfpmhVQdw",
+      "name": "web_search",
+      "input": {
+        "query": "Bivouac Express tente 2 places prix"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01bgt0YcahnhiLnhfpmhVQdw",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://bivouac-express.example/tentes/trek-2",
+          "title": "Tente Trek 2 places | Bivouac Express",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqXufi+cFoiNwgij81hBhR8M5I6We53+n4DNsfY96gUJD500knu264OgZFJy9QbqJZGhc6zHf+zFEl3IPvG4I3hqYD4u4DgfFj1mIE1jXtK1n4q6mOBh/Zyy2ltxEQTzSrJEBiJ04j2syqpusZ8fX6UdqL2IUZxNo8SgrB3Wqew8t+dcAHun9+TKtzS/7wxh06obysYyj/SuBn1tgs8JenJiZz8eENfsjME9NVGBmbe7qIwLfEt0hKFTjeXzn9IDEN8wmJZRSUtavLayRPwSbMP2IuiszgssMhD/dXBA"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/tentes-2-places",
+          "title": "Comparatif des tentes 2 places de randonnée - novembre 2026",
+          "page_age": "28 novembre 2026",
+          "encrypted_content": "EqmwSGmeueYMWRfap0xQwpjgDG3xgUaT2JqEMMTXLAsu7Ldlr4QavrHCxuxzwodzQJCZEvtnUhCrxcYnSinfturKtXPnDvGU+8oHbRwyPKWb78VPOTQFtv1WJhFmQKHnFOcvLi7eek5LtIadJ3LC7+x/2Nl9LhoChy1sRK/jx1LzOoEP49+zU9nr2Mcv7mGV8nJLSoyNN4p+gHBX3VR3M2JzE7pNQoudWkNSf7gr3/E0+ZEh/N49XaQuHXLf+k9kCXYfvHaeomq/VYTEJys0qNXstUAEjB/qwFLmVyDA"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01EFVzC2u4MrQkw07P8RJAcu",
+      "name": "web_fetch",
+      "input": {
+        "url": "https://bivouac-express.example/tentes/trek-2"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_fetch_tool_result",
+      "tool_use_id": "srvtoolu_01EFVzC2u4MrQkw07P8RJAcu",
+      "caller": {
+        "type": "direct"
+      },
+      "content": {
+        "type": "web_fetch_result",
+        "url": "https://bivouac-express.example/tentes/trek-2",
+        "retrieved_at": "2026-11-30T05:58:12Z",
+        "content": {
+          "type": "document",
+          "title": "Tente Trek 2 places | Bivouac Express",
+          "citations": null,
+          "source": {
+            "type": "text",
+            "media_type": "text/plain",
+            "data": "Tente Trek 2 places\nTente de randonnée 2 places, double toit, 2,4 kg.\nPrix : 129 € au lieu de 189 €\nOffre valable jusqu'au 6 décembre 2026 dans la limite des stocks.\nLivraison offerte dès 60 €.\nAvis clients : 4,1/5 (212 avis)."
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "Prix des tentes : Bivouac Express a de nouveau baissé le prix de sa tente d'entrée de gamme. D'après la fiche produit consultée, la Tente Trek 2 places est affichée à 129 € au lieu de 189 €, offre valable jusqu'au 6 décembre.\n\nRepère de marché : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "le prix médian des tentes 2 places de randonnée relevé cette semaine est de 175 €",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://comparateur-rando.example/tentes-2-places",
+          "title": "Comparatif des tentes 2 places de randonnée - novembre 2026",
+          "cited_text": "Sur les 31 modèles relevés le 28 novembre, le prix médian d'une tente 2 places de randonnée s'établit à 175 €.",
+          "encrypted_index": "EqZePlLpJ0GBAMTxI9fx65EQUGqJLQve6rwrBbp3Ff8Z5L8aKufm0PylTd0ny1elVv"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 8930,
+    "output_tokens": 860,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 1,
+      "web_fetch_requests": 1
+    },
+    "service_tier": "standard"
+  }
+}

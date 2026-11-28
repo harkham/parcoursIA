@@ -1,0 +1,154 @@
+2026-11-27T21:00:02.114+01:00 INFO  [web-1] tâche planifiée export-comparateurs démarrée
+2026-11-27T21:00:30.052+01:00 INFO  [web-1] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T21:00:32.191+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:00:41.530+01:00 INFO  [web-1] tâche planifiée export-comparateurs terminée : 1 284 produits exportés en 39 s
+2026-11-27T21:05:30.840+01:00 INFO  [web-1] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T21:05:32.330+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:08:10.446+01:00 INFO  [web-2] req=01771fce commande CMD-48191 créée, redirection vers Vertige Paiements
+2026-11-27T21:09:01.321+01:00 INFO  [web-1] req=8e6c35af commande CMD-48192 créée, redirection vers Vertige Paiements
+2026-11-27T21:09:29.435+01:00 INFO  [web-2] req=70d61bd1 commande CMD-48193 créée, redirection vers Vertige Paiements
+2026-11-27T21:10:17.402+01:00 INFO  [web-2] req=ab0da191 commande CMD-48194 créée, redirection vers Vertige Paiements
+2026-11-27T21:10:30.360+01:00 INFO  [web-1] pool DB : 5/20 connexions utilisées, 0 en attente
+2026-11-27T21:10:32.175+01:00 INFO  [web-2] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T21:11:38.459+01:00 INFO  [web-2] req=80c53ac5 commande CMD-48195 créée, redirection vers Vertige Paiements
+2026-11-27T21:12:47.495+01:00 INFO  [web-2] req=f8ee5e40 commande CMD-48196 créée, redirection vers Vertige Paiements
+2026-11-27T21:14:37.329+01:00 INFO  [web-2] req=87a5fdc6 commande CMD-48197 créée, redirection vers Vertige Paiements
+2026-11-27T21:15:12.882+01:00 WARN  [web-1] redis : latence élevée sur le cache de session (182 ms, seuil 100 ms)
+2026-11-27T21:15:21.483+01:00 INFO  [web-2] req=d3f5af6d commande CMD-48198 créée, redirection vers Vertige Paiements
+2026-11-27T21:15:30.163+01:00 INFO  [web-1] pool DB : 6/20 connexions utilisées, 0 en attente
+2026-11-27T21:15:32.557+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:16:00.425+01:00 INFO  [web-1] req=1fc54823 commande CMD-48199 créée, redirection vers Vertige Paiements
+2026-11-27T21:16:40.017+01:00 INFO  [web-1] redis : latence revenue à la normale (4 ms)
+2026-11-27T21:17:15.524+01:00 INFO  [web-2] req=23030879 commande CMD-48200 créée, redirection vers Vertige Paiements
+2026-11-27T21:19:43.545+01:00 INFO  [web-1] req=83b003ea commande CMD-48201 créée, redirection vers Vertige Paiements
+2026-11-27T21:20:30.154+01:00 INFO  [web-1] pool DB : 6/20 connexions utilisées, 0 en attente
+2026-11-27T21:20:32.524+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:25:30.206+01:00 INFO  [web-1] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:25:32.954+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente
+2026-11-27T21:30:13.476+01:00 INFO  [web-2] req=f304e817 commande CMD-48202 créée, redirection vers Vertige Paiements
+2026-11-27T21:30:29.340+01:00 INFO  [web-2] req=10fe62be commande CMD-48203 créée, redirection vers Vertige Paiements
+2026-11-27T21:30:30.465+01:00 INFO  [web-1] pool DB : 5/20 connexions utilisées, 0 en attente
+2026-11-27T21:30:32.920+01:00 INFO  [web-2] pool DB : 6/20 connexions utilisées, 0 en attente
+2026-11-27T21:30:40.584+01:00 INFO  [web-1] req=49eb5c74 commande CMD-48204 créée, redirection vers Vertige Paiements
+2026-11-27T21:31:40.002+01:00 INFO  [deploy] déploiement v2.14.0 démarré par ci-bot (commit 8c1e2fa « checkout : bloc Vous aimerez aussi »)
+2026-11-27T21:32:51.407+01:00 INFO  [web-1] boutique v2.14.0 démarrée (Node 24.11, pool DB max=20, délai d'attente=5000 ms)
+2026-11-27T21:33:18.095+01:00 INFO  [web-2] boutique v2.14.0 démarrée (Node 24.11, pool DB max=20, délai d'attente=5000 ms)
+2026-11-27T21:33:20.375+01:00 INFO  [web-2] req=ed299b18 commande CMD-48205 créée, redirection vers Vertige Paiements
+2026-11-27T21:33:30.610+01:00 INFO  [deploy] déploiement v2.14.0 terminé : 2/2 instances saines
+2026-11-27T21:33:40.315+01:00 INFO  [web-1] req=40c65c66 commande CMD-48206 créée, redirection vers Vertige Paiements
+2026-11-27T21:33:45.228+01:00 INFO  [web-1] drapeau checkout_cross_sell activé pour 100 % des sessions
+2026-11-27T21:34:25.311+01:00 INFO  [web-1] req=c48f20b1 commande CMD-48207 créée, redirection vers Vertige Paiements
+2026-11-27T21:35:30.298+01:00 INFO  [web-1] pool DB : 11/20 connexions utilisées, 0 en attente
+2026-11-27T21:35:32.693+01:00 INFO  [web-2] pool DB : 9/20 connexions utilisées, 0 en attente
+2026-11-27T21:35:58.569+01:00 INFO  [web-2] req=3293521b commande CMD-48208 créée, redirection vers Vertige Paiements
+2026-11-27T21:36:48.316+01:00 INFO  [web-2] req=795c5835 commande CMD-48209 créée, redirection vers Vertige Paiements
+2026-11-27T21:37:39.318+01:00 INFO  [web-1] req=12999817 commande CMD-48210 créée, redirection vers Vertige Paiements
+2026-11-27T21:39:10.661+01:00 WARN  [web-1] req=f688af25 GET /checkout : bloc recommandations lent (3561 ms)
+2026-11-27T21:39:26.335+01:00 INFO  [web-1] req=91ab3950 commande CMD-48211 créée, redirection vers Vertige Paiements
+2026-11-27T21:39:41.563+01:00 WARN  [web-2] req=471adf27 GET /checkout : bloc recommandations lent (2463 ms)
+2026-11-27T21:39:51.316+01:00 INFO  [web-1] req=d0429b20 commande CMD-48212 créée, redirection vers Vertige Paiements
+2026-11-27T21:40:16.540+01:00 INFO  [web-2] req=6cc515d3 commande CMD-48213 créée, redirection vers Vertige Paiements
+2026-11-27T21:40:29.473+01:00 INFO  [web-1] req=1d8f5e81 commande CMD-48214 créée, redirection vers Vertige Paiements
+2026-11-27T21:40:30.997+01:00 INFO  [web-1] pool DB : 17/20 connexions utilisées, 0 en attente
+2026-11-27T21:40:32.237+01:00 INFO  [web-2] pool DB : 18/20 connexions utilisées, 0 en attente
+2026-11-27T21:41:06.991+01:00 ERROR [web-2] req=c36493fb POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 26 en attente)
+2026-11-27T21:41:24.756+01:00 WARN  [web-2] req=99c2f8f1 GET /checkout : bloc recommandations lent (2656 ms)
+2026-11-27T21:41:37.445+01:00 WARN  [web-2] req=969f252e GET /checkout : bloc recommandations lent (3345 ms)
+2026-11-27T21:42:06.554+01:00 WARN  [web-1] req=38dad446 GET /checkout : bloc recommandations lent (4454 ms)
+2026-11-27T21:42:22.610+01:00 WARN  [web-1] req=d5c68216 GET /checkout : bloc recommandations lent (4510 ms)
+2026-11-27T21:42:34.411+01:00 INFO  [web-1] req=c43f7d3c commande CMD-48216 créée, redirection vers Vertige Paiements
+2026-11-27T21:44:38.308+01:00 WARN  [web-2] req=57e54938 GET /checkout : bloc recommandations lent (4208 ms)
+2026-11-27T21:45:01.572+01:00 WARN  [web-1] req=234e5dea GET /checkout : bloc recommandations lent (4472 ms)
+2026-11-27T21:45:30.863+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 32 en attente
+2026-11-27T21:45:32.270+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 35 en attente
+2026-11-27T21:46:09.990+01:00 ERROR [web-1] req=82bc0f12 POST /checkout/valider : délai de traitement dépassé (10 s) en attente d'une connexion DB, requête abandonnée
+2026-11-27T21:46:16.791+01:00 INFO  [web-1] req=221f7ee2 commande CMD-48218 créée, redirection vers Vertige Paiements
+2026-11-27T21:46:35.001+01:00 ERROR [web-2] req=64123c80 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 29 en attente)
+2026-11-27T21:47:42.007+01:00 ERROR [web-2] req=c366f625 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 23 en attente)
+2026-11-27T21:47:58.018+01:00 ERROR [web-1] req=3cf1ad38 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 33 en attente)
+2026-11-27T21:48:20.018+01:00 ERROR [web-2] req=46f8b60d POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 21 en attente)
+2026-11-27T21:48:20.341+01:00 WARN  [web-2] Vertige Paiements : création de session de paiement lente (3 120 ms)
+2026-11-27T21:48:49.359+01:00 INFO  [web-1] req=67ee280d commande CMD-48221 créée, redirection vers Vertige Paiements
+2026-11-27T21:49:05.902+01:00 WARN  [web-1] Vertige Paiements : création de session de paiement lente (2 870 ms)
+2026-11-27T21:49:10.996+01:00 ERROR [web-1] req=9c1e5d26 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 23 en attente)
+2026-11-27T21:49:23.009+01:00 ERROR [web-1] req=842084b8 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 30 en attente)
+2026-11-27T21:49:41.990+01:00 ERROR [web-2] req=d8daab8b POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 40 en attente)
+2026-11-27T21:50:14.943+01:00 INFO  [web-2] req=cf65416d commande CMD-48224 créée, redirection vers Vertige Paiements
+2026-11-27T21:50:30.947+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 37 en attente
+2026-11-27T21:50:32.484+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 12 en attente
+2026-11-27T21:50:39.002+01:00 ERROR [web-1] req=cafcc562 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 14 en attente)
+2026-11-27T21:50:56.182+01:00 INFO  [web-1] req=deac804b commande CMD-48226 créée, redirection vers Vertige Paiements
+2026-11-27T21:51:44.997+01:00 ERROR [web-1] req=856c24fc POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 23 en attente)
+2026-11-27T21:51:55.003+01:00 ERROR [web-1] req=b8d724bf POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 26 en attente)
+2026-11-27T21:52:14.070+01:00 WARN  [web-2] requête refusée (400) : chemin invalide /checkout/../../etc/passwd depuis 192.0.2.66
+2026-11-27T21:52:42.020+01:00 ERROR [web-2] req=c4e86710 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 40 en attente)
+2026-11-27T21:53:33.991+01:00 ERROR [web-1] req=1f76c167 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 37 en attente)
+2026-11-27T21:54:27.013+01:00 ERROR [web-1] req=2a6186c3 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 28 en attente)
+2026-11-27T21:54:40.997+01:00 ERROR [web-2] req=ae01a798 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 28 en attente)
+2026-11-27T21:55:11.743+01:00 WARN  [web-1] req=721e4674 GET /checkout : bloc recommandations lent (4643 ms)
+2026-11-27T21:55:30.508+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 29 en attente
+2026-11-27T21:55:32.128+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 23 en attente
+2026-11-27T21:55:37.241+01:00 INFO  [web-1] req=1d383bd9 commande CMD-48231 créée, redirection vers Vertige Paiements
+2026-11-27T21:56:38.017+01:00 ERROR [web-2] req=03fc298b POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 37 en attente)
+2026-11-27T21:57:12.010+01:00 ERROR [web-1] req=b966e3e3 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 23 en attente)
+2026-11-27T21:57:58.999+01:00 ERROR [web-1] req=4d7f440a POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 20 en attente)
+2026-11-27T21:58:14.653+01:00 ERROR [web-1] newsletter : échec d'envoi du lot 12/40 (SMTP 451 4.7.1 greylisting), nouvel essai dans 25 min
+2026-11-27T22:00:07.998+01:00 ERROR [web-1] req=1a20ff47 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 16 en attente)
+2026-11-27T22:00:30.057+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 31 en attente
+2026-11-27T22:00:32.877+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 29 en attente
+2026-11-27T22:01:29.018+01:00 ERROR [web-1] req=0f1ddbe7 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 39 en attente)
+2026-11-27T22:02:10.004+01:00 WARN  [monitoring] taux d'erreur POST /checkout/valider : 38 % sur 5 min (seuil 5 %), alerte envoyée à l'astreinte
+2026-11-27T22:02:30.006+01:00 ERROR [web-1] req=d4f25464 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 25 en attente)
+2026-11-27T22:02:42.013+01:00 ERROR [web-2] req=c03a6f75 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 40 en attente)
+2026-11-27T22:03:03.010+01:00 ERROR [web-1] req=8602407f POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 18 en attente)
+2026-11-27T22:04:12.016+01:00 ERROR [web-2] req=f9d0c66a POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 35 en attente)
+2026-11-27T22:04:32.015+01:00 ERROR [web-2] req=a0bedcbd POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 31 en attente)
+2026-11-27T22:05:03.273+01:00 INFO  [web-1] req=5f0e002b commande CMD-48238 créée, redirection vers Vertige Paiements
+2026-11-27T22:05:30.409+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 35 en attente
+2026-11-27T22:05:32.309+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 25 en attente
+2026-11-27T22:05:42.018+01:00 ERROR [web-2] req=ffbd98a5 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 34 en attente)
+2026-11-27T22:05:51.708+01:00 INFO  [web-1] req=544cd568 commande CMD-48240 créée, redirection vers Vertige Paiements
+2026-11-27T22:06:13.990+01:00 ERROR [web-2] req=702d901a POST /checkout/valider : délai de traitement dépassé (10 s) en attente d'une connexion DB, requête abandonnée
+2026-11-27T22:06:31.777+01:00 INFO  [astreinte] alerte prise en charge par c.berthier
+2026-11-27T22:06:52.004+01:00 ERROR [web-2] req=5df90bec POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 37 en attente)
+2026-11-27T22:07:22.929+01:00 INFO  [web-1] req=9ff29322 commande CMD-48243 créée, redirection vers Vertige Paiements
+2026-11-27T22:07:54.012+01:00 ERROR [web-1] req=3659338e POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 17 en attente)
+2026-11-27T22:08:10.001+01:00 ERROR [web-2] req=6607c93a POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 24 en attente)
+2026-11-27T22:08:23.759+01:00 INFO  [web-1] req=3045f5ed commande CMD-48246 créée, redirection vers Vertige Paiements
+2026-11-27T22:08:38.005+01:00 ERROR [web-1] req=955c53a2 POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 27 en attente)
+2026-11-27T22:09:08.780+01:00 INFO  [web-1] req=7ce0ed20 commande CMD-48248 créée, redirection vers Vertige Paiements
+2026-11-27T22:09:12.450+01:00 INFO  [deploy] rollback vers v2.13.4 démarré par c.berthier (motif : erreurs checkout depuis le déploiement de 21:31)
+2026-11-27T22:09:40.001+01:00 ERROR [web-1] req=3d34c727 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 32 en attente)
+2026-11-27T22:10:03.016+01:00 ERROR [web-1] req=cb6334ec POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 21 en attente)
+2026-11-27T22:10:16.343+01:00 INFO  [web-2] req=a2a88197 commande CMD-48249 créée, redirection vers Vertige Paiements
+2026-11-27T22:10:30.046+01:00 WARN  [web-1] pool DB : 20/20 connexions utilisées, 34 en attente
+2026-11-27T22:10:32.941+01:00 WARN  [web-2] pool DB : 20/20 connexions utilisées, 32 en attente
+2026-11-27T22:10:45.658+01:00 WARN  [web-1] req=ebe75312 GET /checkout : bloc recommandations lent (3558 ms)
+2026-11-27T22:11:27.013+01:00 ERROR [web-2] req=12b6008d POST /checkout/valider : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 30 en attente)
+2026-11-27T22:12:10.122+01:00 INFO  [web-1] boutique v2.13.4 démarrée (Node 24.11, pool DB max=20, délai d'attente=5000 ms)
+2026-11-27T22:12:30.015+01:00 ERROR [web-2] req=0e1e3408 POST /panier/ajouter : impossible d'obtenir une connexion au pool DB après 5000 ms (20/20 utilisées, 20 en attente)
+2026-11-27T22:12:39.228+01:00 INFO  [web-1] req=3fd3719b commande CMD-48251 créée, redirection vers Vertige Paiements
+2026-11-27T22:13:05.316+01:00 INFO  [web-2] boutique v2.13.4 démarrée (Node 24.11, pool DB max=20, délai d'attente=5000 ms)
+2026-11-27T22:13:20.000+01:00 INFO  [deploy] rollback v2.13.4 terminé : 2/2 instances saines
+2026-11-27T22:13:31.394+01:00 INFO  [web-2] req=46ea33c8 commande CMD-48252 créée, redirection vers Vertige Paiements
+2026-11-27T22:14:15.444+01:00 INFO  [web-2] req=ad9a573b commande CMD-48253 créée, redirection vers Vertige Paiements
+2026-11-27T22:15:29.312+01:00 INFO  [web-2] req=2c0edd3c commande CMD-48254 créée, redirection vers Vertige Paiements
+2026-11-27T22:15:30.328+01:00 INFO  [web-1] pool DB : 9/20 connexions utilisées, 0 en attente
+2026-11-27T22:15:32.402+01:00 INFO  [web-2] pool DB : 6/20 connexions utilisées, 0 en attente
+2026-11-27T22:17:01.395+01:00 INFO  [web-1] req=42d61a9d commande CMD-48255 créée, redirection vers Vertige Paiements
+2026-11-27T22:17:53.361+01:00 INFO  [web-1] req=3521e62a commande CMD-48256 créée, redirection vers Vertige Paiements
+2026-11-27T22:18:54.357+01:00 INFO  [web-1] req=a1c4bab8 commande CMD-48257 créée, redirection vers Vertige Paiements
+2026-11-27T22:19:05.327+01:00 INFO  [web-1] req=2117642e commande CMD-48258 créée, redirection vers Vertige Paiements
+2026-11-27T22:19:47.333+01:00 INFO  [web-2] req=5932e025 commande CMD-48259 créée, redirection vers Vertige Paiements
+2026-11-27T22:20:05.500+01:00 INFO  [monitoring] taux d'erreur POST /checkout/valider : 0,4 % sur 5 min, alerte résolue
+2026-11-27T22:20:30.428+01:00 INFO  [web-1] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T22:20:32.063+01:00 INFO  [web-2] pool DB : 5/20 connexions utilisées, 0 en attente
+2026-11-27T22:20:36.334+01:00 INFO  [web-2] req=720aaf4a commande CMD-48260 créée, redirection vers Vertige Paiements
+2026-11-27T22:23:14.980+01:00 INFO  [web-1] newsletter : lot 12/40 envoyé au 2e essai
+2026-11-27T22:25:30.804+01:00 INFO  [web-1] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T22:25:32.760+01:00 INFO  [web-2] pool DB : 3/20 connexions utilisées, 0 en attente
+2026-11-27T22:27:55.572+01:00 INFO  [web-2] req=9676bba9 commande CMD-48261 créée, redirection vers Vertige Paiements
+2026-11-27T22:28:33.061+01:00 WARN  [web-2] disque /var/log rempli à 81 % (seuil 80 %)
+2026-11-27T22:28:46.391+01:00 INFO  [web-1] req=c48c52e6 commande CMD-48262 créée, redirection vers Vertige Paiements
+2026-11-27T22:30:30.846+01:00 INFO  [web-1] pool DB : 5/20 connexions utilisées, 0 en attente
+2026-11-27T22:30:32.012+01:00 INFO  [web-2] pool DB : 4/20 connexions utilisées, 0 en attente

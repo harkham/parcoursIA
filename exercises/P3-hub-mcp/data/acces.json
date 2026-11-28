@@ -1,0 +1,53 @@
+{
+  "description": "Rôles des clients du hub MCP Cordée. Les jetons ne sont JAMAIS dans ce fichier : chaque jeton est fourni par l'environnement et associé à un rôle (voir le cahier des charges). Un rôle absent de cette liste n'a accès à rien.",
+  "version": "2026-11-28",
+  "roles": {
+    "agent-sav": {
+      "description": "L'agent du service client (ton agent du projet, ou celui du projet P1) : répond aux clients et ouvre des tickets.",
+      "outils": [
+        "rechercher_produits",
+        "fiche_produit",
+        "verifier_stock",
+        "trouver_client",
+        "commandes_client",
+        "trouver_commande",
+        "suivi_colis",
+        "lister_tickets",
+        "rechercher_docs",
+        "creer_ticket"
+      ],
+      "ressources": ["docs"],
+      "prompts": ["*"]
+    },
+    "claude-code-dev": {
+      "description": "Les développeurs du site, depuis Claude Code : catalogue et documentation, aucune donnée client.",
+      "outils": ["rechercher_produits", "fiche_produit", "verifier_stock", "rechercher_docs"],
+      "ressources": ["docs"],
+      "prompts": ["brief_produit"]
+    },
+    "app-achats": {
+      "description": "L'application de l'équipe achats : catalogue et stocks uniquement.",
+      "outils": ["rechercher_produits", "fiche_produit", "verifier_stock"],
+      "ressources": [],
+      "prompts": []
+    },
+    "conseiller-sav": {
+      "description": "Un conseiller humain du service client, depuis Claude Code ou Claude Desktop : tout ce que fait l'agent, plus la consultation des tickets de toute l'équipe.",
+      "outils": [
+        "rechercher_produits",
+        "fiche_produit",
+        "verifier_stock",
+        "trouver_client",
+        "commandes_client",
+        "trouver_commande",
+        "suivi_colis",
+        "lister_tickets",
+        "rechercher_docs",
+        "creer_ticket"
+      ],
+      "ressources": ["docs"],
+      "prompts": ["*"]
+    }
+  },
+  "noms_d_outils_suggeres": "Les noms ci-dessus sont une suggestion cohérente avec le guide : si tu nommes tes outils autrement, adapte ce fichier (c'est ta configuration)."
+}

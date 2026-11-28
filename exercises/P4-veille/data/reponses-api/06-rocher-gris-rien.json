@@ -1,0 +1,66 @@
+{
+  "id": "msg_017biWHxcD7od1iQZ2zCCgAR",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EqCWZ3X/sFu9yd+D76FhWnYmwyQzYm0y0xRJgpqYGKOXDLI95DtS/91h0ZOJZgkToxzb7COOyY4eJ5WA5/zcG00e1KlOuE5VtK5LAJo5XpI1zi/2UMa5jAk0VT5LH8OAcx"
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01HyPdPVnph1K2oQFGEJQxjp",
+      "name": "web_search",
+      "input": {
+        "query": "Ateliers du Rocher Gris Annecy actualités"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01HyPdPVnph1K2oQFGEJQxjp",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://rocher-gris.example/atelier",
+          "title": "L'atelier | Les Ateliers du Rocher Gris, Annecy",
+          "page_age": "15 septembre 2026",
+          "encrypted_content": "EqtJAClAFq1ZiAKUYKivcAaRmIXtzTLrIWJ6rtxMO5M+ruxadyfQBAotExBkp+mw8kMi+g7ZgTU0LCKz5tpN+f71Op1d5rTGhYcYSkKHcQn1hQ6QnUJFaD4v2BojDZ9/2f7xrTkbTg6LLWta9FKgFR3sj7uz7vOTalkSqXElfuGj4LDZsPi3WnFpC8JcsQjxS2aKcGDVMzWG2Bvs2ZhTkwHbiQK/1wbEobA7xhMlrPfsXT5T1UubUSwJ4+4KRg7eNR59HZWcN3P8qXJJjPE2ghpI7Xy8e1EuZvFIrX7A"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://annuaire-artisans.example/annecy/ateliers-du-rocher-gris",
+          "title": "Les Ateliers du Rocher Gris - réparation de matériel outdoor - Annecy",
+          "page_age": null,
+          "encrypted_content": "EqMXMf4vPXz+JNOV3a+pendlUYXtBSYxhkqZGKSNwcke9kkbw6JcafGSoRkymNlM970QE93esPFkyj6NlmWuzGclBMPSM577tQA1Ip52I6AIS4IO0kblrOrrawwiCYLQOqSbiQgDjCIYL00RuyZ84td09hjz558+xOCN/kEVdS0sv0QzMizSBRU6PYoy+WvU3P0VCylT4mNgzPEuSyMQmWf2KXIfktVgXDTOr1OR5UHeV43HVdrpZ0iBPKgWTsXaGAIlRQIrp2hU70ePIbCXMXbYT3T9U4xL8m1bBv7g"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Je n'ai trouvé aucune information publiée entre le 23 et le 29 novembre sur Les Ateliers du Rocher Gris. La page la plus récente de leur site date du 15 septembre (présentation de l'atelier) et ne mentionne ni nouveau tarif ni nouvelle offre.",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4105,
+    "output_tokens": 410,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 1,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard"
+  }
+}

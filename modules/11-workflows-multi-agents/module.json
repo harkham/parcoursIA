@@ -1,0 +1,20 @@
+{
+  "id": "11",
+  "kind": "module",
+  "title": "Workflows et multi-agents : orchestrer plusieurs appels",
+  "summary": "Un seul appel ne suffit plus : tu enchaînes, routes, parallélises et fais relire. Les cinq motifs d'orchestration, workflow ou agent, petit modèle pour les sous-tâches, concurrence bornée et coût par étape.",
+  "duration": "2 h 30",
+  "objectives": [
+    "Choisir entre un appel unique, un workflow piloté par le code et un agent piloté par le modèle",
+    "Mettre en œuvre les cinq motifs : chaînage, routage, parallélisation, orchestrateur-travailleurs, évaluateur-optimiseur",
+    "Confier une sous-tâche simple à un modèle moins cher, et savoir comment en mesurer la qualité",
+    "Traiter un lot en parallèle avec une concurrence bornée, sans qu'un échec isolé fasse tomber le lot",
+    "Agréger les tokens et le coût par étape et par modèle d'un pipeline multi-appels",
+    "Juger quand une architecture multi-agents vaut son coût"
+  ],
+  "exercise": {
+    "dir": "11-pipeline-mails",
+    "title": "Pipeline de réponse aux mails",
+    "pitch": "Un pipeline qui trie chaque mail du service client, le confie au rédacteur spécialisé de sa catégorie, fait relire le brouillon selon la charte, et traite toute la boîte en parallèle."
+  }
+}

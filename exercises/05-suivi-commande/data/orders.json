@@ -1,0 +1,211 @@
+[
+  {
+    "order_id": "CMD-1038",
+    "placed_at": "2026-11-05",
+    "customer": "Thomas Girard",
+    "status": "delivered",
+    "items": [
+      { "sku": "BAU-ASC-M", "name": "Baudrier Ascension, taille M", "quantity": 1, "unit_price_eur": 69.9 },
+      { "sku": "ASS-TUBE-HMS", "name": "Système d'assurage tube + mousqueton HMS", "quantity": 1, "unit_price_eur": 34.9 }
+    ],
+    "shipping_eur": 12.9,
+    "total_eur": 117.7,
+    "delivery": { "method": "Rapide Sommet, express 24 h", "city": "Grenoble (38)" },
+    "tracking_numbers": ["RS-30117745"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1039",
+    "placed_at": "2026-11-08",
+    "customer": "Inès Bertrand",
+    "status": "cancelled",
+    "items": [
+      { "sku": "CHA-GRIP-39", "name": "Chaussons d'escalade Grip, pointure 39", "quantity": 1, "unit_price_eur": 99.0 }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 103.9,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Chambéry (73)" },
+    "tracking_numbers": [],
+    "note": "Annulée le 2026-11-09 à la demande de la cliente (doublon de la commande CMD-1040). Remboursement de 103,90 € émis le 2026-11-10 sur la carte bancaire utilisée (3 à 5 jours ouvrés selon la banque)."
+  },
+  {
+    "order_id": "CMD-1040",
+    "placed_at": "2026-11-08",
+    "customer": "Inès Bertrand",
+    "status": "delivered",
+    "items": [
+      { "sku": "CHA-GRIP-39", "name": "Chaussons d'escalade Grip, pointure 39", "quantity": 1, "unit_price_eur": 99.0 },
+      { "sku": "MAG-BLOC-250", "name": "Magnésie en bloc 250 g", "quantity": 2, "unit_price_eur": 8.9 }
+    ],
+    "shipping_eur": 3.9,
+    "total_eur": 120.7,
+    "delivery": { "method": "Relais Cimes, point relais", "city": "Chambéry (73)" },
+    "tracking_numbers": ["RC-55820413"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1041",
+    "placed_at": "2026-11-14",
+    "customer": "Julien Fabre",
+    "status": "partially_shipped",
+    "items": [
+      { "sku": "PAD-BLOC-120", "name": "Crash pad Bloc 120", "quantity": 1, "unit_price_eur": 189.0 },
+      { "sku": "CAS-PAROI", "name": "Casque d'escalade Paroi", "quantity": 1, "unit_price_eur": 59.9 },
+      { "sku": "MAG-BLOC-250", "name": "Magnésie en bloc 250 g", "quantity": 1, "unit_price_eur": 8.9 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 257.8,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Clermont-Ferrand (63)" },
+    "tracking_numbers": ["CA-48190256"],
+    "note": "Expédition en deux fois : le crash pad Bloc 120 est en réapprovisionnement chez le fournisseur. Envoi prévu le 2026-12-03, sans frais supplémentaires."
+  },
+  {
+    "order_id": "CMD-1042",
+    "placed_at": "2026-11-23",
+    "customer": "Léa Moreau",
+    "status": "shipped",
+    "items": [
+      { "sku": "CRD-DYN-98-60", "name": "Corde dynamique 9,8 mm × 60 m", "quantity": 1, "unit_price_eur": 149.0 },
+      { "sku": "DEG-SPORT-6", "name": "Dégaines Sport (lot de 6)", "quantity": 1, "unit_price_eur": 64.9 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 213.9,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Lyon (69)" },
+    "tracking_numbers": ["CA-48219077"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1043",
+    "placed_at": "2026-11-26",
+    "customer": "Camille Roux",
+    "status": "preparing",
+    "items": [
+      { "sku": "SAC-CRETE-35", "name": "Sac à dos Crête 35 L", "quantity": 1, "unit_price_eur": 119.0 },
+      { "sku": "FRO-400", "name": "Lampe frontale 400 lumens", "quantity": 1, "unit_price_eur": 44.9 },
+      { "sku": "GOU-ISO-750", "name": "Gourde isotherme 750 ml", "quantity": 1, "unit_price_eur": 24.9 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 188.8,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Nantes (44)" },
+    "tracking_numbers": [],
+    "note": "En préparation à l'entrepôt d'Annecy. Remise au transporteur prévue le 2026-11-30."
+  },
+  {
+    "order_id": "CMD-1044",
+    "placed_at": "2026-11-24",
+    "customer": "Hugo Lefèvre",
+    "status": "pending_payment",
+    "items": [
+      { "sku": "DUV-0C", "name": "Sac de couchage Duvet 0 °C", "quantity": 1, "unit_price_eur": 219.0 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 219.0,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Strasbourg (67)" },
+    "tracking_numbers": [],
+    "note": "Paiement par virement bancaire non reçu à ce jour (référence à indiquer : CORDEE-1044). Sans paiement, la commande sera annulée automatiquement le 2026-12-01."
+  },
+  {
+    "order_id": "CMD-1045",
+    "placed_at": "2026-11-16",
+    "customer": "Manon Chevalier",
+    "status": "cancelled",
+    "items": [
+      { "sku": "TEN-BIV-UL2", "name": "Tente 2 places Bivouac UL", "quantity": 1, "unit_price_eur": 389.0 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 389.0,
+    "delivery": { "method": "TransSavoie Fret, colis volumineux", "city": "Marseille (13)" },
+    "tracking_numbers": [],
+    "note": "Annulée par Cordée le 2026-11-18 : rupture de stock chez le fournisseur, pas de réassort avant février 2027. Remboursement intégral de 389,00 € émis le 2026-11-18. Un code de réduction de 10 % (CORDEE-DESOLE-1045) a été envoyé par mail."
+  },
+  {
+    "order_id": "CMD-1046",
+    "placed_at": "2026-11-19",
+    "customer": "Nicolas Perrin",
+    "status": "shipped",
+    "items": [
+      { "sku": "TEN-REF-3", "name": "Tente 3 places Refuge", "quantity": 1, "unit_price_eur": 329.0 },
+      { "sku": "RCH-GAZ-CPT", "name": "Réchaud à gaz compact", "quantity": 1, "unit_price_eur": 49.9 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 378.9,
+    "delivery": { "method": "TransSavoie Fret, colis volumineux", "city": "Toulouse (31)" },
+    "tracking_numbers": ["TSF-7704512"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1047",
+    "placed_at": "2026-11-21",
+    "customer": "Sarah Benali",
+    "status": "shipped",
+    "items": [
+      { "sku": "TEN-REF-3", "name": "Tente 3 places Refuge", "quantity": 1, "unit_price_eur": 329.0 },
+      { "sku": "CHR-SENT-43", "name": "Chaussures de randonnée Sentier, pointure 43", "quantity": 1, "unit_price_eur": 149.0 },
+      { "sku": "BAT-TELE", "name": "Bâtons de randonnée télescopiques (paire)", "quantity": 1, "unit_price_eur": 79.9 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 557.9,
+    "delivery": { "method": "Deux colis : Rapide Sommet (petits articles) et TransSavoie Fret (tente)", "city": "Bordeaux (33)" },
+    "tracking_numbers": ["RS-30128861", "TSF-7704630"],
+    "note": "Commande expédiée en deux colis."
+  },
+  {
+    "order_id": "CMD-1048",
+    "placed_at": "2026-11-22",
+    "customer": "Mathieu Gauthier",
+    "status": "shipped",
+    "items": [
+      { "sku": "VES-ORAGE-L", "name": "Veste imperméable Orage, taille L", "quantity": 1, "unit_price_eur": 179.0 }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 179.0,
+    "delivery": { "method": "Colis Alpins, standard 2 à 4 jours ouvrés", "city": "Grenoble (38)" },
+    "tracking_numbers": ["CA-48233490"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1049",
+    "placed_at": "2026-11-21",
+    "customer": "Chloé Vidal",
+    "status": "shipped",
+    "items": [
+      { "sku": "CAS-PAROI", "name": "Casque d'escalade Paroi", "quantity": 1, "unit_price_eur": 59.9 },
+      { "sku": "FRO-400", "name": "Lampe frontale 400 lumens", "quantity": 1, "unit_price_eur": 44.9 }
+    ],
+    "shipping_eur": 3.9,
+    "total_eur": 108.7,
+    "delivery": { "method": "Relais Cimes, point relais", "city": "Annecy (74)" },
+    "tracking_numbers": ["RC-55839127"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1050",
+    "placed_at": "2026-11-27",
+    "customer": "Antoine Masson",
+    "status": "shipped",
+    "items": [
+      { "sku": "CRD-DYN-98-60", "name": "Corde dynamique 9,8 mm × 60 m", "quantity": 1, "unit_price_eur": 149.0 },
+      { "sku": "BAU-ASC-M", "name": "Baudrier Ascension, taille M", "quantity": 1, "unit_price_eur": 69.9 }
+    ],
+    "shipping_eur": 12.9,
+    "total_eur": 231.8,
+    "delivery": { "method": "Rapide Sommet, express 24 h", "city": "Paris (75)" },
+    "tracking_numbers": ["RS-30131402"],
+    "note": null
+  },
+  {
+    "order_id": "CMD-1051",
+    "placed_at": "2026-11-20",
+    "customer": "Émilie Brunet",
+    "status": "delivered",
+    "items": [
+      { "sku": "CHA-GRIP-38", "name": "Chaussons d'escalade Grip, pointure 38", "quantity": 1, "unit_price_eur": 99.0 },
+      { "sku": "MAG-BLOC-250", "name": "Magnésie en bloc 250 g", "quantity": 1, "unit_price_eur": 8.9 }
+    ],
+    "shipping_eur": 14.9,
+    "total_eur": 122.8,
+    "delivery": { "method": "Colis Alpins, international 4 à 6 jours ouvrés", "city": "Liège (Belgique)" },
+    "tracking_numbers": ["CA-48201188"],
+    "note": null
+  }
+]

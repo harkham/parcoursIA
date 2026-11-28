@@ -1,0 +1,73 @@
+[
+  {
+    "id": "dep-5398",
+    "service": "catalogue",
+    "version": "1.31.0",
+    "debut": "2026-11-16T10:12:00+01:00",
+    "fin": "2026-11-16T10:15:40+01:00",
+    "par": "ci-gitlab",
+    "commit": "a41c9e0",
+    "statut": "termine",
+    "changements": ["Filtres de recherche par poids pour les sacs", "Correction de l'ordre des tailles dans les fiches chaussons"]
+  },
+  {
+    "id": "dep-5431",
+    "service": "front",
+    "version": "4.8.2",
+    "debut": "2026-11-20T09:30:00+01:00",
+    "fin": "2026-11-20T09:33:10+01:00",
+    "par": "ci-gitlab",
+    "commit": "77d01b2",
+    "statut": "termine",
+    "changements": ["Bandeau Black Friday", "Compte à rebours sur la page d'accueil"]
+  },
+  {
+    "id": "dep-5467",
+    "service": "paiement",
+    "version": "3.4.1",
+    "debut": "2026-11-24T14:05:00+01:00",
+    "fin": "2026-11-24T14:07:30+01:00",
+    "par": "ci-gitlab",
+    "commit": "c3e88f4",
+    "statut": "termine",
+    "changements": ["Délai d'attente du prestataire PayAlpes porté de 8 à 10 secondes", "Un nouvel essai automatique en cas de délai dépassé"]
+  },
+  {
+    "id": "dep-5502",
+    "service": "checkout",
+    "version": "2.13.2",
+    "debut": "2026-11-25T11:00:00+01:00",
+    "fin": "2026-11-25T11:03:20+01:00",
+    "par": "ci-gitlab",
+    "commit": "5be2a17",
+    "statut": "termine",
+    "changements": ["Correctif : arrondi des frais de port pour la Suisse"]
+  },
+  {
+    "id": "dep-5521",
+    "service": "checkout",
+    "version": "2.14.0",
+    "debut": "2026-11-27T21:30:12+01:00",
+    "fin": "2026-11-27T21:31:56+01:00",
+    "par": "ci-gitlab",
+    "commit": "8f3a2c1",
+    "statut": "annule par retour arriere",
+    "changements": [
+      "Réservation du stock dès l'ajout au panier (au lieu de la validation de commande)",
+      "Migration 0047_index_stock_reservations : renommage et réorganisation des index de la table stock_reservations",
+      "Journalisation des durées de réservation"
+    ],
+    "note": "Déploiement hors fenêtre habituelle (gel des déploiements pendant le Black Friday non appliqué au pipeline checkout)."
+  },
+  {
+    "id": "dep-5522",
+    "service": "checkout",
+    "version": "2.13.2",
+    "debut": "2026-11-27T23:41:05+01:00",
+    "fin": "2026-11-27T23:42:03+01:00",
+    "par": "l.guerin",
+    "commit": "5be2a17",
+    "statut": "termine",
+    "changements": ["Retour arrière vers 2.13.2 (code uniquement : la migration 0047 n'est pas annulée)"]
+  }
+]

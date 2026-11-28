@@ -1,0 +1,20 @@
+{
+  "id": "02",
+  "kind": "module",
+  "title": "Prompt engineering : écrire des prompts qui marchent",
+  "summary": "Un prompt est un brief : du contexte et des raisons plutôt que des ordres criés, un rôle, des exemples bien choisis, des balises qui séparent instructions et données, un format de sortie clair. Puis une méthode pour itérer, et une première défense contre l'injection de prompt.",
+  "duration": "2 h 30",
+  "objectives": [
+    "Rédiger un system prompt qui donne le contexte et les raisons plutôt qu'une liste d'ordres",
+    "Choisir et présenter des exemples (few-shot) variés sans que le modèle les recopie",
+    "Séparer instructions et données avec des balises XML, et empêcher une donnée de fermer sa balise",
+    "Décrire le format de sortie par l'usage qui en sera fait, sans prefill ni plafond chiffré arbitraire",
+    "Construire les prompts dans le code avec des gabarits : un system stable, un message user pour les données",
+    "Itérer sur un petit jeu de cas réels, et limiter l'effet d'une injection de prompt par la conception"
+  ],
+  "exercise": {
+    "dir": "02-redacteur-reponses",
+    "title": "Rédacteur de réponses",
+    "pitch": "Un outil en ligne de commande qui rédige le brouillon de réponse à un mail client, selon la charte éditoriale de Cordée et la fiche du client, sans se laisser détourner par un mail piégé."
+  }
+}

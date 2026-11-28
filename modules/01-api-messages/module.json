@@ -1,0 +1,20 @@
+{
+  "id": "01",
+  "kind": "module",
+  "title": "L'API Messages : maîtriser chaque paramètre",
+  "summary": "Un appel à Claude qui tient en production : system prompt, contenus multi-blocs, max_tokens et réflexion, effort et choix du modèle, stop_reason sous toutes ses formes, erreurs typées, rejeux, délais et paramètres retirés.",
+  "duration": "2 h",
+  "objectives": [
+    "Séparer les instructions (system) des données (message user) et construire un contenu multi-blocs texte + image",
+    "Dimensionner max_tokens en tenant compte de la réflexion, et régler la profondeur avec output_config.effort",
+    "Choisir un modèle et un niveau d'effort selon le compromis coût / qualité / latence",
+    "Traiter chaque stop_reason : end_turn, max_tokens, stop_sequence, refusal (avec stop_details), et savoir où mènent tool_use et pause_turn",
+    "Rattraper les erreurs typées du SDK, s'appuyer sur ses rejeux automatiques et ses délais, et journaliser l'identifiant de requête",
+    "Reconnaître les paramètres retirés (temperature, top_p, top_k, prefill, budget_tokens) et ce qui les remplace"
+  ],
+  "exercise": {
+    "dir": "01-resumeur-tickets",
+    "title": "Résumeur de tickets SAV",
+    "pitch": "Un outil en ligne de commande qui résume un ticket du service client en trois lignes, et qui sait quoi faire quand la réponse est coupée, refusée ou que l'API flanche."
+  }
+}

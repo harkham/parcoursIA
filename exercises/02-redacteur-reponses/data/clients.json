@@ -1,0 +1,176 @@
+[
+  {
+    "id": "CLI-2041",
+    "civilite": "Madame",
+    "prenom": "Hélène",
+    "nom": "Garnier",
+    "email": "h.garnier@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2019-04",
+    "nombre_commandes": 7,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1192",
+        "date": "2026-11-19",
+        "articles": ["Chaussures de randonnée Sentier, pointure 41"],
+        "statut": "livrée le 21/11/2026"
+      }
+    ],
+    "notes_internes": []
+  },
+  {
+    "id": "CLI-2049",
+    "civilite": "Monsieur",
+    "prenom": "Romain",
+    "nom": "Lacroix",
+    "email": "romain.lacroix@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2024-06",
+    "nombre_commandes": 3,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1158",
+        "date": "2026-11-02",
+        "articles": ["Tente 2 places Bivouac UL"],
+        "statut": "indiquée livrée le 12/11/2026 par Rapide Sommet, colis non reçu selon le client"
+      }
+    ],
+    "notes_internes": [
+      "14/11 : appel du client, enquête ouverte auprès de Rapide Sommet (réf. RS-55812).",
+      "21/11 : relance du transporteur, pas de réponse à ce jour."
+    ]
+  },
+  {
+    "id": "CLI-2052",
+    "civilite": "Madame",
+    "prenom": "Agnès",
+    "nom": "Morin",
+    "email": "agnes.morin@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2022-03",
+    "nombre_commandes": 5,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1088",
+        "date": "2026-09-22",
+        "articles": ["Veste imperméable Orage, taille M"],
+        "statut": "livrée le 25/09/2026"
+      }
+    ],
+    "notes_internes": []
+  },
+  {
+    "id": "CLI-2058",
+    "civilite": "Monsieur",
+    "prenom": "Thomas",
+    "nom": "Rey",
+    "email": "thomas.rey@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2025-01",
+    "nombre_commandes": 2,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1201",
+        "date": "2026-11-21",
+        "articles": ["Sac de couchage Duvet 0 °C", "Lampe frontale 400 lumens"],
+        "statut": "expédiée le 23/11/2026 avec Colis Alpins, en transit ; retard signalé sur la plateforme de Chambéry, nouvelle livraison estimée entre le 30/11 et le 02/12"
+      }
+    ],
+    "notes_internes": []
+  },
+  {
+    "id": "CLI-2063",
+    "civilite": "Madame",
+    "prenom": "Mathilde",
+    "nom": "Caron",
+    "email": "mathilde.caron@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2023-10",
+    "nombre_commandes": 4,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1149",
+        "date": "2026-10-30",
+        "articles": ["Lampe frontale 400 lumens", "Gourde isotherme 750 ml"],
+        "statut": "livrée le 03/11/2026"
+      }
+    ],
+    "notes_internes": []
+  },
+  {
+    "id": "CLI-2066",
+    "civilite": "Madame",
+    "prenom": "Fiona",
+    "nom": "McAllister",
+    "email": "fiona.mcallister@example-uk.example",
+    "langue": "en",
+    "client_depuis": "2026-11",
+    "nombre_commandes": 1,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1176",
+        "date": "2026-11-16",
+        "articles": ["Baudrier Ascension, taille M"],
+        "statut": "livrée le 20/11/2026 à Édimbourg (Royaume-Uni)"
+      }
+    ],
+    "notes_internes": ["Royaume-Uni : hors Union européenne, retour par envoi international suivi, étiquette prépayée possible."]
+  },
+  {
+    "id": "CLI-2070",
+    "civilite": "Monsieur",
+    "prenom": "Paul",
+    "nom": "Lemaire",
+    "email": "paul.lemaire@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2021-05",
+    "nombre_commandes": 9,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1032",
+        "date": "2026-08-14",
+        "articles": ["Tente 2 places Bivouac UL", "Réchaud à gaz compact"],
+        "statut": "livrée le 18/08/2026"
+      }
+    ],
+    "notes_internes": ["Client très régulier, achète surtout pour le bivouac."]
+  },
+  {
+    "id": "CLI-2075",
+    "civilite": "Madame",
+    "prenom": "Julie",
+    "nom": "Barbier",
+    "email": "julie.barbier@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2020-02",
+    "nombre_commandes": 6,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1117",
+        "date": "2026-10-08",
+        "articles": ["Baudrier Ascension, taille S", "Dégaines Sport (lot de 6)"],
+        "statut": "livrée le 11/10/2026"
+      }
+    ],
+    "notes_internes": []
+  },
+  {
+    "id": "CLI-2077",
+    "civilite": "Monsieur",
+    "prenom": "Kevin",
+    "nom": "Durand",
+    "email": "k.durand@exemple.example",
+    "langue": "fr",
+    "client_depuis": "2026-10",
+    "nombre_commandes": 1,
+    "commandes_recentes": [
+      {
+        "commande": "CMD-1203",
+        "date": "2026-11-20",
+        "articles": ["Gourde isotherme 750 ml"],
+        "statut": "livrée le 24/11/2026"
+      }
+    ],
+    "notes_internes": []
+  }
+]

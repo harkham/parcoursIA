@@ -1,0 +1,20 @@
+{
+  "id": "07",
+  "kind": "module",
+  "title": "L'agent loop : construire son harness",
+  "summary": "Un agent, c'est une boucle et tout ce qui l'entoure : conditions d'arrêt, plafonds d'étapes et de tokens, trace JSONL, bac à sable, troncature, approbation humaine, reprise sur erreur. Tu construis ce harness toi-même, puis tu le compares au Tool Runner du SDK.",
+  "duration": "3 h 30",
+  "objectives": [
+    "Piloter une boucle d'agent avec tous les stop_reason : end_turn, tool_use, max_tokens, refusal, pause_turn",
+    "Borner un agent par un plafond d'appels et un budget de tokens cumulés, et sortir proprement quand il est atteint",
+    "Tracer chaque appel d'outil en JSONL pour rejouer et déboguer une exécution",
+    "Traiter l'argument d'un outil comme une entrée hostile : liste blanche, bac à sable de chemins, troncature, délai, approbation humaine",
+    "Distinguer une erreur d'outil (is_error, le modèle s'adapte) d'une erreur du harness (arrêt avec un code de sortie)",
+    "Choisir entre une boucle maison et le Tool Runner du SDK, et utiliser ses crochets"
+  ],
+  "exercise": {
+    "dir": "07-analyste-logs",
+    "title": "Analyste de logs",
+    "pitch": "Un agent qui enquête seul dans les journaux de production de Cordée sur la panne du checkout de vendredi soir, avec un harness qui borne, trace et protège chaque étape."
+  }
+}

@@ -1,0 +1,1230 @@
+[
+  {
+    "order_id": "CMD-0702",
+    "customer_id": "CLI-0001",
+    "date": "2024-03-02",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-42",
+        "name": "Chaussons d'escalade Grip, pointure 42",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 2,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 116.8
+  },
+  {
+    "order_id": "CMD-0715",
+    "customer_id": "CLI-0004",
+    "date": "2024-04-02",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 2,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 2,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 427.8
+  },
+  {
+    "order_id": "CMD-0728",
+    "customer_id": "CLI-0018",
+    "date": "2024-04-26",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 6,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 6,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 778.8
+  },
+  {
+    "order_id": "CMD-0741",
+    "customer_id": "CLI-0004",
+    "date": "2024-05-21",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 10,
+        "unit_price_eur": 8.9
+      },
+      {
+        "sku": "BROS-PRISE",
+        "name": "Brosse à prises",
+        "quantity": 4,
+        "unit_price_eur": 6.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 116.6
+  },
+  {
+    "order_id": "CMD-0756",
+    "customer_id": "CLI-0011",
+    "date": "2024-06-15",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "GOU-ISO-750",
+        "name": "Gourde isotherme 750 ml",
+        "quantity": 1,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 143.9
+  },
+  {
+    "order_id": "CMD-0763",
+    "customer_id": "CLI-0004",
+    "date": "2024-07-08",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-L",
+        "name": "Baudrier Ascension, taille L",
+        "quantity": 4,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "ASS-TUBE-HMS",
+        "name": "Système d'assurage tube + mousqueton HMS",
+        "quantity": 4,
+        "unit_price_eur": 34.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 419.2
+  },
+  {
+    "order_id": "CMD-0779",
+    "customer_id": "CLI-0024",
+    "date": "2024-09-03",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-92-70",
+        "name": "Corde dynamique 9,2 mm × 70 m",
+        "quantity": 3,
+        "unit_price_eur": 189.0
+      },
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 4,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 826.6
+  },
+  {
+    "order_id": "CMD-0788",
+    "customer_id": "CLI-0004",
+    "date": "2024-09-30",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "PAD-BLOC-120",
+        "name": "Crash pad Bloc 120",
+        "quantity": 1,
+        "unit_price_eur": 189.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 189.0
+  },
+  {
+    "order_id": "CMD-0795",
+    "customer_id": "CLI-0030",
+    "date": "2024-10-12",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "DUV-0C",
+        "name": "Sac de couchage Duvet 0 °C",
+        "quantity": 1,
+        "unit_price_eur": 219.0
+      },
+      {
+        "sku": "FRO-400",
+        "name": "Lampe frontale 400 lumens",
+        "quantity": 1,
+        "unit_price_eur": 44.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 263.9
+  },
+  {
+    "order_id": "CMD-0803",
+    "customer_id": "CLI-0007",
+    "date": "2024-11-04",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-41",
+        "name": "Chaussons d'escalade Grip, pointure 41",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 103.9
+  },
+  {
+    "order_id": "CMD-0816",
+    "customer_id": "CLI-0004",
+    "date": "2024-12-02",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 6,
+        "unit_price_eur": 59.9
+      },
+      {
+        "sku": "MOUS-VIS-3",
+        "name": "Mousquetons à vis (lot de 3)",
+        "quantity": 4,
+        "unit_price_eur": 29.7
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 478.2
+  },
+  {
+    "order_id": "CMD-0829",
+    "customer_id": "CLI-0023",
+    "date": "2025-01-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAT-TELE",
+        "name": "Bâtons de randonnée télescopiques (paire)",
+        "quantity": 1,
+        "unit_price_eur": 79.9
+      },
+      {
+        "sku": "CHR-SENT-43",
+        "name": "Chaussures de randonnée Sentier, pointure 43",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 228.9
+  },
+  {
+    "order_id": "CMD-0838",
+    "customer_id": "CLI-0004",
+    "date": "2025-02-25",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-92-70",
+        "name": "Corde dynamique 9,2 mm × 70 m",
+        "quantity": 2,
+        "unit_price_eur": 189.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 378.0
+  },
+  {
+    "order_id": "CMD-0846",
+    "customer_id": "CLI-0020",
+    "date": "2025-03-14",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "VES-ORAGE-L",
+        "name": "Veste imperméable Orage, taille L",
+        "quantity": 1,
+        "unit_price_eur": 179.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 179.0
+  },
+  {
+    "order_id": "CMD-0852",
+    "customer_id": "CLI-0016",
+    "date": "2025-04-02",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-42",
+        "name": "Chaussons d'escalade Grip, pointure 42",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "SAC-MAG-PRISE",
+        "name": "Sac à magnésie Prise",
+        "quantity": 1,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 118.9
+  },
+  {
+    "order_id": "CMD-0861",
+    "customer_id": "CLI-0004",
+    "date": "2025-04-29",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "SANG-120",
+        "name": "Sangle cousue 120 cm",
+        "quantity": 10,
+        "unit_price_eur": 12.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 129.0
+  },
+  {
+    "order_id": "CMD-0874",
+    "customer_id": "CLI-0002",
+    "date": "2025-05-23",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHR-SENT-39",
+        "name": "Chaussures de randonnée Sentier, pointure 39",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 149.0
+  },
+  {
+    "order_id": "CMD-0880",
+    "customer_id": "CLI-0008",
+    "date": "2025-06-07",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "FRO-400",
+        "name": "Lampe frontale 400 lumens",
+        "quantity": 1,
+        "unit_price_eur": 44.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 163.9
+  },
+  {
+    "order_id": "CMD-0887",
+    "customer_id": "CLI-0025",
+    "date": "2025-07-04",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "TEN-REF-3",
+        "name": "Tente 3 places Refuge",
+        "quantity": 1,
+        "unit_price_eur": 329.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 329.0
+  },
+  {
+    "order_id": "CMD-0894",
+    "customer_id": "CLI-0004",
+    "date": "2025-07-16",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 3,
+        "unit_price_eur": 64.9
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 6,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 248.1
+  },
+  {
+    "order_id": "CMD-0902",
+    "customer_id": "CLI-0013",
+    "date": "2025-07-27",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "GOU-ISO-750",
+        "name": "Gourde isotherme 750 ml",
+        "quantity": 2,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 54.7
+  },
+  {
+    "order_id": "CMD-0911",
+    "customer_id": "CLI-0004",
+    "date": "2025-09-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 2,
+        "unit_price_eur": 69.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 288.8
+  },
+  {
+    "order_id": "CMD-0918",
+    "customer_id": "CLI-0009",
+    "date": "2025-09-20",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-41",
+        "name": "Chaussons d'escalade Grip, pointure 41",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 1,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 107.9
+  },
+  {
+    "order_id": "CMD-0925",
+    "customer_id": "CLI-0027",
+    "date": "2025-10-05",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 119.0
+  },
+  {
+    "order_id": "CMD-0933",
+    "customer_id": "CLI-0003",
+    "date": "2025-10-11",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-38",
+        "name": "Chaussons d'escalade Grip, pointure 38",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "SAC-MAG-PRISE",
+        "name": "Sac à magnésie Prise",
+        "quantity": 1,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 118.9
+  },
+  {
+    "order_id": "CMD-0941",
+    "customer_id": "CLI-0014",
+    "date": "2025-11-08",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAT-TELE",
+        "name": "Bâtons de randonnée télescopiques (paire)",
+        "quantity": 1,
+        "unit_price_eur": 79.9
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 84.8
+  },
+  {
+    "order_id": "CMD-0947",
+    "customer_id": "CLI-0004",
+    "date": "2025-11-24",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 4,
+        "unit_price_eur": 59.9
+      },
+      {
+        "sku": "ASS-TUBE-HMS",
+        "name": "Système d'assurage tube + mousqueton HMS",
+        "quantity": 4,
+        "unit_price_eur": 34.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 379.2
+  },
+  {
+    "order_id": "CMD-0956",
+    "customer_id": "CLI-0007",
+    "date": "2025-12-12",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 1,
+        "unit_price_eur": 64.9
+      },
+      {
+        "sku": "MOUS-VIS-3",
+        "name": "Mousquetons à vis (lot de 3)",
+        "quantity": 1,
+        "unit_price_eur": 29.7
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 99.5
+  },
+  {
+    "order_id": "CMD-0963",
+    "customer_id": "CLI-0022",
+    "date": "2026-01-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "VES-ORAGE-M",
+        "name": "Veste imperméable Orage, taille M",
+        "quantity": 1,
+        "unit_price_eur": 179.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 179.0
+  },
+  {
+    "order_id": "CMD-0970",
+    "customer_id": "CLI-0010",
+    "date": "2026-01-30",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "FRO-400",
+        "name": "Lampe frontale 400 lumens",
+        "quantity": 1,
+        "unit_price_eur": 44.9
+      },
+      {
+        "sku": "GOU-ISO-750",
+        "name": "Gourde isotherme 750 ml",
+        "quantity": 1,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 74.7
+  },
+  {
+    "order_id": "CMD-0977",
+    "customer_id": "CLI-0004",
+    "date": "2026-02-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 2,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 2,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 427.8
+  },
+  {
+    "order_id": "CMD-0984",
+    "customer_id": "CLI-0031",
+    "date": "2026-03-03",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "DUV-0C",
+        "name": "Sac de couchage Duvet 0 °C",
+        "quantity": 1,
+        "unit_price_eur": 219.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 219.0
+  },
+  {
+    "order_id": "CMD-0990",
+    "customer_id": "CLI-0024",
+    "date": "2026-03-21",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 8,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 8,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 1038.4
+  },
+  {
+    "order_id": "CMD-0996",
+    "customer_id": "CLI-0005",
+    "date": "2026-04-10",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 119.0
+  },
+  {
+    "order_id": "CMD-1002",
+    "customer_id": "CLI-0011",
+    "date": "2026-05-02",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "TEN-BIV-UL2",
+        "name": "Tente 2 places Bivouac UL",
+        "quantity": 1,
+        "unit_price_eur": 389.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 389.0
+  },
+  {
+    "order_id": "CMD-1007",
+    "customer_id": "CLI-0004",
+    "date": "2026-05-27",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 12,
+        "unit_price_eur": 8.9
+      },
+      {
+        "sku": "SAC-MAG-PRISE",
+        "name": "Sac à magnésie Prise",
+        "quantity": 6,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 226.2
+  },
+  {
+    "order_id": "CMD-1011",
+    "customer_id": "CLI-0019",
+    "date": "2026-06-11",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-39",
+        "name": "Chaussons d'escalade Grip, pointure 39",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 103.9
+  },
+  {
+    "order_id": "CMD-1015",
+    "customer_id": "CLI-0026",
+    "date": "2026-06-29",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "PAD-BLOC-120",
+        "name": "Crash pad Bloc 120",
+        "quantity": 1,
+        "unit_price_eur": 189.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 189.0
+  },
+  {
+    "order_id": "CMD-1018",
+    "customer_id": "CLI-0029",
+    "date": "2026-07-05",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-41",
+        "name": "Chaussons d'escalade Grip, pointure 41",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "BROS-PRISE",
+        "name": "Brosse à prises",
+        "quantity": 1,
+        "unit_price_eur": 6.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 105.9
+  },
+  {
+    "order_id": "CMD-1021",
+    "customer_id": "CLI-0034",
+    "date": "2026-07-15",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "RCH-GAZ-CPT",
+        "name": "Réchaud à gaz compact",
+        "quantity": 1,
+        "unit_price_eur": 49.9
+      },
+      {
+        "sku": "GOU-ISO-750",
+        "name": "Gourde isotherme 750 ml",
+        "quantity": 1,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 79.7
+  },
+  {
+    "order_id": "CMD-1024",
+    "customer_id": "CLI-0004",
+    "date": "2026-08-19",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-92-70",
+        "name": "Corde dynamique 9,2 mm × 70 m",
+        "quantity": 1,
+        "unit_price_eur": 189.0
+      },
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 2,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 318.8
+  },
+  {
+    "order_id": "CMD-1027",
+    "customer_id": "CLI-0033",
+    "date": "2026-09-07",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 1,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "CHA-GRIP-38",
+        "name": "Chaussons d'escalade Grip, pointure 38",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 168.9
+  },
+  {
+    "order_id": "CMD-1030",
+    "customer_id": "CLI-0028",
+    "date": "2026-09-26",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "TEN-REF-3",
+        "name": "Tente 3 places Refuge",
+        "quantity": 1,
+        "unit_price_eur": 329.0
+      },
+      {
+        "sku": "RCH-GAZ-CPT",
+        "name": "Réchaud à gaz compact",
+        "quantity": 1,
+        "unit_price_eur": 49.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 378.9
+  },
+  {
+    "order_id": "CMD-1033",
+    "customer_id": "CLI-0036",
+    "date": "2026-10-14",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 1,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 64.8
+  },
+  {
+    "order_id": "CMD-1035",
+    "customer_id": "CLI-0021",
+    "date": "2026-10-22",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "BAT-TELE",
+        "name": "Bâtons de randonnée télescopiques (paire)",
+        "quantity": 1,
+        "unit_price_eur": 79.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 198.9
+  },
+  {
+    "order_id": "CMD-1036",
+    "customer_id": "CLI-0004",
+    "date": "2026-10-28",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-L",
+        "name": "Baudrier Ascension, taille L",
+        "quantity": 3,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 3,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 389.4
+  },
+  {
+    "order_id": "CMD-1037",
+    "customer_id": "CLI-0016",
+    "date": "2026-11-03",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 149.0
+  },
+  {
+    "order_id": "CMD-1038",
+    "customer_id": "CLI-0001",
+    "date": "2026-11-05",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 1,
+        "unit_price_eur": 69.9
+      },
+      {
+        "sku": "ASS-TUBE-HMS",
+        "name": "Système d'assurage tube + mousqueton HMS",
+        "quantity": 1,
+        "unit_price_eur": 34.9
+      }
+    ],
+    "shipping_eur": 12.9,
+    "total_eur": 117.7
+  },
+  {
+    "order_id": "CMD-1039",
+    "customer_id": "CLI-0002",
+    "date": "2026-11-08",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "CHA-GRIP-39",
+        "name": "Chaussons d'escalade Grip, pointure 39",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      }
+    ],
+    "shipping_eur": 4.9,
+    "total_eur": 103.9
+  },
+  {
+    "order_id": "CMD-1040",
+    "customer_id": "CLI-0002",
+    "date": "2026-11-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-39",
+        "name": "Chaussons d'escalade Grip, pointure 39",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 2,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 3.9,
+    "total_eur": 120.7
+  },
+  {
+    "order_id": "CMD-1041",
+    "customer_id": "CLI-0004",
+    "date": "2026-11-14",
+    "status": "partially_shipped",
+    "items": [
+      {
+        "sku": "PAD-BLOC-120",
+        "name": "Crash pad Bloc 120",
+        "quantity": 1,
+        "unit_price_eur": 189.0
+      },
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 1,
+        "unit_price_eur": 59.9
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 1,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 257.8
+  },
+  {
+    "order_id": "CMD-1042",
+    "customer_id": "CLI-0003",
+    "date": "2026-11-23",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "DEG-SPORT-6",
+        "name": "Dégaines Sport (lot de 6)",
+        "quantity": 1,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 213.9
+  },
+  {
+    "order_id": "CMD-1043",
+    "customer_id": "CLI-0005",
+    "date": "2026-11-26",
+    "status": "preparing",
+    "items": [
+      {
+        "sku": "SAC-CRETE-35",
+        "name": "Sac à dos Crête 35 L",
+        "quantity": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "FRO-400",
+        "name": "Lampe frontale 400 lumens",
+        "quantity": 1,
+        "unit_price_eur": 44.9
+      },
+      {
+        "sku": "GOU-ISO-750",
+        "name": "Gourde isotherme 750 ml",
+        "quantity": 1,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 188.8
+  },
+  {
+    "order_id": "CMD-1044",
+    "customer_id": "CLI-0006",
+    "date": "2026-11-24",
+    "status": "pending_payment",
+    "items": [
+      {
+        "sku": "DUV-0C",
+        "name": "Sac de couchage Duvet 0 °C",
+        "quantity": 1,
+        "unit_price_eur": 219.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 219.0
+  },
+  {
+    "order_id": "CMD-1045",
+    "customer_id": "CLI-0008",
+    "date": "2026-11-16",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "TEN-BIV-UL2",
+        "name": "Tente 2 places Bivouac UL",
+        "quantity": 1,
+        "unit_price_eur": 389.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 389.0
+  },
+  {
+    "order_id": "CMD-1046",
+    "customer_id": "CLI-0009",
+    "date": "2026-11-19",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "TEN-REF-3",
+        "name": "Tente 3 places Refuge",
+        "quantity": 1,
+        "unit_price_eur": 329.0
+      },
+      {
+        "sku": "RCH-GAZ-CPT",
+        "name": "Réchaud à gaz compact",
+        "quantity": 1,
+        "unit_price_eur": 49.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 378.9
+  },
+  {
+    "order_id": "CMD-1047",
+    "customer_id": "CLI-0010",
+    "date": "2026-11-21",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "TEN-REF-3",
+        "name": "Tente 3 places Refuge",
+        "quantity": 1,
+        "unit_price_eur": 329.0
+      },
+      {
+        "sku": "CHR-SENT-43",
+        "name": "Chaussures de randonnée Sentier, pointure 43",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "BAT-TELE",
+        "name": "Bâtons de randonnée télescopiques (paire)",
+        "quantity": 1,
+        "unit_price_eur": 79.9
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 557.9
+  },
+  {
+    "order_id": "CMD-1048",
+    "customer_id": "CLI-0012",
+    "date": "2026-11-22",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "VES-ORAGE-L",
+        "name": "Veste imperméable Orage, taille L",
+        "quantity": 1,
+        "unit_price_eur": 179.0
+      }
+    ],
+    "shipping_eur": 0.0,
+    "total_eur": 179.0
+  },
+  {
+    "order_id": "CMD-1049",
+    "customer_id": "CLI-0013",
+    "date": "2026-11-20",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "CAS-PAROI",
+        "name": "Casque d'escalade Paroi",
+        "quantity": 1,
+        "unit_price_eur": 59.9
+      },
+      {
+        "sku": "FRO-400",
+        "name": "Lampe frontale 400 lumens",
+        "quantity": 1,
+        "unit_price_eur": 44.9
+      }
+    ],
+    "shipping_eur": 3.9,
+    "total_eur": 108.7
+  },
+  {
+    "order_id": "CMD-1050",
+    "customer_id": "CLI-0015",
+    "date": "2026-11-27",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "CRD-DYN-98-60",
+        "name": "Corde dynamique 9,8 mm × 60 m",
+        "quantity": 1,
+        "unit_price_eur": 149.0
+      },
+      {
+        "sku": "BAU-ASC-M",
+        "name": "Baudrier Ascension, taille M",
+        "quantity": 1,
+        "unit_price_eur": 69.9
+      }
+    ],
+    "shipping_eur": 12.9,
+    "total_eur": 231.8
+  },
+  {
+    "order_id": "CMD-1051",
+    "customer_id": "CLI-0017",
+    "date": "2026-11-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "CHA-GRIP-38",
+        "name": "Chaussons d'escalade Grip, pointure 38",
+        "quantity": 1,
+        "unit_price_eur": 99.0
+      },
+      {
+        "sku": "MAG-BLOC-250",
+        "name": "Magnésie en bloc 250 g",
+        "quantity": 1,
+        "unit_price_eur": 8.9
+      }
+    ],
+    "shipping_eur": 14.9,
+    "total_eur": 122.8
+  }
+]

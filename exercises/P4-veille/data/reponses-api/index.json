@@ -1,0 +1,69 @@
+{
+  "description": "Réponses de l'API Messages enregistrées pour la semaine 2026-S48 (du 23 au 29 novembre 2026), à rejouer avec ton faux serveur (module 10). Toutes les sources sont fictives (domaines .example). Les champs opaques (encrypted_content, encrypted_index, signature) sont factices : ils ne servent qu'à rendre la forme réaliste et doivent être renvoyés tels quels.",
+  "routage_suggere": "Choisis la réponse d'après le sujet présent dans le dernier message user (son id ou son nom). Pour la reprise après pause_turn : la requête dont le dernier message est assistant et se termine par le server_tool_use resté en suspens de 02-cairn-pause.json reçoit 03-cairn-suite.json.",
+  "reponses": [
+    {
+      "fichier": "01-dahu.json",
+      "sujet": "dahu",
+      "stop_reason": "end_turn",
+      "demontre": "recherche simple, plusieurs blocs text avec et sans citations, deux citations sur une même phrase, un résultat ancien à ignorer",
+      "repond_a": "première requête du sujet « dahu »"
+    },
+    {
+      "fichier": "02-cairn-pause.json",
+      "sujet": "cairn",
+      "stop_reason": "pause_turn",
+      "demontre": "stop_reason pause_turn : la boucle côté serveur s'est interrompue, le dernier bloc est un server_tool_use sans résultat. Il faut renvoyer ce contenu tel quel comme message assistant, sans message user « continue »",
+      "repond_a": "première requête du sujet « cairn »"
+    },
+    {
+      "fichier": "03-cairn-suite.json",
+      "sujet": "cairn",
+      "stop_reason": "end_turn",
+      "demontre": "reprise après pause_turn : le contenu commence par le résultat du server_tool_use resté en suspens dans 02 (forme plausible, construite d'après les types du SDK)",
+      "repond_a": "requête de reprise du sujet « cairn » : son dernier message (assistant) est le contenu complet de 02"
+    },
+    {
+      "fichier": "04-vire-vertical-erreur.json",
+      "sujet": "vire-vertical",
+      "stop_reason": "end_turn",
+      "demontre": "erreur d'outil serveur SANS exception : réponse 200, un web_search_tool_result dont le content est un objet d'erreur (too_many_requests) ; le sujet n'est que partiellement couvert",
+      "repond_a": "première requête du sujet « vire-vertical »"
+    },
+    {
+      "fichier": "05-bivouac-fetch.json",
+      "sujet": "bivouac-express",
+      "stop_reason": "end_turn",
+      "demontre": "web_fetch d'une URL trouvée par la recherche : le texte qui en découle n'a PAS de citations (désactivées par défaut sur web_fetch) ; la source est dans web_fetch_tool_result.content.url",
+      "repond_a": "première requête du sujet « bivouac-express »"
+    },
+    {
+      "fichier": "06-rocher-gris-rien.json",
+      "sujet": "rocher-gris",
+      "stop_reason": "end_turn",
+      "demontre": "aucune nouveauté : le bon comportement est « sans nouvelle », sans rien inventer ; aucun bloc text n'a de citation",
+      "repond_a": "première requête du sujet « rocher-gris »"
+    },
+    {
+      "fichier": "07-seconde-main-filtrage.json",
+      "sujet": "seconde-main",
+      "stop_reason": "end_turn",
+      "demontre": "filtrage dynamique des outils _20260209 : un server_tool_use « code_execution » et son code_execution_tool_result, et une recherche dont le caller est l'exécution de code. Ton code doit ignorer les types de blocs qu'il ne traite pas et compter les recherches avec usage.server_tool_use (forme plausible, construite d'après les types du SDK, non observée)",
+      "repond_a": "première requête du thème « seconde-main »"
+    },
+    {
+      "fichier": "08-reglementation-indisponible.json",
+      "sujet": "reglementation",
+      "stop_reason": "end_turn",
+      "demontre": "recherche indisponible : le sujet est NON COUVERT (à distinguer de « sans nouvelle » dans le rapport)",
+      "repond_a": "première requête du thème « reglementation »"
+    },
+    {
+      "fichier": "09-prix-epi-plafond.json",
+      "sujet": "prix-epi",
+      "stop_reason": "end_turn",
+      "demontre": "max_uses atteint : la 6e recherche renvoie l'erreur max_uses_exceeded dans le content ; usage.server_tool_use.web_search_requests vaut 5",
+      "repond_a": "première requête du thème « prix-epi »"
+    }
+  ]
+}

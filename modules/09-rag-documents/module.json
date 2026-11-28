@@ -1,0 +1,20 @@
+{
+  "id": "09",
+  "kind": "module",
+  "title": "RAG et documents : répondre à partir de tes données",
+  "summary": "Claude ne connaît pas tes règles internes : retrouve les bons passages avec une recherche BM25 écrite à la main, envoie-les en blocs document et affiche les citations que Claude renvoie. Découpage, seuil de pertinence, embeddings, contextual retrieval, PDF et Files API.",
+  "duration": "3 h",
+  "objectives": [
+    "Décider quand un corpus tient dans le prompt et quand il faut une recherche (taille, coût, fraîcheur, droits d'accès)",
+    "Découper des documents en morceaux et implémenter une recherche lexicale BM25 à la main",
+    "Envoyer les passages retrouvés en blocs document avec titre et citations activées",
+    "Construire une section Sources à partir des citations renvoyées (char_location, page_location)",
+    "Éviter les réponses inventées avec un seuil de score et une consigne explicite",
+    "Envoyer un PDF en base64 ou via la Files API, et situer embeddings et contextual retrieval"
+  ],
+  "exercise": {
+    "dir": "09-assistant-rh",
+    "title": "Assistant RH",
+    "pitch": "Un outil en ligne de commande qui répond aux questions des salariés de Cordée à partir de la documentation RH, avec les sources citées."
+  }
+}

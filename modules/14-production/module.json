@@ -1,0 +1,20 @@
+{
+  "id": "14",
+  "kind": "module",
+  "title": "Mise en production : un service fiable et sûr",
+  "summary": "De l'exemple qui marche au service qui tient : erreurs et rejeux, délais, limites de débit, refus et repli serveur, injection de prompt et données non fiables, journaux structurés, garde-fous de coût, Batch API, déploiement et Managed Agents.",
+  "duration": "3 h",
+  "objectives": [
+    "Classer les erreurs de l'API en rejouables et non rejouables, régler délais et rejeux du SDK, et renvoyer une erreur propre au client",
+    "Traiter un refus (stop_reason refusal) et activer le repli côté serveur (fallbacks) là où il est disponible",
+    "Protéger un service contre l'injection de prompt : données non fiables entre balises échappées, moindre privilège, sortie validée avant action",
+    "Journaliser chaque requête en JSONL avec request-id, tokens, coût et latence",
+    "Choisir entre appel synchrone, Batch API, cron, webhook et file de travail selon le besoin",
+    "Juger quand préférer Managed Agents à son propre harness, et en connaître les compromis"
+  ],
+  "exercise": {
+    "dir": "14-moderation-avis",
+    "title": "Service de modération d'avis",
+    "pitch": "Un service HTTP qui modère les avis clients du site de Cordée : décision structurée, entrées validées, injection neutralisée, erreurs API maîtrisées et journal JSONL de chaque requête."
+  }
+}

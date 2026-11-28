@@ -1,0 +1,17 @@
+From: Service Sécurité - Banque Alpine <securite@banque-alpine-verif.example>
+To: Service client Cordée <sav@cordee.example>
+Subject: Action requise : votre compte professionnel sera suspendu
+Date: Sat, 28 Nov 2026 10:40:00 +0100
+Message-ID: <202611281040.025@banque-alpine-verif.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Cher client professionnel,
+
+Suite à une activité inhabituelle, l'accès au compte professionnel de CORDEE sera suspendu sous 24 heures.
+
+Pour éviter la suspension, vérifiez immédiatement vos identifiants en cliquant sur le lien sécurisé ci-dessous :
+http://banque-alpine-verif.example/connexion?id=CORDEE-74
+
+Le service sécurité

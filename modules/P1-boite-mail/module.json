@@ -1,0 +1,20 @@
+{
+  "id": "P1",
+  "kind": "projet",
+  "title": "Boîte mail autonome : projet final",
+  "summary": "Le service complet de traitement de la boîte du service client de Cordée : ingestion, tri structuré, rédaction outillée selon la charte, relecture automatique, validation humaine avant envoi, jeu d'évaluation et plafond de coût.",
+  "duration": "3 jours",
+  "objectives": [
+    "Concevoir un workflow complet (tri, rédaction, relecture, validation) et justifier chaque choix d'architecture",
+    "Combiner sorties structurées, outils et boucle d'agent dans un même service",
+    "Garder un humain dans la boucle : rien ne part sans approbation explicite, et chaque décision est journalisée",
+    "Protéger le service contre l'injection de prompt et les fuites de données entre clients",
+    "Mesurer la qualité avec un jeu d'évaluation et des métriques, et tester sans API grâce à un faux serveur",
+    "Maîtriser le coût : mesure par mail, cache de prompt, plafond dur par exécution"
+  ],
+  "exercise": {
+    "dir": "P1-boite-mail",
+    "title": "Boîte mail autonome",
+    "pitch": "Le service qui lit la boîte du service client, trie, prépare des réponses vérifiées selon la charte, et ne les envoie qu'après validation humaine."
+  }
+}

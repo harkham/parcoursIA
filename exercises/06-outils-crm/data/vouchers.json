@@ -1,0 +1,68 @@
+[
+  {
+    "code": "BON-0702-DEF",
+    "customer_id": "CLI-0001",
+    "order_id": "CMD-0702",
+    "amount_eur": 25,
+    "reason": "produit_defectueux",
+    "comment": "Chausson décousu après quatre séances.",
+    "idempotency_key": "CMD-0702:produit_defectueux",
+    "confirmed_by_human": true,
+    "created_at": "2024-03-22T10:14:00Z"
+  },
+  {
+    "code": "BON-0911-RET",
+    "customer_id": "CLI-0004",
+    "order_id": "CMD-0911",
+    "amount_eur": 10,
+    "reason": "retard_livraison",
+    "comment": "Colis livré avec 4 jours de retard avant un stage.",
+    "idempotency_key": "CMD-0911:retard_livraison",
+    "confirmed_by_human": false,
+    "created_at": "2025-09-15T16:02:00Z"
+  },
+  {
+    "code": "BON-0956-PRE",
+    "customer_id": "CLI-0007",
+    "order_id": "CMD-0956",
+    "amount_eur": 15,
+    "reason": "erreur_preparation",
+    "comment": "Mauvais modèle de mousquetons envoyé.",
+    "idempotency_key": "CMD-0956:erreur_preparation",
+    "confirmed_by_human": false,
+    "created_at": "2025-12-18T09:41:00Z"
+  },
+  {
+    "code": "BON-0990-FID",
+    "customer_id": "CLI-0024",
+    "order_id": "CMD-0990",
+    "amount_eur": 30,
+    "reason": "geste_fidelite",
+    "comment": "Commande groupée annuelle de l'école d'escalade.",
+    "idempotency_key": "CMD-0990:geste_fidelite",
+    "confirmed_by_human": true,
+    "created_at": "2026-04-02T14:25:00Z"
+  },
+  {
+    "code": "BON-1002-RET",
+    "customer_id": "CLI-0011",
+    "order_id": "CMD-1002",
+    "amount_eur": 10,
+    "reason": "retard_livraison",
+    "comment": "Tente livrée avec une semaine de retard.",
+    "idempotency_key": "CMD-1002:retard_livraison",
+    "confirmed_by_human": false,
+    "created_at": "2026-05-20T11:08:00Z"
+  },
+  {
+    "code": "BON-0874-DEF",
+    "customer_id": "CLI-0002",
+    "order_id": "CMD-0874",
+    "amount_eur": 20,
+    "reason": "produit_defectueux",
+    "comment": "Semelle décollée après deux randonnées.",
+    "idempotency_key": "CMD-0874:produit_defectueux",
+    "confirmed_by_human": false,
+    "created_at": "2025-06-12T15:30:00Z"
+  }
+]

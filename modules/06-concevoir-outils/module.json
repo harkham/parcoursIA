@@ -1,0 +1,20 @@
+{
+  "id": "06",
+  "kind": "module",
+  "title": "Concevoir des outils : des outils que Claude utilise bien",
+  "summary": "Un outil est une interface écrite pour un modèle. Nommage, descriptions qui guident, schémas stricts, granularité, erreurs exploitables, pagination, sorties économes, et garde-fous des outils qui agissent : plafond, confirmation, idempotence, journal. Puis tool search quand les outils se comptent par dizaines.",
+  "duration": "3 h",
+  "objectives": [
+    "Écrire des définitions d'outils qui disent quoi, quand et quand ne pas, avec des schémas stricts et des enums",
+    "Choisir la granularité d'un jeu d'outils : une intention par outil, lecture et écriture séparées",
+    "Paginer avec un curseur et annoncer explicitement toute troncature au modèle",
+    "Renvoyer des résultats économes en tokens et des erreurs qui disent quoi faire ensuite",
+    "Protéger un outil qui agit : plafond dans le code, confirmation humaine, idempotence, journal",
+    "Utiliser tool search et defer_loading quand les outils sont trop nombreux, et observer comment Claude utilise ses outils"
+  ],
+  "exercise": {
+    "dir": "06-outils-crm",
+    "title": "Boîte à outils CRM",
+    "pitch": "Trois outils de qualité pour que Claude consulte le CRM de Cordée et accorde des gestes commerciaux encadrés : recherche paginée, historique concis ou détaillé, bons d'achat plafonnés, confirmés et idempotents."
+  }
+}

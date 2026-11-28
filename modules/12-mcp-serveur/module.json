@@ -1,0 +1,20 @@
+{
+  "id": "12",
+  "kind": "module",
+  "title": "MCP, partie 1 : construire un serveur MCP",
+  "summary": "Le Model Context Protocol en profondeur : architecture hôte / client / serveur, JSON-RPC et cycle de vie, transport stdio. Tu écris un serveur MCP avec le SDK officiel et tu le branches à Claude Code.",
+  "duration": "2 h 30",
+  "objectives": [
+    "Expliquer le rôle de l'hôte, du client et du serveur MCP, et ce que voit réellement le modèle",
+    "Lire et écrire les messages JSON-RPC d'une session MCP : initialize, initialized, tools/list, tools/call",
+    "Écrire un serveur MCP stdio avec le SDK officiel en TypeScript et en Python, avec des schémas d'entrée précis",
+    "Distinguer une erreur d'outil (isError: true) d'une erreur de protocole, et produire des messages exploitables par le modèle",
+    "Tester un serveur MCP automatiquement en lui parlant sur stdin et en vérifiant stdout",
+    "Brancher un serveur MCP à Claude Code et appliquer le moindre privilège"
+  ],
+  "exercise": {
+    "dir": "12-serveur-mcp-catalogue",
+    "title": "Serveur MCP du catalogue",
+    "pitch": "Un serveur MCP stdio qui donne à Claude l'accès au catalogue Cordée : recherche de produits, fiches techniques et stocks des boutiques."
+  }
+}

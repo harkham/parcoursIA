@@ -1,0 +1,124 @@
+{
+  "semaine": "2026-S47",
+  "genere_le": "2026-11-23T07:02:18+01:00",
+  "periode": {
+    "du": "2026-11-16",
+    "au": "2026-11-22"
+  },
+  "faits": [
+    {
+      "id": "f-2026S47-01",
+      "sujet": "dahu",
+      "type": "promotion",
+      "titre": "Dahu Équipement : -25 % sur les cordes pour le Black Friday",
+      "resume": "Du 24 au 27 novembre, sur toutes les cordes dynamiques. Notre Arête 60 m à 169 € serait battue d'environ 40 €.",
+      "importance": "haute",
+      "date_fait": "2026-11-20",
+      "sources": [
+        {
+          "url": "https://dahu-equipement.example/black-friday",
+          "titre": "Black Friday : -25 % sur les cordes | Dahu Équipement",
+          "extrait": "Du 24 au 27 novembre, -25 % sur toutes les cordes dynamiques."
+        }
+      ],
+      "empreinte": "dahu|promotion|black-friday-2026"
+    },
+    {
+      "id": "f-2026S47-02",
+      "sujet": "dahu",
+      "type": "livraison",
+      "titre": "Dahu Équipement abaisse le seuil de livraison gratuite à 49 €",
+      "resume": "Au lieu de 69 € ; notre seuil est à 100 € en standard.",
+      "importance": "haute",
+      "date_fait": "2026-11-18",
+      "sources": [
+        {
+          "url": "https://dahu-equipement.example/aide/livraison",
+          "titre": "Frais de livraison | Dahu Équipement",
+          "extrait": "Livraison standard offerte dès 49 € d'achat."
+        }
+      ],
+      "empreinte": "dahu|livraison|seuil-livraison-gratuite"
+    },
+    {
+      "id": "f-2026S47-03",
+      "sujet": "cairn",
+      "type": "recrutement",
+      "titre": "Cairn & Crampon recrute un responsable pour une deuxième boutique en Haute-Savoie",
+      "resume": "L'annonce ne précise pas la ville ; à surveiller (Annecy ?).",
+      "importance": "moyenne",
+      "date_fait": "2026-11-19",
+      "sources": [
+        {
+          "url": "https://emploi-montagne.example/offres/cairn-crampon-responsable-magasin",
+          "titre": "Responsable de magasin (H/F) - Cairn & Crampon",
+          "extrait": "Pour l'ouverture de notre deuxième boutique en Haute-Savoie, nous recherchons…"
+        }
+      ],
+      "empreinte": "cairn|recrutement|deuxieme-boutique"
+    },
+    {
+      "id": "f-2026S47-04",
+      "sujet": "bivouac-express",
+      "type": "promotion",
+      "titre": "Bivouac Express : tente 2 places à 149 € pour le Black Friday",
+      "resume": "Tente Trek 2 places à 149 € au lieu de 189 €.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-21",
+      "sources": [
+        {
+          "url": "https://bivouac-express.example/tentes/trek-2",
+          "titre": "Tente Trek 2 places | Bivouac Express",
+          "extrait": "Black Friday : 149 € au lieu de 189 €."
+        }
+      ],
+      "empreinte": "bivouac-express|prix|tente-trek-2"
+    },
+    {
+      "id": "f-2026S47-05",
+      "sujet": "seconde-main",
+      "type": "tendance",
+      "titre": "Dahu Équipement teste la reprise de matériel contre bon d'achat à Lyon",
+      "resume": "Test dans un point de retrait lyonnais ; matériel textile et chaussures uniquement.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-17",
+      "sources": [
+        {
+          "url": "https://montagne-eco.example/2026/11/17/dahu-teste-la-reprise",
+          "titre": "Dahu teste la reprise de matériel - Montagne Éco",
+          "extrait": "Le distributeur teste à Lyon la reprise de vêtements et chaussures contre un bon d'achat."
+        }
+      ],
+      "empreinte": "seconde-main|tendance|reprise-dahu-lyon"
+    },
+    {
+      "id": "f-2026S47-06",
+      "sujet": "reglementation",
+      "type": "rappel",
+      "titre": "Rappel volontaire de crampons semi-automatiques d'une marque tierce",
+      "resume": "Lots fabriqués en octobre 2025. Aucun produit vendu par Cordée n'est concerné d'après les références publiées.",
+      "importance": "moyenne",
+      "date_fait": "2026-11-19",
+      "sources": [
+        {
+          "url": "https://rappels-produits.example/avis/2026-11-crampons",
+          "titre": "Avis de rappel : crampons semi-automatiques (lots 2025-10)",
+          "extrait": "Rappel volontaire des crampons semi-automatiques fabriqués en octobre 2025."
+        }
+      ],
+      "empreinte": "reglementation|rappel|crampons-lots-2025-10"
+    }
+  ],
+  "sans_nouvelle": [
+    "vire-vertical",
+    "rocher-gris",
+    "prix-epi"
+  ],
+  "non_couverts": [],
+  "cout": {
+    "usd": 1.31,
+    "recherches": 27,
+    "input_tokens": 197250,
+    "output_tokens": 16420
+  }
+}

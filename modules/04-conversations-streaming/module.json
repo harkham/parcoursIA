@@ -1,0 +1,20 @@
+{
+  "id": "04",
+  "kind": "module",
+  "title": "Conversations et streaming : des échanges en temps réel",
+  "summary": "L'API ne se souvient de rien : une conversation, c'est un historique que tu renvoies à chaque tour. Rôles, réponse complète de l'assistant, streaming SSE, finalMessage, coût croissant, interruption, erreurs en plein flux et stratégies de mémoire.",
+  "duration": "2 h",
+  "objectives": [
+    "Construire une conversation multi-tours en renvoyant l'historique complet, réponse de l'assistant comprise",
+    "Expliquer pourquoi le coût d'un tour augmente avec la longueur de la conversation, et garder un system stable",
+    "Streamer une réponse avec messages.stream, afficher le texte au fil de l'eau et récupérer le message final",
+    "Lire les événements SSE d'un flux et savoir lequel porte quoi (texte, stop_reason, usage)",
+    "Interrompre un flux et traiter une erreur survenue en pleine génération sans corrompre l'historique",
+    "Choisir une stratégie de mémoire pour une longue conversation : fenêtre glissante, résumé, compaction"
+  ],
+  "exercise": {
+    "dir": "04-conseiller-chat",
+    "title": "Conseiller vendeur en chat",
+    "pitch": "Un chat en ligne de commande qui conseille les clients de Cordée à partir du catalogue, avec des réponses streamées et une conversation suivie."
+  }
+}

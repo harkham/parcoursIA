@@ -1,0 +1,126 @@
+{
+  "id": "msg_0173bGSQKcnEbHYjnP3xvDLd",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "Eq51LKWTCOhBOaltlIWMJJHUAdGZCfCUbtX5sliixMOA5oBUuO729/06LbzsnTIFiQIUq+On+j0XtNzgNjlMA7i4HhLm6SZuhhkgI6ITzX5o/axLNnbjV3pSeTIY8SUlta"
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01mko1oDsxmQ4zxZEBfZ1C3k",
+      "name": "code_execution",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "code": "res = web_search(query=\"seconde main outdoor baromètre novembre 2026\")\nrecents = [r for r in res if r.page_age and '2026' in r.page_age]\nprint(len(recents))"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01DeF6WDF03UXGgNGsxEkfpw",
+      "name": "web_search",
+      "input": {
+        "query": "seconde main outdoor baromètre novembre 2026"
+      },
+      "caller": {
+        "type": "code_execution_20260120",
+        "tool_id": "srvtoolu_01mko1oDsxmQ4zxZEBfZ1C3k"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01DeF6WDF03UXGgNGsxEkfpw",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://observatoire-outdoor.example/barometre-2026-t3",
+          "title": "Baromètre de l'outdoor, 3e trimestre 2026 - Observatoire de l'outdoor",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "EqNsIbOLLbtmQOtHm2POh8Uxc74l+SnUG7p66aLKvfpwyJB54ZnBMGhIvkVx/7OK5miQ4WGQ3paOSmkSJx36P0NDjAfiF6f8yOcWInZq1kwwNSYbnHTfMC1KNPuXgUemSAkkWC2DCwLfun+Iai5b/KttZxdGlkqueB1vxfb4VF6KNaVUg2KklpWpQFaA85/rMycnLKN7S/sJk8r2vNNSzhIGegzwGXnUH1yJOSGEB3NhE7bVKeUwLUvur7gvHkXje9zLMVC/Vlmvd4SdsmuGKsA96vmYkOcLoUt9mHXg"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://montagne-eco.example/2026/11/27/la-location-a-la-saison-gagne-les-alpes",
+          "title": "La location à la saison gagne les magasins des Alpes - Montagne Éco",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqCCkR0SZqEzylwKgHo8vslvCpQheyLWmiWt9B1e+WmggLtTpZ/IgP7sW1xcjER44Vt7YdNUGppTjwAat0WIlAXuf9KWb48ABlbVa9wVtCbeAiTIRemwky5TwEe7EU21hyH4vbJt1CfsR4kdoIqUmh5SCgUkb9+xToGSyQoBJH+o/ICrHec4kuyYp2rMe7XqEtEIZkvhMxtw0+7yq+UDO55GbU3ceZR2tv/zOF6EuAYpNsB1B5GVVFxqhVYqjCsu2HJjocyR4ImFEpTX3Y4ubIDUXnUzQfvG93r7t5GA"
+        }
+      ],
+      "caller": {
+        "type": "code_execution_20260120",
+        "tool_id": "srvtoolu_01mko1oDsxmQ4zxZEBfZ1C3k"
+      }
+    },
+    {
+      "type": "code_execution_tool_result",
+      "tool_use_id": "srvtoolu_01mko1oDsxmQ4zxZEBfZ1C3k",
+      "content": {
+        "type": "encrypted_code_execution_result",
+        "encrypted_stdout": "Eq7jfIxqfgJ+NVHeyXkBuhQox7vZO2trjgnpAmQ3RJYGKYyp+wsROoTRPqahaBbmbEeTQOC6EBdXQRT8imDxoT4A",
+        "return_code": 0,
+        "stderr": "",
+        "content": []
+      }
+    },
+    {
+      "type": "text",
+      "text": "Tendance chiffrée : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "le baromètre trimestriel de l'Observatoire de l'outdoor estime la part de la seconde main à 13 % des ventes en volume au troisième trimestre 2026, contre 11 % au trimestre précédent",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://observatoire-outdoor.example/barometre-2026-t3",
+          "title": "Baromètre de l'outdoor, 3e trimestre 2026 - Observatoire de l'outdoor",
+          "cited_text": "La seconde main représente désormais 13 % des ventes en volume (11 % au T2), portée par le textile et les chaussures.",
+          "encrypted_index": "EqTihYsrHkDcWTvn2OofeSx8TKk+1IyKVsin047ZqriUNnlwoz1tgBonXis8ohrgT4"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".\n\nLocation : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "deux enseignes alpines ont lancé cette semaine une offre de location de skis de randonnée à la saison",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://montagne-eco.example/2026/11/27/la-location-a-la-saison-gagne-les-alpes",
+          "title": "La location à la saison gagne les magasins des Alpes - Montagne Éco",
+          "cited_text": "Cette semaine, deux enseignes de Savoie et de Haute-Savoie ont lancé la location à la saison de skis de randonnée, à partir de 249 €.",
+          "encrypted_index": "Eq0TcceZOtTzGoc1dd3j30Dyi11b/SqbUm914WsE1CeVkRv9YMM9JoDhC71vdYkOHn"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 12650,
+    "output_tokens": 1120,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 1,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard"
+  }
+}

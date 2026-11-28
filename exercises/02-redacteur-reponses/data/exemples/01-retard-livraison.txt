@@ -1,0 +1,20 @@
+=== MAIL ===
+De : Sandrine Vial (s.vial@exemple.example)
+Client : CLI-1987
+Reçu le : 03/10/2026 19:22
+Objet : Toujours pas de colis
+
+Bonjour,
+J'ai commandé un sac à dos Crête 35 L le 28 septembre (CMD-0988) et je n'ai toujours rien. Je pars le 10 octobre en Chartreuse, je commence à m'inquiéter.
+Sandrine Vial
+=== RÉPONSE ===
+Bonjour Madame Vial,
+
+Votre sac à dos Crête 35 L est bien parti de notre entrepôt d'Annecy le 30 septembre, mais il a pris du retard chez le transporteur, sur sa plateforme de Lyon. Nous sommes désolés pour cette attente, d'autant que votre départ approche.
+
+D'après le suivi, il devrait vous être livré entre le lundi 6 et le mercredi 8 octobre, donc avant votre départ du 10. Le transporteur vous enverra un mail la veille de la livraison. S'il n'est pas arrivé le 8 au soir, répondez simplement à ce message : nous chercherons ensemble une solution pour que vous partiez équipée.
+
+Belle journée, et à bientôt sur les sentiers !
+L'équipe du service client Cordée
+=== POURQUOI ===
+La réponse commence par ce que la cliente veut savoir (où est son colis), s'excuse une seule fois, donne la fourchette du suivi plutôt qu'une date inventée et dit exactement quoi faire si le problème persiste. Elle tient compte de la contrainte que la cliente a mentionnée : son départ le 10. Les informations de suivi (date d'expédition, retard à Lyon, fourchette de livraison) viennent de la fiche de la cliente : sans elles, la réponse aurait donné nos délais habituels plutôt que d'inventer un suivi.

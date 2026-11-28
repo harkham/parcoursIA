@@ -1,0 +1,260 @@
+{
+  "id": "msg_01qUN6xNPcCKK6M6Q8XMcYS7",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EqVBJRJGpLfXsWgef4hb8jSebkzc2Se2lCiS0hv4n+zBm1KFCbnF/VneIIDFiyKfQbrcoRfdiIYemkcBiTSXVGc1xDtJq1z5OazB2de+U3qTSHxCmb69BkzJPuT4/vqNGU"
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01xn2gZveuPYQ8XBQwapLfw8",
+      "name": "web_search",
+      "input": {
+        "query": "prix corde à simple 9,8 mm 60 m novembre 2026"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01xn2gZveuPYQ8XBQwapLfw8",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqQTh684LIp39+Lx5T1RR/HIoJpeZdKUniP4Jge4CzF1NCkrUAZ0M+ziJmbE4egOqRP7awiwaxR3sR5nZa4mqSXpXHb+Raw5x7wITW/n76G1aaVzKdFF3+tqpE8J2CbbL6NaRIXidJZm3tvhFfDfwhw90onvmY9toG6ThimFjbX5rkFdKDobqo4y8DPnE8KC+ixS/13LZFpBoiZpQwdLBFumH9u1RU8YBkzCt2NKjPdHvOj9qVlPLrAgJDkOvZJgKwH7sDOwv1ZurzWA5CVy75yoWJs0DrtdEC1hgICw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "Eq8YgIOoGjHarlx+lOrmUzDCN0ZLqPECTeVnok7mZMJOJjztm/giX+EP4CzUdWLvkajp+6jL18tVcldnLAWzwfv28KUyl7PK8+NDhRKzp0ts044jkZ9yltjyLp8dISCkiJtVDIA+qAx0StbxTCT8I1RX13r1S/gVzfdwgZelnUpkJHlBKyyvb7BEXvUZlC48ndx5MwTKromRV2OvWSMfooBN+t7nPmseJfcfKpN8isnxZ2PmBJBH9FTNjajiybBsKMqimybwrRVK85RRPho/misuh3F2E1SwJWYAt6jw"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01e55NH87BV5dhtHYd4qiVP2",
+      "name": "web_search",
+      "input": {
+        "query": "prix corde dynamique 10 mm 60 m"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01e55NH87BV5dhtHYd4qiVP2",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "Eq8YgIOoGjHarlx+lOrmUzDCN0ZLqPECTeVnok7mZMJOJjztm/giX+EP4CzUdWLvkajp+6jL18tVcldnLAWzwfv28KUyl7PK8+NDhRKzp0ts044jkZ9yltjyLp8dISCkiJtVDIA+qAx0StbxTCT8I1RX13r1S/gVzfdwgZelnUpkJHlBKyyvb7BEXvUZlC48ndx5MwTKromRV2OvWSMfooBN+t7nPmseJfcfKpN8isnxZ2PmBJBH9FTNjajiybBsKMqimybwrRVK85RRPho/misuh3F2E1SwJWYAt6jw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqQTh684LIp39+Lx5T1RR/HIoJpeZdKUniP4Jge4CzF1NCkrUAZ0M+ziJmbE4egOqRP7awiwaxR3sR5nZa4mqSXpXHb+Raw5x7wITW/n76G1aaVzKdFF3+tqpE8J2CbbL6NaRIXidJZm3tvhFfDfwhw90onvmY9toG6ThimFjbX5rkFdKDobqo4y8DPnE8KC+ixS/13LZFpBoiZpQwdLBFumH9u1RU8YBkzCt2NKjPdHvOj9qVlPLrAgJDkOvZJgKwH7sDOwv1ZurzWA5CVy75yoWJs0DrtdEC1hgICw"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01hTfEfJLFjj23L9LU6Cebm2",
+      "name": "web_search",
+      "input": {
+        "query": "prix baudrier escalade polyvalent"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01hTfEfJLFjj23L9LU6Cebm2",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqQTh684LIp39+Lx5T1RR/HIoJpeZdKUniP4Jge4CzF1NCkrUAZ0M+ziJmbE4egOqRP7awiwaxR3sR5nZa4mqSXpXHb+Raw5x7wITW/n76G1aaVzKdFF3+tqpE8J2CbbL6NaRIXidJZm3tvhFfDfwhw90onvmY9toG6ThimFjbX5rkFdKDobqo4y8DPnE8KC+ixS/13LZFpBoiZpQwdLBFumH9u1RU8YBkzCt2NKjPdHvOj9qVlPLrAgJDkOvZJgKwH7sDOwv1ZurzWA5CVy75yoWJs0DrtdEC1hgICw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "Eq8YgIOoGjHarlx+lOrmUzDCN0ZLqPECTeVnok7mZMJOJjztm/giX+EP4CzUdWLvkajp+6jL18tVcldnLAWzwfv28KUyl7PK8+NDhRKzp0ts044jkZ9yltjyLp8dISCkiJtVDIA+qAx0StbxTCT8I1RX13r1S/gVzfdwgZelnUpkJHlBKyyvb7BEXvUZlC48ndx5MwTKromRV2OvWSMfooBN+t7nPmseJfcfKpN8isnxZ2PmBJBH9FTNjajiybBsKMqimybwrRVK85RRPho/misuh3F2E1SwJWYAt6jw"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01yKx3G1YwoTvXWhNhmUMJ6N",
+      "name": "web_search",
+      "input": {
+        "query": "baudrier escalade promotion Black Friday 2026"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01yKx3G1YwoTvXWhNhmUMJ6N",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "Eq8YgIOoGjHarlx+lOrmUzDCN0ZLqPECTeVnok7mZMJOJjztm/giX+EP4CzUdWLvkajp+6jL18tVcldnLAWzwfv28KUyl7PK8+NDhRKzp0ts044jkZ9yltjyLp8dISCkiJtVDIA+qAx0StbxTCT8I1RX13r1S/gVzfdwgZelnUpkJHlBKyyvb7BEXvUZlC48ndx5MwTKromRV2OvWSMfooBN+t7nPmseJfcfKpN8isnxZ2PmBJBH9FTNjajiybBsKMqimybwrRVK85RRPho/misuh3F2E1SwJWYAt6jw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqQTh684LIp39+Lx5T1RR/HIoJpeZdKUniP4Jge4CzF1NCkrUAZ0M+ziJmbE4egOqRP7awiwaxR3sR5nZa4mqSXpXHb+Raw5x7wITW/n76G1aaVzKdFF3+tqpE8J2CbbL6NaRIXidJZm3tvhFfDfwhw90onvmY9toG6ThimFjbX5rkFdKDobqo4y8DPnE8KC+ixS/13LZFpBoiZpQwdLBFumH9u1RU8YBkzCt2NKjPdHvOj9qVlPLrAgJDkOvZJgKwH7sDOwv1ZurzWA5CVy75yoWJs0DrtdEC1hgICw"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01NFa5Zn1L9cNfy2Lm59jBRE",
+      "name": "web_search",
+      "input": {
+        "query": "prix corde escalade 9,5 mm"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01NFa5Zn1L9cNfy2Lm59jBRE",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "page_age": "27 novembre 2026",
+          "encrypted_content": "EqQTh684LIp39+Lx5T1RR/HIoJpeZdKUniP4Jge4CzF1NCkrUAZ0M+ziJmbE4egOqRP7awiwaxR3sR5nZa4mqSXpXHb+Raw5x7wITW/n76G1aaVzKdFF3+tqpE8J2CbbL6NaRIXidJZm3tvhFfDfwhw90onvmY9toG6ThimFjbX5rkFdKDobqo4y8DPnE8KC+ixS/13LZFpBoiZpQwdLBFumH9u1RU8YBkzCt2NKjPdHvOj9qVlPLrAgJDkOvZJgKwH7sDOwv1ZurzWA5CVy75yoWJs0DrtdEC1hgICw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "Eq8YgIOoGjHarlx+lOrmUzDCN0ZLqPECTeVnok7mZMJOJjztm/giX+EP4CzUdWLvkajp+6jL18tVcldnLAWzwfv28KUyl7PK8+NDhRKzp0ts044jkZ9yltjyLp8dISCkiJtVDIA+qAx0StbxTCT8I1RX13r1S/gVzfdwgZelnUpkJHlBKyyvb7BEXvUZlC48ndx5MwTKromRV2OvWSMfooBN+t7nPmseJfcfKpN8isnxZ2PmBJBH9FTNjajiybBsKMqimybwrRVK85RRPho/misuh3F2E1SwJWYAt6jw"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01xmndd1gQmT4MdXRwHsVJnX",
+      "name": "web_search",
+      "input": {
+        "query": "prix moyen corde escalade 2026"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01xmndd1gQmT4MdXRwHsVJnX",
+      "content": {
+        "type": "web_search_tool_result_error",
+        "error_code": "max_uses_exceeded"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Prix publics relevés cette semaine. Corde à simple de 9,8 mm en 60 m : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "entre 139 € et 189 €, pour un prix médian de 159 €",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://comparateur-rando.example/cordes-a-simple-60-m",
+          "title": "Cordes à simple 60 m : les prix de novembre 2026",
+          "cited_text": "Sur 12 sites marchands, une corde à simple 9,8 mm de 60 m coûte de 139 € à 189 € (médiane : 159 €) au 27 novembre.",
+          "encrypted_index": "EqGJIo3zdzdq4WB+DSYV7XlQ/+d0ezZ+U8ZC4m/AzIJIrhxkd9UPhaE9mp7XvRPPMe"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ". Baudrier polyvalent : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "de 49 € à 89 €, la plupart des modèles étant entre 59 € et 75 €",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://comparateur-rando.example/baudriers-polyvalents",
+          "title": "Baudriers polyvalents : comparatif des prix",
+          "cited_text": "Les baudriers polyvalents s'affichent de 49 € à 89 € ; la majorité des modèles se situe entre 59 € et 75 €.",
+          "encrypted_index": "Eqqn1u032173LeacYG81Is4uWWshPb8FCVsT5xWwg649/6EUO4Mbf1R7+EEUVSRB8b"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".\n\nJ'ai atteint le nombre maximal de recherches autorisé pour ce sujet ; les prix des cordes de 9,5 mm n'ont pas été vérifiés.",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 18760,
+    "output_tokens": 1240,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 5,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard"
+  }
+}

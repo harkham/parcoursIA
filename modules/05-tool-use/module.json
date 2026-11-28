@@ -1,0 +1,20 @@
+{
+  "id": "05",
+  "kind": "module",
+  "title": "Tool use : donner des mains à Claude",
+  "summary": "Claude ne connaît pas tes données et n'agit pas seul : avec des outils, il demande et ton code exécute. Définition d'un outil, cycle tool_use → tool_result, appels parallèles, erreurs, strict et une première boucle bornée.",
+  "duration": "2 h 30",
+  "objectives": [
+    "Déclarer un outil avec un nom, une description et un input_schema JSON Schema strict",
+    "Exécuter les tool_use demandés par Claude et renvoyer des tool_result liés par tool_use_id",
+    "Renvoyer tout response.content comme message assistant et tous les résultats dans un seul message user",
+    "Signaler l'échec d'un outil avec is_error: true et un message que le modèle peut exploiter",
+    "Écrire une boucle pilotée par stop_reason, avec un plafond de tours",
+    "Distinguer outils client et outils serveur, et savoir ce que tool_choice permet sur Opus 5.5"
+  ],
+  "exercise": {
+    "dir": "05-suivi-commande",
+    "title": "Agent de suivi de commande",
+    "pitch": "Un outil en ligne de commande qui répond aux clients de Cordée sur leurs commandes en consultant lui-même les commandes et les expéditions."
+  }
+}

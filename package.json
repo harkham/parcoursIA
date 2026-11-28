@@ -1,0 +1,39 @@
+{
+  "name": "training-ia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config platform/web/vite.config.ts",
+    "verify": "tsx platform/cli/verify.ts",
+    "review": "tsx platform/cli/review.ts",
+    "ex": "tsx platform/cli/run.ts exercise",
+    "example": "tsx platform/cli/run.ts example",
+    "py:setup": "tsx platform/cli/py-setup.ts",
+    "check:all": "tsx platform/cli/check-all.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "check:mermaid": "tsx platform/cli/check-mermaid.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "highlight.js": "^11.12.0",
+    "mermaid": "^12.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "unist-util-visit": "^5.2.0",
+    "vite": "^8.4.0"
+  }
+}

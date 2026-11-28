@@ -1,0 +1,332 @@
+{
+  "produits": [
+    {
+      "sku": "COR-101",
+      "nom": "Corde à simple Arête 9,8 mm – 60 m",
+      "categorie": "cordes",
+      "prix": 169.0,
+      "description": "Corde à simple polyvalente pour la falaise et la salle. Gaine épaisse qui encaisse les moulinettes répétées.",
+      "caracteristiques": { "diametre_mm": 9.8, "longueur_m": 60, "poids_g_par_m": 62, "traitement": "gaine traitée", "usage": "simple" }
+    },
+    {
+      "sku": "COR-102",
+      "nom": "Corde à simple Arête 9,8 mm – 70 m",
+      "categorie": "cordes",
+      "prix": 189.0,
+      "description": "La même corde polyvalente en 70 m, pour les grandes falaises où les relais sont à 35 m.",
+      "caracteristiques": { "diametre_mm": 9.8, "longueur_m": 70, "poids_g_par_m": 62, "traitement": "gaine traitée", "usage": "simple" }
+    },
+    {
+      "sku": "COR-103",
+      "nom": "Corde à simple Fil d'Ariane 9,2 mm – 70 m",
+      "categorie": "cordes",
+      "prix": 229.0,
+      "description": "Corde fine et légère pour la grande voie et les grimpeurs confirmés. Traitement déperlant complet, gaine et âme.",
+      "caracteristiques": { "diametre_mm": 9.2, "longueur_m": 70, "poids_g_par_m": 55, "traitement": "gaine et âme", "usage": "simple, double, jumelée" }
+    },
+    {
+      "sku": "COR-104",
+      "nom": "Corde de salle Tournette 10,2 mm – 40 m",
+      "categorie": "cordes",
+      "prix": 109.0,
+      "description": "Corde robuste pensée pour la salle : gaine renforcée, très résistante à l'abrasion. Le choix des clubs.",
+      "caracteristiques": { "diametre_mm": 10.2, "longueur_m": 40, "poids_g_par_m": 67, "traitement": "aucun", "usage": "simple" }
+    },
+    {
+      "sku": "COR-105",
+      "nom": "Corde à double Aravis 8,3 mm – 2 × 50 m",
+      "categorie": "cordes",
+      "prix": 259.0,
+      "description": "Paire de cordes à double pour l'alpinisme et le terrain d'aventure. Traitement déperlant pour la neige et la glace.",
+      "caracteristiques": { "diametre_mm": 8.3, "longueur_m": 50, "nombre_brins": 2, "poids_g_par_m": 44, "traitement": "gaine et âme", "usage": "double" }
+    },
+    {
+      "sku": "BAU-101",
+      "nom": "Baudrier Salève",
+      "categorie": "baudriers",
+      "prix": 59.9,
+      "description": "Baudrier confortable et simple à régler pour débuter en salle et en falaise.",
+      "caracteristiques": { "poids_g": 380, "porte_materiels": 4, "tailles": "XS à XL", "cuissards_reglables": false }
+    },
+    {
+      "sku": "BAU-102",
+      "nom": "Baudrier Grand Roc",
+      "categorie": "baudriers",
+      "prix": 89.0,
+      "description": "Baudrier de falaise rembourré, pour les longues séances suspendu à la corde. Anneau d'encordement renforcé.",
+      "caracteristiques": { "poids_g": 340, "porte_materiels": 4, "tailles": "XS à XL", "cuissards_reglables": false }
+    },
+    {
+      "sku": "BAU-103",
+      "nom": "Baudrier alpinisme Dôme léger",
+      "categorie": "baudriers",
+      "prix": 75.0,
+      "description": "Baudrier ultraléger et compressible. Cuissards à boucles pour l'enfiler par-dessus les crampons.",
+      "caracteristiques": { "poids_g": 210, "porte_materiels": 4, "tailles": "S à XL", "cuissards_reglables": true }
+    },
+    {
+      "sku": "BAU-104",
+      "nom": "Baudrier enfant Marmotte",
+      "categorie": "baudriers",
+      "prix": 45.0,
+      "description": "Baudrier complet (cuissard et torse) pour les enfants de 3 à 8 ans, impossible à enlever par erreur.",
+      "caracteristiques": { "poids_g": 290, "porte_materiels": 2, "tailles": "taille unique enfant", "cuissards_reglables": true }
+    },
+    {
+      "sku": "CHS-101",
+      "nom": "Chaussons Granit débutant",
+      "categorie": "chaussons",
+      "prix": 79.0,
+      "description": "Chaussons confortables à fermeture velcro, forme plate : idéals pour débuter et pour les longues séances.",
+      "caracteristiques": { "fermeture": "velcro", "cambrure": "plate", "epaisseur_gomme_mm": 4.5, "pointures": "35 à 47" }
+    },
+    {
+      "sku": "CHS-102",
+      "nom": "Chaussons Parmelan polyvalents",
+      "categorie": "chaussons",
+      "prix": 119.0,
+      "description": "Chaussons à lacets, légèrement cambrés, précis sur les réglettes comme en adhérence. Pour progresser en falaise.",
+      "caracteristiques": { "fermeture": "lacets", "cambrure": "modérée", "epaisseur_gomme_mm": 4.0, "pointures": "36 à 46" }
+    },
+    {
+      "sku": "CHS-103",
+      "nom": "Chaussons Dévers performance",
+      "categorie": "chaussons",
+      "prix": 159.0,
+      "description": "Chaussons très cambrés et asymétriques pour les dévers et le bloc. Gomme tendre, accroche maximale.",
+      "caracteristiques": { "fermeture": "velcro", "cambrure": "forte", "epaisseur_gomme_mm": 3.5, "pointures": "36 à 45" }
+    },
+    {
+      "sku": "CHS-104",
+      "nom": "Chaussons de location Salle+",
+      "categorie": "chaussons",
+      "prix": 59.0,
+      "description": "Chaussons ultrarésistants pour les parcs de location des salles, lavables en machine.",
+      "caracteristiques": { "fermeture": "velcro", "cambrure": "plate", "epaisseur_gomme_mm": 5.0, "pointures": "28 à 48" }
+    },
+    {
+      "sku": "CAS-101",
+      "nom": "Casque Bergerie",
+      "categorie": "casques",
+      "prix": 49.0,
+      "description": "Casque hybride robuste pour la falaise, la via ferrata et l'alpinisme. Coque résistante aux chutes de pierres.",
+      "caracteristiques": { "poids_g": 340, "norme": "EN 12492", "tour_de_tete_cm": "52 à 62" }
+    },
+    {
+      "sku": "CAS-102",
+      "nom": "Casque Plume",
+      "categorie": "casques",
+      "prix": 99.0,
+      "description": "Casque en mousse ultraléger pour la grande voie et le ski de randonnée. Se fait oublier sur la tête.",
+      "caracteristiques": { "poids_g": 195, "norme": "EN 12492", "tour_de_tete_cm": "53 à 61" }
+    },
+    {
+      "sku": "CAS-103",
+      "nom": "Casque enfant Marmotte",
+      "categorie": "casques",
+      "prix": 39.0,
+      "description": "Casque enfant pour l'escalade et la via ferrata, réglage par molette.",
+      "caracteristiques": { "poids_g": 300, "norme": "EN 12492", "tour_de_tete_cm": "48 à 54" }
+    },
+    {
+      "sku": "MOU-101",
+      "nom": "Dégaine Éclair 12 cm",
+      "categorie": "mousquetons",
+      "prix": 15.9,
+      "description": "Dégaine polyvalente doigt droit et doigt fil, sangle de 12 cm. Mousquetons à nez lisse qui n'accrochent pas.",
+      "caracteristiques": { "longueur_cm": 12, "poids_g": 92, "resistance_kn": 22 }
+    },
+    {
+      "sku": "MOU-102",
+      "nom": "Lot de 6 dégaines Éclair 12 cm",
+      "categorie": "mousquetons",
+      "prix": 84.0,
+      "description": "Six dégaines Éclair pour équiper ses premières voies en falaise, à prix réduit.",
+      "caracteristiques": { "longueur_cm": 12, "poids_g": 552, "resistance_kn": 22, "quantite": 6 }
+    },
+    {
+      "sku": "MOU-103",
+      "nom": "Mousqueton à vis HMS Verrou",
+      "categorie": "mousquetons",
+      "prix": 14.5,
+      "description": "Grand mousqueton poire à vis pour l'assurage, le rappel et le nœud de demi-cabestan.",
+      "caracteristiques": { "forme": "poire (HMS)", "verrouillage": "vis", "poids_g": 78, "resistance_kn": 25 }
+    },
+    {
+      "sku": "MOU-104",
+      "nom": "Mousqueton automatique Double Sécurité",
+      "categorie": "mousquetons",
+      "prix": 24.0,
+      "description": "Mousqueton à verrouillage automatique (deux gestes pour ouvrir) : on ne peut pas oublier de le fermer.",
+      "caracteristiques": { "forme": "poire (HMS)", "verrouillage": "automatique", "poids_g": 85, "resistance_kn": 24 }
+    },
+    {
+      "sku": "ASS-101",
+      "nom": "Système d'assurage Tube Lac",
+      "categorie": "assurage",
+      "prix": 22.0,
+      "description": "Descendeur-assureur en tube, simple et léger, compatible corde à simple et à double. Pour l'assurage et le rappel.",
+      "caracteristiques": { "poids_g": 70, "diametres_corde_mm": "7,5 à 11", "freinage_assiste": false }
+    },
+    {
+      "sku": "ASS-102",
+      "nom": "Assureur à freinage assisté Frein-Malin",
+      "categorie": "assurage",
+      "prix": 89.0,
+      "description": "Assureur à freinage assisté qui bloque la corde en cas de chute. Recommandé en salle et pour les débutants.",
+      "caracteristiques": { "poids_g": 210, "diametres_corde_mm": "8,9 à 10,5", "freinage_assiste": true }
+    },
+    {
+      "sku": "ASS-103",
+      "nom": "Cordelette 7 mm – 5 m",
+      "categorie": "assurage",
+      "prix": 12.0,
+      "description": "Cordelette pour les nœuds autobloquants, les relais et le matériel de secours.",
+      "caracteristiques": { "diametre_mm": 7, "longueur_m": 5, "resistance_kn": 13 }
+    },
+    {
+      "sku": "ASS-104",
+      "nom": "Anneau de sangle cousu 120 cm",
+      "categorie": "assurage",
+      "prix": 17.0,
+      "description": "Anneau de sangle cousu pour les relais, les longes et les amarrages sur arbre ou becquet.",
+      "caracteristiques": { "longueur_cm": 120, "largeur_mm": 11, "resistance_kn": 22 }
+    },
+    {
+      "sku": "SAC-101",
+      "nom": "Sac à dos Semnoz 22 L",
+      "categorie": "sacs",
+      "prix": 69.0,
+      "description": "Sac de randonnée à la journée, dos ventilé, compartiment pour poche à eau et housse de pluie intégrée.",
+      "caracteristiques": { "volume_l": 22, "poids_g": 780, "housse_pluie": true }
+    },
+    {
+      "sku": "SAC-102",
+      "nom": "Sac à dos Tournette 35 L",
+      "categorie": "sacs",
+      "prix": 119.0,
+      "description": "Sac de randonnée pour les sorties de un à deux jours en refuge. Ceinture rembourrée et accès frontal.",
+      "caracteristiques": { "volume_l": 35, "poids_g": 1250, "housse_pluie": true }
+    },
+    {
+      "sku": "SAC-103",
+      "nom": "Sac d'alpinisme Aiguille 45 L",
+      "categorie": "sacs",
+      "prix": 159.0,
+      "description": "Sac d'alpinisme épuré : porte-piolets, sangles à crampons, rabat amovible pour gagner du poids.",
+      "caracteristiques": { "volume_l": 45, "poids_g": 1100, "housse_pluie": false }
+    },
+    {
+      "sku": "SAC-104",
+      "nom": "Sac à corde Bâche 30 L",
+      "categorie": "sacs",
+      "prix": 45.0,
+      "description": "Sac à corde avec bâche intégrée pour garder la corde propre, en salle comme en falaise.",
+      "caracteristiques": { "volume_l": 30, "poids_g": 650, "bache_cm": "140 × 140" }
+    },
+    {
+      "sku": "CHA-101",
+      "nom": "Chaussures de randonnée Lapiaz mi-hautes imperméables",
+      "categorie": "chaussures",
+      "prix": 139.0,
+      "description": "Chaussures de randonnée mi-hautes avec membrane imperméable, bon maintien de la cheville sur sentier caillouteux.",
+      "caracteristiques": { "tige": "mi-haute", "impermeable": true, "poids_g_paire": 1150, "pointures": "36 à 47" }
+    },
+    {
+      "sku": "CHA-102",
+      "nom": "Chaussures d'approche Crête",
+      "categorie": "chaussures",
+      "prix": 129.0,
+      "description": "Chaussures d'approche basses à gomme adhérente pour les marches d'accès aux falaises et la via ferrata.",
+      "caracteristiques": { "tige": "basse", "impermeable": false, "poids_g_paire": 820, "pointures": "36 à 47" }
+    },
+    {
+      "sku": "CHA-103",
+      "nom": "Chaussures de trekking Belvédère cuir",
+      "categorie": "chaussures",
+      "prix": 219.0,
+      "description": "Chaussures montantes en cuir pour le trekking avec sac lourd, compatibles crampons semi-automatiques.",
+      "caracteristiques": { "tige": "haute", "impermeable": true, "poids_g_paire": 1600, "pointures": "38 à 48" }
+    },
+    {
+      "sku": "CHA-104",
+      "nom": "Chaussures de randonnée enfant Cabri",
+      "categorie": "chaussures",
+      "prix": 59.0,
+      "description": "Chaussures de randonnée pour enfant, imperméables, avec laçage rapide.",
+      "caracteristiques": { "tige": "mi-haute", "impermeable": true, "poids_g_paire": 640, "pointures": "28 à 35" }
+    },
+    {
+      "sku": "VET-101",
+      "nom": "Veste imperméable Orage 3 couches",
+      "categorie": "vetements",
+      "prix": 249.0,
+      "description": "Veste imperméable et respirante trois couches pour la montagne toute l'année. Capuche compatible casque.",
+      "caracteristiques": { "poids_g": 420, "impermeabilite_mm": 20000, "tailles": "XS à XXL" }
+    },
+    {
+      "sku": "VET-102",
+      "nom": "Polaire Mi-saison",
+      "categorie": "vetements",
+      "prix": 59.0,
+      "description": "Polaire légère et chaude pour la randonnée d'automne, ou en couche intermédiaire l'hiver.",
+      "caracteristiques": { "poids_g": 310, "tailles": "XS à XXL" }
+    },
+    {
+      "sku": "VET-103",
+      "nom": "Doudoune Bivouac en duvet",
+      "categorie": "vetements",
+      "prix": 199.0,
+      "description": "Doudoune légère garnie de duvet, compressible dans sa propre poche. Pour les relais froids et les soirées en refuge.",
+      "caracteristiques": { "poids_g": 360, "garnissage": "duvet 90/10", "tailles": "XS à XXL" }
+    },
+    {
+      "sku": "VET-104",
+      "nom": "Pantalon d'escalade Dalle",
+      "categorie": "vetements",
+      "prix": 69.0,
+      "description": "Pantalon d'escalade souple et extensible, gousset à l'entrejambe, bas resserrable par cordon.",
+      "caracteristiques": { "poids_g": 380, "tailles": "XS à XXL" }
+    },
+    {
+      "sku": "BIV-101",
+      "nom": "Tente Refuge 2 places",
+      "categorie": "bivouac",
+      "prix": 289.0,
+      "description": "Tente autoportante deux places, double toit et deux absides. Montage en trois minutes.",
+      "caracteristiques": { "places": 2, "poids_kg": 2.1, "saisons": 3 }
+    },
+    {
+      "sku": "BIV-102",
+      "nom": "Sac de couchage Étoile 0 °C",
+      "categorie": "bivouac",
+      "prix": 159.0,
+      "description": "Sac de couchage en duvet, confort 4 °C et limite 0 °C : la nuit en refuge non gardé ou en bivouac d'été.",
+      "caracteristiques": { "temperature_confort_c": 4, "temperature_limite_c": 0, "poids_g": 890 }
+    },
+    {
+      "sku": "BIV-103",
+      "nom": "Matelas autogonflant Nuit douce",
+      "categorie": "bivouac",
+      "prix": 79.0,
+      "description": "Matelas autogonflant de 3,8 cm, isolant et confortable, avec sac de compression.",
+      "caracteristiques": { "epaisseur_cm": 3.8, "poids_g": 720, "longueur_cm": 183 }
+    },
+    {
+      "sku": "BIV-104",
+      "nom": "Réchaud à gaz compact Flamme",
+      "categorie": "bivouac",
+      "prix": 39.0,
+      "description": "Réchaud ultracompact à visser sur une cartouche de gaz, allumage piézoélectrique.",
+      "caracteristiques": { "poids_g": 85, "puissance_w": 2600, "allumage_piezo": true }
+    },
+    {
+      "sku": "BIV-105",
+      "nom": "Lampe frontale Phare 450 lumens",
+      "categorie": "bivouac",
+      "prix": 49.0,
+      "description": "Lampe frontale rechargeable par USB-C, 450 lumens, mode lumière rouge pour ne pas éblouir au refuge.",
+      "caracteristiques": { "lumens": 450, "autonomie_h": 40, "poids_g": 86, "rechargeable": true }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "P3",
+  "kind": "projet",
+  "title": "Hub MCP d'entreprise : projet final",
+  "summary": "Un serveur MCP complet pour Cordée : outils en lecture et écriture encadrée, ressources, prompts, transports stdio et HTTP avec jetons, moindre privilège et journal d'audit. Plus un agent client qui l'utilise et l'intégration à Claude Code.",
+  "duration": "3 jours",
+  "objectives": [
+    "Concevoir un serveur MCP qui expose outils, ressources et prompts métier avec des schémas et des erreurs de qualité",
+    "Encadrer une écriture : validation métier, confirmation en deux temps, idempotence",
+    "Servir le même code en stdio et en HTTP streamable, avec une authentification par jeton",
+    "Appliquer le moindre privilège par rôle et tracer chaque appel dans un journal d'audit sans secret",
+    "Écrire un agent client qui convertit les outils MCP en outils Claude et demande une confirmation humaine avant d'écrire",
+    "Brancher le hub à Claude Code et le tester par le protocole, sans appel à l'API"
+  ],
+  "exercise": {
+    "dir": "P3-hub-mcp",
+    "title": "Hub MCP d'entreprise",
+    "pitch": "Un serveur MCP unique qui donne aux agents, aux développeurs et aux applications de Cordée un accès contrôlé au catalogue, aux commandes, aux clients, à la documentation et aux tickets."
+  }
+}

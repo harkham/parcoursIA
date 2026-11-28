@@ -1,0 +1,77 @@
+{
+  "id": "msg_01C1hiP9fjyGW9h7wc7qfGKH",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EqC2Og/poKVRWX86br+CYrKyFLOS0N6bHBB2IiZX+loxkgyGf6PkG6l/bZCAe0qhbSJCclX9A+rRsMzMubNv7qOgPmpX0LIhb2oHfH5YNvWMJFur8ZzJfWeM9Y1Ec72n8R"
+    },
+    {
+      "type": "text",
+      "text": "Je cherche les annonces récentes de Cairn & Crampon (ouvertures, recrutements, services).",
+      "citations": null
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01vp6qUvdxYZLkDfd3otQ7bF",
+      "name": "web_search",
+      "input": {
+        "query": "Cairn & Crampon ouverture boutique 2027"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01vp6qUvdxYZLkDfd3otQ7bF",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://cairn-crampon.example/actualites/annecy-printemps-2027",
+          "title": "Cairn & Crampon arrive à Annecy au printemps 2027",
+          "page_age": "25 novembre 2026",
+          "encrypted_content": "EqytEOGQgXZwpJErZyPNxJf20ixreRI8K8bNntKqSg+OXe//TVOqdmHVD7YPedlE0bxumbrAaY3E0RhL8T/JSYp9FLh8Oh9qeMzK9B3o2AijhwakprLvUIQcZv3uCGIlPqS8N5WMuEjq7+XJ0SwV8pk/bULNeK+4CPG3vKQSpefy2jHBLjOZZgPIeEhLbK5xFU4touaps/Z2faDMaXra3xinFEH4rpgu26Hi3ZVXjwf1upKFDMUU5QWJEPZdWXLuLdbcY2NWtJ5Nz41JKd/2QAKnR6ecS3IKt8vsU0gA"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://cairn-crampon.example/chamonix/location",
+          "title": "Location de packs alpinisme à Chamonix | Cairn & Crampon",
+          "page_age": "10 novembre 2026",
+          "encrypted_content": "EqXXki5l0OCFI1pKfb9LTb5OhaBK4Kl2mhlYiPp4LW1y2p/OTJrP3ai3uHR+EkdARjIVGB2JkMVuipygYShkjluROAPQ9q03HwmDv+i3RvmKRSE5cAkDZHGhkygrnmSybyDkUA0qpTRFVS1jFq4dFE3VtISoLu+X0nZ8EkPIsi5u/+ib5O9uaMS65CKGrev2MoLPN4Sf43GKt/QnjEg+vVLF31HlBvVtNXyQ3CecZz4BE6KYxvdGr6CtWrD5l3lSs9JONCir86mafglmUCb+7vd1QT4emSP/9X/hL7ig"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01CfJ2VQPBaU6cE2hpywB63Z",
+      "name": "web_search",
+      "input": {
+        "query": "Cairn & Crampon Annecy recrutement vendeurs"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stop_reason": "pause_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 7420,
+    "output_tokens": 610,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 1,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard"
+  }
+}

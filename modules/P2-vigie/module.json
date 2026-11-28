@@ -1,0 +1,20 @@
+{
+  "id": "P2",
+  "kind": "projet",
+  "title": "Vigie : projet final",
+  "summary": "Un service qui surveille en continu les logs de production de Cordée : règles bon marché, qualification par Claude, agent d'enquête en lecture seule, rapport d'incident, alerte dédupliquée vers l'astreinte, budget de tokens horaire et exécution planifiée.",
+  "duration": "3 jours",
+  "objectives": [
+    "Suivre des fichiers de logs qui grossissent et tournent, sans perdre ni relire une ligne",
+    "Concevoir une détection en deux étages : règles en code bon marché, puis qualification par Claude en sortie structurée",
+    "Déclencher un agent d'enquête borné (outils en lecture seule, confinement, plafond d'étapes et de tokens) qui rédige un rapport d'incident",
+    "Envoyer une alerte par incident, pas une par ligne : déduplication, mises à jour, résolution, rejeux en cas d'échec",
+    "Tenir un budget de tokens par heure et dégrader proprement quand il est atteint",
+    "Planifier l'exécution (démon ou passes périodiques) et tester l'ensemble sans appel à l'API"
+  ],
+  "exercise": {
+    "dir": "P2-vigie",
+    "title": "Vigie",
+    "pitch": "La sentinelle de nuit de Cordée : elle lit les logs en continu, repère ce qui cloche, fait enquêter un agent et ne réveille l'astreinte que pour un vrai incident, une seule fois."
+  }
+}

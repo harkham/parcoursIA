@@ -1,0 +1,86 @@
+{
+  "id": "msg_01fpF8pygF72RRTTRjkY8JeA",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01CfJ2VQPBaU6cE2hpywB63Z",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://emploi-montagne.example/offres/cairn-crampon-annecy-vendeur-conseil",
+          "title": "Vendeur-conseil alpinisme (H/F) - Cairn & Crampon Annecy - Emploi Montagne",
+          "page_age": "26 novembre 2026",
+          "encrypted_content": "EqkzTtFRFFV8zH2Oc5qHBs8RS36Or7x5e/IgOOmWQs/izyh6vZnEY89DWzZK9s6zLk5rzSrJUsIE/t5Ops5Tn20BPR1uRBdIYTg5zSPdcxC8khoxRAjowbkPQvmvyynQnje0d1enVsem35s/CigvoPtfph7+OYzCHPKffDhV/MrM0fG7T0/o6JQTAre3XXtY4UXojY4xVD42fQTEAcBnOGTZVBBZkgaSP9Q3QXRiPZ+A+tEWBhZZky1ze+gubJ0Q+4VpZdWrsTZ87NskFpOmdgLfQtxkQki/3TuMgXsw"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://cairn-crampon.example/actualites/annecy-printemps-2027",
+          "title": "Cairn & Crampon arrive à Annecy au printemps 2027",
+          "page_age": "25 novembre 2026",
+          "encrypted_content": "EqytEOGQgXZwpJErZyPNxJf20ixreRI8K8bNntKqSg+OXe//TVOqdmHVD7YPedlE0bxumbrAaY3E0RhL8T/JSYp9FLh8Oh9qeMzK9B3o2AijhwakprLvUIQcZv3uCGIlPqS8N5WMuEjq7+XJ0SwV8pk/bULNeK+4CPG3vKQSpefy2jHBLjOZZgPIeEhLbK5xFU4touaps/Z2faDMaXra3xinFEH4rpgu26Hi3ZVXjwf1upKFDMUU5QWJEPZdWXLuLdbcY2NWtJ5Nz41JKd/2QAKnR6ecS3IKt8vsU0gA"
+        }
+      ],
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Ouverture d'un magasin à Annecy : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "Cairn & Crampon annonce l'ouverture d'une boutique de 300 m² à Annecy au printemps 2027, rue Sommeiller",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://cairn-crampon.example/actualites/annecy-printemps-2027",
+          "title": "Cairn & Crampon arrive à Annecy au printemps 2027",
+          "cited_text": "Après Chamonix, Cairn & Crampon ouvrira au printemps 2027 une boutique de 300 m² rue Sommeiller, à Annecy, avec un atelier de réglage.",
+          "encrypted_index": "Eq1jG+vo9tu3kpXpUnMW1esOsud8h3pAlQjMTr84MIAHvsKdYBkadpHLe94HG8Y/0E"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".\n\nRecrutement : ",
+      "citations": null
+    },
+    {
+      "type": "text",
+      "text": "six postes de vendeurs-conseils sont ouverts pour ce magasin, avec une prise de poste en mars 2027",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://emploi-montagne.example/offres/cairn-crampon-annecy-vendeur-conseil",
+          "title": "Vendeur-conseil alpinisme (H/F) - Cairn & Crampon Annecy - Emploi Montagne",
+          "cited_text": "Dans le cadre de l'ouverture de notre magasin d'Annecy, nous recrutons 6 vendeurs-conseils (CDI, prise de poste en mars 2027).",
+          "encrypted_index": "Eqy99FwBIHZLPBLOimT4PKMIuP+vihsnqRTFHh/uQQMc+vbMAeU9kH8eA+GqTv+YhA"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": ".\n\nC'est la suite logique du recrutement d'un responsable de magasin publié la semaine précédente. La page sur la location à Chamonix date du 10 novembre et n'apporte rien de neuf.",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 9875,
+    "output_tokens": 940,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 1,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard"
+  }
+}

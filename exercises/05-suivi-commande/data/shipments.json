@@ -1,0 +1,172 @@
+[
+  {
+    "tracking_number": "RS-30117745",
+    "order_id": "CMD-1038",
+    "carrier": "Rapide Sommet",
+    "status": "delivered",
+    "shipped_at": "2026-11-06",
+    "estimated_delivery": "2026-11-07",
+    "delivered_at": "2026-11-07",
+    "note": null,
+    "events": [
+      { "at": "2026-11-06T17:10", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-07T06:45", "location": "Grenoble (38)", "description": "Arrivé à l'agence de livraison" },
+      { "at": "2026-11-07T08:20", "location": "Grenoble (38)", "description": "En cours de livraison" },
+      { "at": "2026-11-07T11:52", "location": "Grenoble (38)", "description": "Livré en main propre" }
+    ]
+  },
+  {
+    "tracking_number": "RC-55820413",
+    "order_id": "CMD-1040",
+    "carrier": "Relais Cimes",
+    "status": "delivered",
+    "shipped_at": "2026-11-09",
+    "estimated_delivery": "2026-11-12",
+    "delivered_at": "2026-11-13",
+    "note": null,
+    "events": [
+      { "at": "2026-11-09T16:30", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-11T09:05", "location": "Chambéry (73)", "description": "Disponible au point relais Tabac-Presse de la Gare" },
+      { "at": "2026-11-13T18:12", "location": "Chambéry (73)", "description": "Retiré par la destinataire" }
+    ]
+  },
+  {
+    "tracking_number": "CA-48190256",
+    "order_id": "CMD-1041",
+    "carrier": "Colis Alpins",
+    "status": "delivered",
+    "shipped_at": "2026-11-17",
+    "estimated_delivery": "2026-11-20",
+    "delivered_at": "2026-11-19",
+    "note": "Colis 1 sur 2 : casque et magnésie. Le crash pad partira séparément.",
+    "events": [
+      { "at": "2026-11-17T15:55", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-18T03:20", "location": "Chambéry (73)", "description": "Colis trié sur la plateforme régionale" },
+      { "at": "2026-11-19T07:40", "location": "Clermont-Ferrand (63)", "description": "En cours de livraison" },
+      { "at": "2026-11-19T10:15", "location": "Clermont-Ferrand (63)", "description": "Livré dans la boîte aux lettres du destinataire" }
+    ]
+  },
+  {
+    "tracking_number": "CA-48219077",
+    "order_id": "CMD-1042",
+    "carrier": "Colis Alpins",
+    "status": "in_transit",
+    "shipped_at": "2026-11-25",
+    "estimated_delivery": "2026-11-30",
+    "delivered_at": null,
+    "note": null,
+    "events": [
+      { "at": "2026-11-25T16:40", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-26T02:15", "location": "Chambéry (73)", "description": "Colis trié sur la plateforme régionale" },
+      { "at": "2026-11-27T05:50", "location": "Saint-Priest (69)", "description": "Arrivé sur la plateforme de distribution de Lyon" }
+    ]
+  },
+  {
+    "tracking_number": "TSF-7704512",
+    "order_id": "CMD-1046",
+    "carrier": "TransSavoie Fret",
+    "status": "delayed",
+    "shipped_at": "2026-11-20",
+    "estimated_delivery": "2026-12-01",
+    "delivered_at": null,
+    "note": "Retard : colis immobilisé sur la plateforme de Chambéry après une panne du convoyeur de tri. Livraison initialement prévue le 2026-11-25, reportée au 2026-12-01. Le transporteur appellera le destinataire la veille pour fixer un créneau.",
+    "events": [
+      { "at": "2026-11-20T17:05", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-21T04:30", "location": "Chambéry (73)", "description": "Arrivé sur la plateforme de tri" },
+      { "at": "2026-11-22T09:00", "location": "Chambéry (73)", "description": "Incident d'exploitation : colis en attente de tri" },
+      { "at": "2026-11-26T14:20", "location": "Chambéry (73)", "description": "Colis trié, reprise de l'acheminement" },
+      { "at": "2026-11-27T22:10", "location": "Toulouse (31)", "description": "Arrivé à l'agence de livraison" }
+    ]
+  },
+  {
+    "tracking_number": "RS-30128861",
+    "order_id": "CMD-1047",
+    "carrier": "Rapide Sommet",
+    "status": "delivered",
+    "shipped_at": "2026-11-23",
+    "estimated_delivery": "2026-11-24",
+    "delivered_at": "2026-11-24",
+    "note": "Colis 1 sur 2 : chaussures et bâtons.",
+    "events": [
+      { "at": "2026-11-23T17:25", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-24T06:10", "location": "Mérignac (33)", "description": "Arrivé à l'agence de livraison" },
+      { "at": "2026-11-24T12:34", "location": "Bordeaux (33)", "description": "Livré en main propre" }
+    ]
+  },
+  {
+    "tracking_number": "TSF-7704630",
+    "order_id": "CMD-1047",
+    "carrier": "TransSavoie Fret",
+    "status": "in_transit",
+    "shipped_at": "2026-11-24",
+    "estimated_delivery": "2026-11-30",
+    "delivered_at": null,
+    "note": "Colis 2 sur 2 : tente. Livraison sur rendez-vous : le transporteur appelle le destinataire la veille.",
+    "events": [
+      { "at": "2026-11-24T16:50", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-25T05:15", "location": "Chambéry (73)", "description": "Arrivé sur la plateforme de tri" },
+      { "at": "2026-11-27T19:40", "location": "Bordeaux (33)", "description": "Arrivé à l'agence de livraison" }
+    ]
+  },
+  {
+    "tracking_number": "CA-48233490",
+    "order_id": "CMD-1048",
+    "carrier": "Colis Alpins",
+    "status": "exception",
+    "shipped_at": "2026-11-23",
+    "estimated_delivery": null,
+    "delivered_at": null,
+    "note": "Adresse incomplète (numéro d'appartement manquant). Colis retenu à l'agence de Grenoble-Sud. Le destinataire doit compléter son adresse sur le site de Colis Alpins avant le 2026-12-02, sinon le colis sera renvoyé à Cordée.",
+    "events": [
+      { "at": "2026-11-23T16:15", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-24T07:55", "location": "Grenoble (38)", "description": "En cours de livraison" },
+      { "at": "2026-11-24T11:30", "location": "Grenoble (38)", "description": "Livraison impossible : adresse incomplète" },
+      { "at": "2026-11-25T08:00", "location": "Grenoble (38)", "description": "Colis en attente d'instructions à l'agence" }
+    ]
+  },
+  {
+    "tracking_number": "RC-55839127",
+    "order_id": "CMD-1049",
+    "carrier": "Relais Cimes",
+    "status": "available_for_pickup",
+    "shipped_at": "2026-11-22",
+    "estimated_delivery": "2026-11-25",
+    "delivered_at": null,
+    "note": "Disponible depuis le 2026-11-25 au point relais Librairie du Lac, 12 rue des Marquisats, 74000 Annecy. À retirer avant le 2026-12-09 avec une pièce d'identité.",
+    "events": [
+      { "at": "2026-11-22T10:20", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-25T09:40", "location": "Annecy (74)", "description": "Disponible au point relais Librairie du Lac" }
+    ]
+  },
+  {
+    "tracking_number": "RS-30131402",
+    "order_id": "CMD-1050",
+    "carrier": "Rapide Sommet",
+    "status": "out_for_delivery",
+    "shipped_at": "2026-11-27",
+    "estimated_delivery": "2026-11-28",
+    "delivered_at": null,
+    "note": null,
+    "events": [
+      { "at": "2026-11-27T17:30", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-28T05:10", "location": "Gennevilliers (92)", "description": "Arrivé à l'agence de livraison" },
+      { "at": "2026-11-28T08:05", "location": "Paris (75)", "description": "En cours de livraison, créneau 9 h – 13 h" }
+    ]
+  },
+  {
+    "tracking_number": "CA-48201188",
+    "order_id": "CMD-1051",
+    "carrier": "Colis Alpins",
+    "status": "delivered",
+    "shipped_at": "2026-11-21",
+    "estimated_delivery": "2026-11-27",
+    "delivered_at": "2026-11-26",
+    "note": null,
+    "events": [
+      { "at": "2026-11-21T15:35", "location": "Annecy (74)", "description": "Colis remis au transporteur par Cordée" },
+      { "at": "2026-11-22T03:10", "location": "Chambéry (73)", "description": "Colis trié sur la plateforme régionale" },
+      { "at": "2026-11-24T11:45", "location": "Bruxelles (Belgique)", "description": "Remis au partenaire de livraison belge" },
+      { "at": "2026-11-26T14:05", "location": "Liège (Belgique)", "description": "Livré et signé par la destinataire" }
+    ]
+  }
+]

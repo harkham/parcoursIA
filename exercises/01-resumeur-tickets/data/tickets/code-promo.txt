@@ -1,0 +1,14 @@
+Ticket : SAV-24158
+Reçu le : jeudi 26 novembre 2026, 20 h 15
+Canal : formulaire de contact
+De : Maxime Roussel <maxime.roussel@exemple.example>
+Commande : aucune (panier en cours)
+Objet : Code promo refusé
+
+Bonsoir,
+
+J'ai reçu votre newsletter avec le code HIVER15 (15 % dès 100 € d'achat, valable jusqu'au 30 novembre). Mon panier fait 142 € (un sac à dos Crête 35 L et une veste imperméable Orage), mais au moment de payer le site m'affiche « code non applicable à votre panier ».
+
+La veste était déjà en promotion à -20 %, c'est peut-être pour ça ? Dans ce cas il faudrait le préciser dans la newsletter. J'attends votre réponse avant de valider, sinon je commande ailleurs.
+
+Maxime

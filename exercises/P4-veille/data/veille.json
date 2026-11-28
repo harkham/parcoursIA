@@ -1,0 +1,79 @@
+{
+  "description": "Configuration de la veille concurrentielle hebdomadaire de Cordée. Les concurrents ci-dessous sont FICTIFS (domaines en .example, réservés et inexistants) : une recherche web réelle ne trouvera rien sur eux, et ton agent doit le dire sans rien inventer. Pour une vraie veille, remplace-les par tes propres cibles.",
+  "entreprise": {
+    "nom": "Cordée",
+    "activite": "Boutique en ligne et deux magasins (Annecy, Chamonix) de matériel d'escalade, d'alpinisme et de randonnée. 40 salariés.",
+    "positionnement": "Conseil expert, matériel technique de milieu et haut de gamme, atelier de réparation, clientèle de grimpeurs et randonneurs des Alpes du Nord."
+  },
+  "destinataires": ["direction@cordee.example", "achats@cordee.example", "marketing@cordee.example"],
+  "concurrents": [
+    {
+      "id": "dahu",
+      "nom": "Dahu Équipement",
+      "site": "dahu-equipement.example",
+      "profil": "Grande enseigne en ligne généraliste montagne, prix agressifs, livraison rapide. Concurrent principal sur le web.",
+      "a_surveiller": ["prix des cordes, baudriers et chaussons", "promotions et codes", "délais et frais de livraison", "nouvelles gammes"],
+      "priorite": "haute"
+    },
+    {
+      "id": "cairn",
+      "nom": "Cairn & Crampon",
+      "site": "cairn-crampon.example",
+      "profil": "Spécialiste de l'alpinisme haut de gamme, une boutique à Chamonix et un site. Concurrent direct de notre boutique de Chamonix.",
+      "a_surveiller": ["ouvertures de magasins", "recrutements", "services (location, atelier, guides)", "événements"],
+      "priorite": "haute"
+    },
+    {
+      "id": "vire-vertical",
+      "nom": "Vire-Vertical",
+      "site": "vire-vertical.example",
+      "profil": "Jeune marque d'escalade en vente directe (salle et bloc), très présente sur les réseaux sociaux.",
+      "a_surveiller": ["nouveaux produits et prix", "partenariats avec des salles", "levées de fonds"],
+      "priorite": "moyenne"
+    },
+    {
+      "id": "bivouac-express",
+      "nom": "Bivouac Express",
+      "site": "bivouac-express.example",
+      "profil": "Discounter randonnée et camping, gros volumes, gamme d'entrée de prix.",
+      "a_surveiller": ["prix des tentes et sacs de couchage", "promotions", "rappels de produits"],
+      "priorite": "moyenne"
+    },
+    {
+      "id": "rocher-gris",
+      "nom": "Les Ateliers du Rocher Gris",
+      "site": "rocher-gris.example",
+      "profil": "Atelier de réparation, seconde main et location de matériel à Annecy. Concurrent local de notre atelier.",
+      "a_surveiller": ["tarifs de réparation", "offres de location", "dépôt-vente", "ouvertures"],
+      "priorite": "basse"
+    }
+  ],
+  "themes": [
+    {
+      "id": "seconde-main",
+      "intitule": "Seconde main, location et réparation dans l'outdoor",
+      "questions": ["Quelles enseignes lancent ou étendent une offre de seconde main ou de location ?", "Quelles tendances chiffrées sont publiées ?"]
+    },
+    {
+      "id": "prix-epi",
+      "intitule": "Prix publics des équipements de protection individuelle d'escalade",
+      "questions": ["Quels prix publics pour une corde à simple de 9,5 à 10 mm en 60 m et pour un baudrier polyvalent ?", "Des baisses ou hausses notables cette semaine ?"]
+    },
+    {
+      "id": "reglementation",
+      "intitule": "Réglementation et sécurité des produits outdoor",
+      "questions": ["Des rappels de produits d'escalade ou de randonnée ont-ils été publiés ?", "Des évolutions réglementaires (affichage environnemental, réparabilité) concernent-elles nos produits ?"]
+    }
+  ],
+  "parametres": {
+    "periode": "les 7 jours qui précèdent la date de génération",
+    "recherches_max_par_sujet": 5,
+    "budget_usd_par_semaine": 3.0,
+    "domaines_bloques": ["petites-annonces-alpines.example", "forum-grimpe.example"],
+    "importance": {
+      "haute": "change une décision cette semaine (prix, ouverture locale, rappel de produit)",
+      "moyenne": "à connaître, peut influencer le mois prochain",
+      "basse": "signal faible, pour mémoire"
+    }
+  }
+}
