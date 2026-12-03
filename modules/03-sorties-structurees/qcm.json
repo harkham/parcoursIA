@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton trieur demande « Réponds UNIQUEMENT en JSON » dans le system. Tes trois essais passent. Sur un lot de 200 mails, quelques fiches arrivent avec `\"urgence\": \"haute\"` au lieu de `3`, sans aucune erreur. Que faire ?",
+      "choices": [
+        "Renforcer la consigne en majuscules et ajouter un exemple de JSON valide : avec une consigne assez ferme, le modèle ne s'écarte plus du format demandé",
+        "Ajouter une regex qui convertit « haute » en `3` et retire les blocs ` ```json `",
+        "Terminer `messages` par un message `assistant` contenant `{` pour forcer le début du JSON",
+        "Passer un JSON Schema dans `output_config.format` : la génération est contrainte et `\"haute\"` devient impossible dans un champ entier"
+      ],
+      "answer": 3,
+      "explanation": "Une consigne rend les écarts rares, pas impossibles : le texte est généré token par token. Les sorties structurées contraignent la génération elle-même. Les regex sont fragiles et ne règlent pas les erreurs silencieuses ; le prefill est refusé (400).",
+      "section": "Le problème : « réponds en JSON » ne suffit pas"
+    },
+    {
+      "question": "Dans un schéma écrit à la main, tu déclares `\"urgence\": { \"type\": \"integer\", \"minimum\": 1, \"maximum\": 3 }`. L'API répond 400. Comment exprimer cette contrainte ?",
+      "choices": [
+        "Remplacer `minimum` / `maximum` par `minLength` / `maxLength`, qui sont acceptés",
+        "Utiliser `enum: [1, 2, 3]`, que l'API garantit, ou garder un `integer` et vérifier les bornes dans ton code",
+        "Ajouter `additionalProperties: true` pour que l'API tolère les mots-clés inconnus",
+        "Passer `urgence` en `string` et écrire « entre 1 et 3 » dans la `description`, ce qui suffit puisque la description est une consigne que le modèle respecte toujours"
+      ],
+      "answer": 1,
+      "explanation": "Les bornes numériques et les longueurs ne sont pas prises en charge (400). Un `enum` d'entiers est garanti ; sinon on vérifie après coup. Avec Zod ou Pydantic, le SDK déplace ces bornes dans la description et les vérifie côté client, car le modèle les respecte « presque toujours », pas toujours.",
+      "section": "JSON Schema : ce que tu peux exiger"
+    },
+    {
+      "question": "Ton schéma d'extraction exige `numero_commande` sous forme de chaîne. Un client écrit sans citer de numéro, et la fiche contient `\"CMD-1042\"`, qui n'existe pas. Pourquoi, et que faire ?",
+      "choices": [
+        "C'est un bug de l'API : une sortie structurée ne peut contenir que des valeurs présentes dans le texte",
+        "Il faut ajouter `minLength: 8` pour forcer un numéro complet et valide",
+        "Le champ obligatoire pousse le modèle à fabriquer une valeur plausible : rends-le nullable et précise qu'une information absente vaut `null`",
+        "Il suffit de rendre le champ facultatif en le retirant de `required`, sans rien changer d'autre au schéma"
+      ],
+      "answer": 2,
+      "explanation": "En extraction, le risque principal est d'inventer une valeur absente. On écrit le champ « obligatoire mais nullable » : Claude doit écrire `null` explicitement, ce qui distingue « absent du mail » de « oublié ». `minLength` n'est pas pris en charge (400).",
+      "section": "Extraction ou classification"
+    },
+    {
+      "question": "Ton traitement par lot appelle `messages.parse` pour chaque mail. Sur l'un d'eux, la réponse est coupée par `max_tokens` : une exception est levée et tu ne sais pas pourquoi. Quel motif adopter ?",
+      "choices": [
+        "`messages.create` avec `output_config.format`, lire `stop_reason` d'abord, puis analyser et valider le JSON avec le même schéma",
+        "Garder `parse` et tester `parsed_output === null`, qui signale toutes les réponses tronquées",
+        "Entourer `parse` d'une boucle qui relance la même requête jusqu'à ce qu'elle passe",
+        "Baisser `max_tokens`, pour que le JSON soit plus court et ne soit plus jamais coupé"
+      ],
+      "answer": 0,
+      "explanation": "`parse` lève une exception sur un JSON invalide ou tronqué, sans te laisser lire `stop_reason`. `parsed_output` ne vaut `null` que s'il n'y a aucun bloc `text`, comme sur un refus typique. Pour un lot, `create` + format permet d'identifier chaque cas (refus, tronqué, invalide) et de continuer.",
+      "section": "Toujours lire `stop_reason`"
+    },
+    {
+      "question": "Une fiche passe la validation du schéma avec `urgence: 3` et `actions: []`. Que faut-il en conclure ?",
+      "choices": [
+        "Elle est exploitable : un JSON conforme au schéma est forcément cohérent",
+        "La forme est garantie, pas le sens : une règle qui porte sur plusieurs champs se vérifie dans ton code, et la fiche est signalée à un humain",
+        "Il faut ajouter au schéma une contrainte qui lie `urgence` et `actions`, que l'API saura imposer pendant la génération contrainte",
+        "L'API a mal appliqué le schéma"
+      ],
+      "answer": 1,
+      "explanation": "Le schéma garantit la forme, pas le sens. Les règles sur plusieurs champs (ou sur le monde extérieur) ne s'expriment pas en JSON Schema : on les vérifie dans une fonction à part. Même `.refine` ou `@model_validator` ne partent pas dans le schéma envoyé à l'API.",
+      "section": "Valider côté métier"
+    },
+    {
+      "question": "Un article explique comment obtenir du JSON : déclarer un faux outil et forcer son appel avec `tool_choice: { type: \"tool\", name: … }`. Tu l'essaies sur Sonnet 5.5. Résultat ?",
+      "choices": [
+        "Ça marche, et c'est plus fiable qu'une sortie structurée",
+        "Ça marche, mais seulement si tu ajoutes `strict: true` sur l'outil",
+        "L'appel réussit, mais Claude répond en texte libre et ignore l'outil, car `tool_choice` n'est qu'une suggestion sans effet sur les modèles récents",
+        "Erreur 400 : `tool_choice` forcé est refusé ; l'`input_schema` du faux outil devient le `schema` de `output_config.format`"
+      ],
+      "answer": 3,
+      "explanation": "Sur Opus 5.5 et Sonnet 5.5, `tool_choice` `any` et `tool` renvoient une 400. La migration est mécanique : le schéma part dans `output_config.format`, et on lit le bloc `text` au lieu du bloc `tool_use`.",
+      "section": "L'ancien contournement : `tool_choice` forcé"
+    },
+    {
+      "question": "Tu veux que Claude crée un bon de retour seulement si le client a donné son numéro de commande, et lui redemande sinon. Quel mécanisme choisir ?",
+      "choices": [
+        "Un outil avec `strict: true`, `tool_choice` laissé à `auto` : Claude décide d'agir ou de répondre en texte",
+        "Une sortie structurée : la fiche du bon de retour est la réponse attendue",
+        "Un outil forcé avec `tool_choice: { type: \"any\" }`, pour être sûr qu'il soit appelé",
+        "Une sortie structurée avec un champ `action` libre, que ton programme interprète ensuite pour décider s'il crée le bon de retour ou s'il écrit au client"
+      ],
+      "answer": 0,
+      "explanation": "Sortie structurée pour la réponse elle-même, outil strict pour une action que Claude décide. Avec `strict: true`, l'`input` est garanti conforme, et `auto` laisse Claude demander l'information manquante. `tool_choice` `any` est refusé (400).",
+      "section": "Outil strict ou sortie structurée ?"
+    },
+    {
+      "question": "Ton équipe maintient un JSON Schema écrit à la main, une interface TypeScript et un validateur séparé. Un collègue ajoute une catégorie au schéma seulement, et des fiches valides sont rejetées. Quelle organisation le cours recommande-t-il ?",
+      "choices": [
+        "Supprimer le validateur : avec les sorties structurées, l'API vérifie déjà tout",
+        "Écrire des tests qui comparent les trois copies à chaque commit",
+        "Une seule définition Zod ou Pydantic, qui produit le schéma envoyé, le type statique et la validation",
+        "Garder le JSON Schema comme référence et régénérer l'interface TypeScript à la main à chaque changement, en relisant le validateur pour qu'il suive"
+      ],
+      "answer": 2,
+      "explanation": "Trois copies de la même information finissent toujours par diverger. Zod ou Pydantic servent de source unique : `zodOutputFormat` / `output_format` pour l'API, `z.infer` ou la classe pour le type, `safeParse` / `model_validate_json` pour la validation. La validation côté client reste nécessaire pour ce que l'API ne garantit pas.",
+      "section": "Zod et Pydantic : une seule source de vérité"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Après chaque réponse, ton chat ajoute à l'historique `{ role: \"assistant\", content: texte }`, où `texte` est le texte extrait de la réponse. Ça fonctionne. Qu'est-ce qui cloche ?",
+      "choices": [
+        "Rien : seul le texte compte pour le modèle, les autres blocs sont purement informatifs et l'API les ignorerait de toute façon si tu les renvoyais",
+        "Claude repart sans son raisonnement à chaque tour : il faut renvoyer `response.content` en entier, blocs `thinking` compris",
+        "L'API refuse un `content` sous forme de chaîne pour le rôle `assistant` : il faut toujours une liste de blocs",
+        "Il faudrait plutôt stocker la réponse dans le `system`, qui est fait pour mémoriser la conversation"
+      ],
+      "answer": 1,
+      "explanation": "Le message `assistant` de l'historique doit être tout le contenu reçu, tel quel : blocs `thinking` (avec leur `signature`) et, plus tard, blocs `compaction` ou `tool_use`. Ne garder que le texte est accepté, mais Claude perd son raisonnement passé ; ce n'est donc pas une erreur de l'API, c'est une perte silencieuse.",
+      "section": "Renvoyer la réponse complète"
+    },
+    {
+      "question": "Pour que Claude connaisse l'heure, ton programme reconstruit le `system` à chaque tour avec la date et l'heure courantes. Au bout de quelques tours, l'API répond 400 « bound to a different conversation ». Que faire ?",
+      "choices": [
+        "Baisser l'effort à `low` pour que le modèle ne produise plus de blocs `thinking` et que l'historique reste valide quoi qu'il arrive",
+        "Vider l'historique à chaque tour pour repartir d'une conversation propre",
+        "Passer `max_tokens` à 64 000 : la date allonge le `system` et dépasse le plafond",
+        "Garder un `system` identique d'un tour à l'autre et faire passer ce qui change dans les messages"
+      ],
+      "answer": 3,
+      "explanation": "La `signature` des blocs `thinking` contient l'empreinte du `system`, des outils et des messages qui les précèdent : un `system` qui change invalide tous les blocs. L'info qui évolue va dans les messages (par exemple un message `{ role: \"system\" }` ajouté en cours de route). Vider l'historique supprimerait l'erreur, mais aussi la mémoire de la conversation.",
+      "section": "Renvoyer la réponse complète"
+    },
+    {
+      "question": "Un chat de 10 tours coûte environ 0,10 $. Toutes choses égales par ailleurs, à quoi t'attendre pour une conversation de 50 tours ?",
+      "choices": [
+        "Presque dix fois plus : chaque tour relit tout l'historique, donc le total croît comme le carré du nombre de tours",
+        "Cinq fois plus, puisqu'il y a cinq fois plus de tours",
+        "À peu près le même prix, car l'API ne facture que la nouvelle question à chaque tour",
+        "Cinq fois plus, mais seulement si les réponses de Claude s'allongent au fil de la conversation, car ce sont les tokens de sortie qui font la facture"
+      ],
+      "answer": 0,
+      "explanation": "Chaque requête renvoie le `system` et tout l'historique : l'entrée d'un tour croît linéairement, et le total comme le carré (1,02 $ au lieu de 0,10 $ dans l'exemple du cours). Ce qui domine vite, c'est l'historique relu à chaque tour, pas les réponses.",
+      "section": "Une conversation coûte de plus en plus cher"
+    },
+    {
+      "question": "Pour limiter les coûts, ton programme n'envoie plus que les 10 derniers messages de l'historique, tels quels. L'API se met à répondre 400. Pourquoi ?",
+      "choices": [
+        "La fenêtre de contexte d'un million de tokens est dépassée",
+        "Une fenêtre glissante est interdite : seule la compaction côté serveur est autorisée pour raccourcir un historique",
+        "Retirer le début de l'historique invalide les blocs `thinking` restants : il faut les retirer aussi, et couper entre deux échanges",
+        "L'historique doit commencer par le dernier message `assistant` pour que Claude sache où il en était"
+      ],
+      "answer": 2,
+      "explanation": "Les blocs `thinking` sont liés au préfixe qui les a produits : supprimer les anciens messages les rend invalides. La fenêtre glissante doit donc retirer les blocs `thinking` des messages conservés et commencer par un message `user`. La fenêtre glissante est une stratégie tout à fait valable, à côté du résumé et de la compaction.",
+      "section": "Garder une longue conversation sous contrôle"
+    },
+    {
+      "question": "Ton chat utilise `messages.stream`, mais chaque fragment de réponse s'affiche sur sa propre ligne, en morceaux hachés. Quelle est la cause ?",
+      "choices": [
+        "Le modèle envoie un `text_delta` par mot, il faut attendre `finalMessage()` pour afficher",
+        "L'effort est trop élevé : à `high`, le modèle découpe sa réponse en petits blocs `text` séparés",
+        "Tu affiches chaque morceau avec `console.log`, qui ajoute un retour à la ligne : il faut `process.stdout.write`",
+        "Il faut passer `stream: true` à `messages.create` à la place"
+      ],
+      "answer": 2,
+      "explanation": "Chaque morceau doit être écrit sans retour à la ligne ni tampon : `process.stdout.write` en TypeScript, `print(..., end=\"\", flush=True)` en Python. Attendre `finalMessage()` pour afficher ferait disparaître tout l'intérêt du streaming.",
+      "section": "Streamer avec le SDK : `messages.stream` et `finalMessage`"
+    },
+    {
+      "question": "Tu lis toi-même le flux SSE et tu veux savoir pourquoi la génération s'est arrêtée (`end_turn`, `max_tokens`…). Dans quel événement trouver `stop_reason` ?",
+      "choices": [
+        "`message_delta`, qui porte aussi `usage.output_tokens`",
+        "`message_start`, qui annonce dès le début le motif d'arrêt prévu",
+        "`content_block_stop`, qui marque la fin de chaque bloc et précise pourquoi ce bloc s'est terminé",
+        "`message_stop`"
+      ],
+      "answer": 0,
+      "explanation": "`message_delta` arrive à la fin et porte `stop_reason`, `stop_details` et `usage.output_tokens`. `message_start` contient un message vide (`stop_reason: null`) avec `usage.input_tokens`, et `message_stop` ne fait que signaler la fin du flux.",
+      "section": "Ce qui passe sur le fil : les événements SSE"
+    },
+    {
+      "question": "En Python, tu sors de la boucle `text_stream` avec `break` quand l'utilisateur veut arrêter, puis tu appelles `get_final_message()`. Que se passe-t-il ?",
+      "choices": [
+        "La génération s'arrête au `break` et `get_final_message()` renvoie la réponse partielle",
+        "Le `break` lève une exception qui annule la requête : rien n'est facturé",
+        "L'API détecte que tu ne lis plus et coupe la génération au bout de quelques secondes",
+        "Le SDK lit le reste du flux jusqu'au bout et tu paies toute la réponse : il fallait appeler `stream.close()`"
+      ],
+      "answer": 3,
+      "explanation": "`break` arrête l'affichage, pas la génération. Pour vraiment couper, appelle `stream.close()` (ou sors du bloc `with`) puis lis `stream.current_message_snapshot`. Fermer la connexion arrête la génération : seuls les tokens déjà produits sont facturés.",
+      "section": "Interrompre un flux"
+    },
+    {
+      "question": "En plein streaming, après quelques phrases affichées, un événement `error` de type `overloaded_error` arrive. Quel comportement adopter dans ton chat ?",
+      "choices": [
+        "Rien de spécial : le SDK rejoue automatiquement la requête, comme pour une erreur 529 reçue avant le flux",
+        "Signaler l'incident et retirer la question de l'historique, puis laisser le client la reposer",
+        "Ajouter le texte partiel comme message `assistant` complet, blocs `thinking` compris",
+        "Recommencer immédiatement avec un `system` modifié pour forcer un nouveau serveur"
+      ],
+      "answer": 1,
+      "explanation": "Une erreur en plein flux arrive après un `200` : le SDK lève une exception mais ne rejoue pas, car une partie de la réponse est déjà affichée. L'historique ne doit contenir que des échanges complets : on retire la question, ce qui ne touche à aucun bloc `thinking` existant.",
+      "section": "Les erreurs en plein flux"
+    }
+  ]
+}

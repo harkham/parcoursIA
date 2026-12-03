@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Le client demande où en sont CMD-1042 et CMD-1045. Claude renvoie deux blocs `tool_use`. Ton programme ajoute ensuite un message `user` par `tool_result`. Qu'est-ce qui ne va pas ?",
+      "choices": [
+        "Rien : chaque résultat a son `tool_use_id`, l'ordre et le découpage des messages n'ont aucune importance pour l'API",
+        "Il fallait exécuter les deux outils en même temps avec `Promise.all`, sinon Claude ne reçoit que le premier résultat",
+        "Tous les `tool_result` d'un même tour doivent aller dans un seul message `user`, en premier",
+        "Claude n'a pas le droit de demander deux outils dans la même réponse : il faut ajouter `disable_parallel_tool_use`"
+      ],
+      "answer": 2,
+      "explanation": "Les résultats d'un tour vont tous dans un seul message `user`, chacun relié à son `tool_use` par `tool_use_id`. Les éclater en plusieurs messages apprend à Claude, via l'historique, à ne plus faire d'appels parallèles. « Parallèle » décrit la demande : rien n'oblige à exécuter les outils en même temps.",
+      "section": "Les quatre règles du renvoi"
+    },
+    {
+      "question": "Avant de renvoyer la réponse de Claude dans l'historique, ton code retire le bloc `thinking`, qui paraît vide, et ne garde que le bloc `tool_use`. Qu'en penser ?",
+      "choices": [
+        "C'est une erreur : il faut renvoyer `response.content` en entier, la `signature` du bloc `thinking` contient le raisonnement chiffré de Claude",
+        "C'est la bonne pratique : un bloc vide ne sert à rien et alourdit inutilement la facture de chaque appel suivant",
+        "C'est indispensable : l'API refuse un message `assistant` qui contient à la fois un bloc `thinking` et un bloc `tool_use`",
+        "Il faut aussi retirer le bloc `tool_use` et ne renvoyer que le `tool_result`"
+      ],
+      "answer": 0,
+      "explanation": "Pour afficher, on filtre les blocs `text` ; pour renvoyer, on ne filtre rien. Le texte du bloc `thinking` n'est pas affiché par défaut, mais sa `signature` permet à Claude de reprendre là où il en était, et retirer ou modifier des blocs peut valoir une 400. Sans le bloc `tool_use`, le `tool_result` ne répondrait à rien : erreur 400.",
+      "section": "Les quatre règles du renvoi"
+    },
+    {
+      "question": "Le client tape `CMD-9999`, qui n'existe pas. Que doit renvoyer ton outil `get_order` ?",
+      "choices": [
+        "Un `tool_result` dont le contenu est `null` : Claude comprendra qu'il n'y a pas de commande",
+        "Rien : le programme lève l'exception, qui s'affiche au client pour qu'il corrige son numéro",
+        "Un `tool_result` avec `is_error: true` et le contenu `404 Not Found`, le code standard qu'un modèle reconnaît partout",
+        "Un `tool_result` avec `is_error: true` et un message qui dit ce qui a échoué et quoi faire ensuite"
+      ],
+      "answer": 3,
+      "explanation": "C'est Claude qui lit le message d'erreur : « Aucune commande CMD-9999, les numéros ont la forme CMD-1234, demande au client de vérifier son mail » lui permet d'agir, alors qu'avec `404 Not Found` il doit deviner. Un résultat `null` laisse Claude interpréter, et une exception non rattrapée tue le programme.",
+      "section": "Quand un outil échoue : `is_error`"
+    },
+    {
+      "question": "Ta boucle continue « tant que la réponse contient un bloc `tool_use` ». Un jour, une réponse arrive avec `stop_reason: \"max_tokens\"` et un bloc `tool_use`. Que risque-t-on ?",
+      "choices": [
+        "Rien : un bloc `tool_use` présent dans la réponse est toujours complet et conforme au schéma, quelle que soit la raison de l'arrêt",
+        "Exécuter un appel dont l'entrée est tronquée : il faut piloter la boucle par `stop_reason`",
+        "Une erreur 400 au tour suivant, car `max_tokens` doit être augmenté à chaque tour",
+        "Que Claude refuse de répondre : `max_tokens` signale un refus des classifieurs"
+      ],
+      "answer": 1,
+      "explanation": "Sur `max_tokens`, la réponse est coupée et un `tool_use` coupé a une entrée incomplète : on n'exécute rien, on signale ou on relance avec plus de `max_tokens`. On teste `stop_reason === \"tool_use\"`, pas la présence d'un bloc. Un refus, lui, arrive avec `refusal`.",
+      "section": "La boucle : tant que Claude demande des outils"
+    },
+    {
+      "question": "Ton agent de suivi tourne parfois en rond : un outil échoue à chaque fois et Claude réessaie encore et encore. Quel est le garde-fou minimal indiqué par le cours ?",
+      "choices": [
+        "Passer `tool_choice` à `{ type: \"none\" }` dès le deuxième tour",
+        "Un plafond de tours : au-delà, la boucle s'arrête proprement sans réponse finale",
+        "Baisser `max_tokens` pour que Claude manque de place et finisse par répondre sans outils",
+        "Rien : Claude s'arrête toujours de lui-même quand un outil échoue, il suffit d'attendre"
+      ],
+      "answer": 1,
+      "explanation": "Rien ne garantit que Claude s'arrête, et chaque tour renvoie tout l'historique : le coût croît plus vite que le nombre de tours. Un plafond (`MAX_TOURS`) est le garde-fou minimal ; une boucle sans limite est une facture sans limite. Réduire `max_tokens` produirait des réponses tronquées, pas un arrêt propre.",
+      "section": "La boucle : tant que Claude demande des outils"
+    },
+    {
+      "question": "Un article conseille `tool_choice: { type: \"any\" }` pour obliger Claude à consulter les commandes. Sur Opus 5.5, que faire ?",
+      "choices": [
+        "L'utiliser tel quel : c'est la seule façon d'obtenir un appel d'outil à coup sûr",
+        "Le remplacer par `{ type: \"tool\", name: \"get_order\" }`, qui est accepté parce qu'il vise un outil précis",
+        "Ajouter `strict: true`, qui force Claude à appeler au moins un outil",
+        "Ne pas l'utiliser (erreur 400) : guider par la description et le prompt, et vérifier qu'un `tool_use` est présent si c'est indispensable"
+      ],
+      "answer": 3,
+      "explanation": "Sur Opus 5.5 et Sonnet 5.5, `any` et `tool` valent une erreur 400 ; seuls `auto` et `none` sont acceptés. On guide avec une description qui dit quand utiliser l'outil et une consigne dans le system prompt, et on redemande si un appel exigé manque. `strict` ne garantit que la forme des arguments.",
+      "section": "`tool_choice` : laisser Claude décider"
+    },
+    {
+      "question": "Tes outils sont déclarés avec `strict: true`. Un collègue en conclut que tu peux supprimer la gestion des erreurs dans `get_order`. A-t-il raison ?",
+      "choices": [
+        "Non : `strict` garantit la forme des arguments, pas leur sens, et `CMD-9999` reste une chaîne valide pour une commande inexistante",
+        "Oui : avec `strict`, l'API vérifie que la commande existe avant d'émettre le `tool_use`",
+        "Oui, à condition d'ajouter `minLength` et `maximum` dans le schéma pour que l'API filtre aussi les valeurs aberrantes",
+        "Non, car `strict` ne fonctionne que pour les outils serveur"
+      ],
+      "answer": 0,
+      "explanation": "`strict: true` contraint la génération pour que `input` respecte toujours le schéma, mais l'API ne sait rien de tes données : `is_error` reste indispensable. Les bornes comme `minimum` ou `maxLength` ne sont d'ailleurs pas prises en charge en mode strict (erreur 400) : on les vérifie dans le code.",
+      "section": "`strict: true` : des arguments garantis"
+    },
+    {
+      "question": "Tu ajoutes l'outil serveur `web_search` à ta requête. Une réponse s'arrête avec `stop_reason: \"pause_turn\"`. Que fait ta boucle ?",
+      "choices": [
+        "Elle exécute elle-même la recherche web demandée dans le bloc `server_tool_use`, puis renvoie un `tool_result` avec les pages trouvées",
+        "Elle ajoute un message `user` « continue » pour relancer la génération",
+        "Elle renvoie la réponse telle quelle comme message `assistant`, et le serveur reprend où il en était",
+        "Elle traite la réponse comme tronquée et n'en fait rien, comme pour `max_tokens`"
+      ],
+      "answer": 2,
+      "explanation": "Les outils serveur sont exécutés par Anthropic : leur résultat arrive déjà dans la réponse, ta boucle n'exécute rien. `pause_turn` signale que la boucle côté serveur a atteint sa limite d'itérations : on renvoie la réponse telle quelle, sans ajouter de message « continue ».",
+      "section": "Outils client, outils serveur"
+    }
+  ]
+}

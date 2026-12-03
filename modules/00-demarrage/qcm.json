@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton programme affiche la réponse avec `response.content[0].text`. Il marchait hier, il plante aujourd'hui sur Sonnet 5.5. L'explication la plus probable ?",
+      "choices": [
+        "La clé API a expiré : l'API renvoie un contenu vide",
+        "Le premier bloc de `content` est un bloc `thinking`, qui n'a pas de champ `text`",
+        "Le SDK renvoie désormais une chaîne au lieu d'une liste de blocs, donc `[0]` ne donne plus qu'une lettre",
+        "`max_tokens` est trop grand et la réponse arrive vide"
+      ],
+      "answer": 1,
+      "explanation": "`content` est une liste de blocs typés (`thinking`, `text`, `tool_use`…). Sur les modèles 5.5, un bloc `thinking` arrive souvent en premier : il faut filtrer les blocs par `type` au lieu de supposer que le premier est du texte. Une clé invalide donnerait une erreur 401, pas un contenu différent.",
+      "section": "Étape 3 — Le premier appel"
+    },
+    {
+      "question": "Un utilisateur pose une 2e question en écrivant « et pour la deuxième ? ». Ton programme n'envoie que ce nouveau message, et Claude répond à côté. Pourquoi ?",
+      "choices": [
+        "L'API est sans état : sans l'historique renvoyé dans `messages`, le modèle ignore la première question",
+        "Le modèle garde une mémoire par clé API, vidée dès qu'un autre programme utilise la même clé entre-temps",
+        "Il faut attendre quelques secondes entre deux appels pour que la mémoire se synchronise",
+        "Le modèle ne garde en mémoire que les questions posées en anglais"
+      ],
+      "answer": 0,
+      "explanation": "L'API ne garde rien entre deux appels : c'est ton programme qui renvoie tout l'historique à chaque requête (module 04). Il n'existe aucune mémoire côté serveur, ni à synchroniser, ni à faire expirer.",
+      "section": "Ce qu'est (vraiment) un LLM, côté développeur"
+    },
+    {
+      "question": "Où doit vivre la clé API dans un projet du parcours ?",
+      "choices": [
+        "Dans une constante en haut de `main.ts`, car le SDK ne sait pas lire l'environnement tout seul",
+        "Dans le `README.md`, pour que l'équipe puisse la retrouver",
+        "Dans `.env` (ignoré par git) : le SDK lit `ANTHROPIC_API_KEY` dans l'environnement",
+        "Dans `package.json`, à côté des dépendances"
+      ],
+      "answer": 2,
+      "explanation": "La clé est l'équivalent d'une carte bancaire : jamais dans le code ni dans un fichier versionné. `new Anthropic()` / `anthropic.Anthropic()` lit `ANTHROPIC_API_KEY` tout seul, et `.env` est dans `.gitignore`. Si elle fuit, on la révoque dans la console.",
+      "section": "Étape 1 — Obtenir et ranger sa clé API"
+    },
+    {
+      "question": "Un appel sur Sonnet 5.5 (2 $ / 10 $ par million de tokens) consomme 1 000 tokens en entrée et 1 000 en sortie. Combien coûte-t-il ?",
+      "choices": [
+        "0,002 $",
+        "0,020 $",
+        "0,010 $",
+        "0,012 $"
+      ],
+      "answer": 3,
+      "explanation": "1 000 × 2 / 1 000 000 + 1 000 × 10 / 1 000 000 = 0,002 + 0,010 = 0,012 $. On paie l'entrée et la sortie, et la sortie coûte 5 fois plus cher : à volume égal, c'est elle qui pèse le plus.",
+      "section": "Étape 4 — Choisir un modèle et estimer un coût"
+    },
+    {
+      "question": "Tu veux réduire la facture d'un service qui produit des réponses très longues. Quel est le premier levier, d'après le cours ?",
+      "choices": [
+        "Baisser `temperature` pour que le modèle hésite moins et produise des réponses plus directes, donc plus courtes",
+        "Demander des réponses plus concises, car la sortie coûte 5 fois plus cher que l'entrée",
+        "Raccourcir le nom du modèle dans la requête",
+        "Envoyer la requête en `curl` plutôt qu'avec le SDK"
+      ],
+      "answer": 1,
+      "explanation": "Les tokens de sortie coûtent 5 fois plus que ceux d'entrée : des réponses plus courtes réduisent directement le coût. `temperature` n'existe plus sur ces modèles (erreur 400), et le SDK envoie exactement la même requête HTTP qu'un `curl`.",
+      "section": "Étape 4 — Choisir un modèle et estimer un coût"
+    },
+    {
+      "question": "Une réponse s'arrête au milieu d'une phrase avec `stop_reason: \"max_tokens\"`. Que faut-il comprendre ?",
+      "choices": [
+        "Le modèle a refusé de répondre pour des raisons de sécurité",
+        "Le compte n'a plus assez de crédit : l'API coupe la réponse dès que le solde ne couvre plus les tokens suivants",
+        "La réponse a atteint le plafond de sortie fixé par `max_tokens`, réflexion comprise",
+        "Le modèle a terminé normalement sa réponse"
+      ],
+      "answer": 2,
+      "explanation": "`max_tokens` est un plafond de tokens de sortie, et la réflexion du modèle compte dedans. Atteint, il coupe la réponse net. Ce n'est pas un budget : on ne paie que ce qui est généré, donc un plafond généreux (~16 000 sans streaming) ne coûte rien de plus. Un refus donnerait `refusal`, une fin normale `end_turn`.",
+      "section": "Pièges à éviter dès le premier jour"
+    },
+    {
+      "question": "Un tutoriel te propose d'ajouter `temperature: 0.2` à ta requête sur Sonnet 5.5. Que se passe-t-il ?",
+      "choices": [
+        "C'est refusé : le paramètre n'existe plus dans les SDK installés, et l'API répond 400 si on le force",
+        "La réponse devient plus déterministe, comme sur les anciens modèles : c'est le réglage conseillé pour une classification",
+        "Le paramètre est ignoré silencieusement",
+        "Il réduit le coût de 20 %"
+      ],
+      "answer": 0,
+      "explanation": "`temperature`, `top_p` et `top_k` ont disparu des SDK installés (erreur de type en TypeScript, `TypeError` en Python) et l'API renvoie une erreur 400 si on les force. Même chose pour le prefill. Un tutoriel qui les propose est périmé.",
+      "section": "Pièges à éviter dès le premier jour"
+    },
+    {
+      "question": "Pourquoi `pnpm verify` ne coûte-t-il rien, alors que ton programme appelle l'API Claude ?",
+      "choices": [
+        "Les tests utilisent automatiquement Haiku 5.5, qui est gratuit",
+        "Anthropic offre un quota gratuit pour les tests",
+        "Les tests n'exécutent pas ton programme, ils lisent seulement le code",
+        "`ANTHROPIC_BASE_URL` pointe vers un faux serveur local qui enregistre les requêtes et renvoie des réponses écrites à l'avance"
+      ],
+      "answer": 3,
+      "explanation": "Le SDK lit `ANTHROPIC_BASE_URL`. Pendant les tests, elle vise un faux serveur local : ton programme tourne vraiment, mais ne parle jamais à la vraie API. C'est aussi la technique que tu utiliseras pour tester tes propres services (module 10).",
+      "section": "Étape 5 — Comment fonctionne la plateforme"
+    }
+  ]
+}

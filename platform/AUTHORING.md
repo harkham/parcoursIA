@@ -15,6 +15,7 @@ Ce document décrit **comment un module est construit** et **ce que contient le 
 modules/NN-slug/
   module.json        métadonnées (voir ci-dessous)
   cours.md           le cours
+  qcm.json           le QCM de fin de cours (absent pour les projets, voir §3)
   exercice.md        l'énoncé de l'exercice
   spec.ts            les tests automatiques (absent pour les projets)
   examples/          2 à 4 programmes complets : nom.ts ET nom.py (même nom, tirets autorisés)
@@ -76,6 +77,15 @@ Le titre est de la forme `Court : long` : la partie avant ` : ` s'affiche dans l
 - Longueur indicative : 350 à 700 lignes. Dense mais lisible ; pas de paragraphe creux.
 - Termine par « À retenir » (5 à 8 puces) et une phrase qui amène l'exercice.
 - Référence les autres modules par leur numéro (voir le plan §7).
+
+### Le QCM de fin de cours (`qcm.json`)
+
+Affiché sous le cours, il dit à l'apprenant s'il a compris les points importants (seuil : 75 % de bonnes réponses) et quelles sections relire. Format documenté en tête de `platform/cli/check-qcm.ts` ; modèle : `modules/00-demarrage/qcm.json`.
+
+- 6 à 10 questions (8 conseillées) sur les **objectifs et les pièges** du module, pas sur des détails anecdotiques. Préfère les mises en situation (« ton programme fait X, il se passe Y : pourquoi ? ») à la récitation.
+- 4 choix, une seule bonne réponse incontestable d'après le cours ; les leurres sont des idées fausses plausibles (recettes périmées, confusions courantes).
+- Une explication qui justifie la bonne réponse et démonte le piège principal, et le titre exact de la section `##` à relire.
+- `pnpm check:qcm NN` contrôle le format, les sections, et l'absence de biais (bonne réponse toujours au même rang ou presque toujours la plus longue). Si tu renommes une section du cours, relance-le.
 
 ## 4. Les exemples (`examples/`)
 
@@ -168,6 +178,7 @@ pnpm check:all NN                    # ✔ NN [ts] et ✔ NN [py] : solution 100
 npx tsc --noEmit -p . 2>&1 | grep -E "modules/NN|exercises/NN|solutions/NN"   # aucune erreur dans tes fichiers
 .venv/bin/python -c "import ast,sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" <tes fichiers .py>   # syntaxe, sans créer de __pycache__
 pnpm check:mermaid NN                # tous les schémas Mermaid du cours et de l'énoncé sont valides
+pnpm check:qcm NN                    # le QCM de fin de cours est valide et sans biais
 pnpm verify NN --solution -v         # relis les requêtes : sont-elles celles qu'un expert enverrait ?
 ```
 
