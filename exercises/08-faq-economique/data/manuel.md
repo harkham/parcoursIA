@@ -59,7 +59,7 @@ Le prix dépend de la zone et du poids total du colis :
 | France métropolitaine | 4,90 € | 0,50 € |
 | Corse | 9,90 € | 0,70 € |
 | Belgique, Luxembourg | 9,90 € | 0,90 € |
-| Suisse | 14,90 € | 1,20 € |
+| Suisse | 19,90 € | 1,20 € |
 | Espagne, Italie | 12,90 € | 1,10 € |
 
 - Livraison offerte en France métropolitaine à partir de 80 € d'achat (après remises), hors express.
