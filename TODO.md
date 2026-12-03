@@ -53,13 +53,14 @@ Tout a été testé contre le faux serveur, pas contre la vraie API (sauf le cor
 ## Petites incohérences connues (données fictives)
 
 - [ ] **Geste commercial** : le module 06 a ses propres plafonds techniques (50 € par geste, 80 € par an) ; partout ailleurs, la politique est de 30 € par client et par an. Harmoniser demanderait de retoucher les tests du 06.
-- [ ] **Livraison en Suisse** : 14,90 € dans le manuel du module 08, 19,90 € dans les projets P1 et P3.
+- [x] **Livraison en Suisse** : forfait de 19,90 € partout (le manuel du module 08 disait 14,90 €). Le module 08 garde son supplément au kilo (1,20 €).
+- [ ] **Autres frais de port** : le manuel du module 08 et les projets P1 / P3 ont deux grilles différentes (Belgique 9,90 € contre 14,90 €, livraison offerte dès 80 € contre 100 €, heure limite 14 h contre 13 h). Pas harmonisé : la question 2 du module 08 porte justement sur la Belgique.
 
 ## Idées pour la suite (optionnel)
 
 - [ ] `--mock` plus réaliste : JSON conforme quand une sortie structurée est demandée, réponses minimales pour les lots.
 - [ ] Bouton thème clair / sombre (aujourd'hui le thème suit le système).
-- [ ] Initialiser un dépôt git et faire un premier commit (le projet n'est pas versionné).
+- [x] Initialiser un dépôt git et faire un premier commit.
 
 ## Ta progression
 
