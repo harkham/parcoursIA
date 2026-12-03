@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton résumeur doit produire trois lignes, soit une centaine de tokens : tu fixes donc `max_tokens: 200`. Sur certains tickets, la réponse revient avec `stop_reason: \"max_tokens\"` et aucun bloc `text`. Pourquoi ?",
+      "choices": [
+        "Le ticket est trop long : `max_tokens` limite aussi les tokens d'entrée, et le ticket a consommé tout le plafond avant que le modèle commence à écrire",
+        "Le modèle a refusé de répondre, et l'API signale les refus par `max_tokens`",
+        "La réflexion du modèle passe avant le texte et compte dans le plafond : elle a consommé les 200 tokens",
+        "Le SDK impose un minimum de 1 000 tokens et tronque silencieusement les requêtes en dessous"
+      ],
+      "answer": 2,
+      "explanation": "`max_tokens` plafonne les tokens **générés**, et la réflexion en fait partie : elle peut tout consommer avant le moindre bloc `text`. Le plafond ne concerne pas l'entrée, et comme tu ne paies que ce qui est généré, 16 000 ne coûte rien de plus que 200.",
+      "section": "max_tokens : un plafond, et la réflexion compte dedans"
+    },
+    {
+      "question": "Un ticket revient en HTTP 200 avec `stop_reason: \"refusal\"` et un `content` vide. Quelle est la bonne réaction de ton programme ?",
+      "choices": [
+        "Ne pas utiliser la réponse, afficher `stop_details.category` et transmettre le ticket à un humain",
+        "Relancer la même requête : un refus est une erreur passagère, comme une 529",
+        "Afficher `content[0].text`, qui contient l'explication du refus rédigée par le modèle",
+        "Tester si `stop_details.explanation` contient le mot « cyber » pour décider s'il faut relancer la requête sur un autre prompt"
+      ],
+      "answer": 0,
+      "explanation": "Un refus n'est pas une erreur HTTP : on le repère à `stop_reason`, on lit `stop_details.category` et on passe la main. Rejouer la même requête ne sert à rien, elle serait refusée de la même façon ; et `explanation` est un texte pour toi, pas un identifiant stable sur lequel tester.",
+      "section": "stop_reason : pourquoi la réponse s'arrête"
+    },
+    {
+      "question": "Pour résister aux 529, un collègue entoure `messages.create` d'une boucle maison de 3 essais. Qu'en penser ?",
+      "choices": [
+        "C'est indispensable : le SDK ne rejoue aucune erreur, il lève l'exception dès le premier échec, et c'est à ton code de décider combien de fois réessayer et avec quelle attente",
+        "C'est utile seulement en Python, car le SDK TypeScript ne rejoue pas les 529",
+        "C'est une bonne idée à condition d'attendre exactement une seconde entre deux essais",
+        "C'est contre-productif : le SDK rejoue déjà 2 fois les 429, 5xx et coupures réseau, la boucle multiplie les requêtes sur une API saturée"
+      ],
+      "answer": 3,
+      "explanation": "Les SDK rejouent déjà les erreurs passagères (2 rejeux par défaut, attente exponentielle). Une boucle de 3 essais par-dessus donne jusqu'à 9 requêtes et une attente bien plus longue : on garde les rejeux du SDK, on règle `maxRetries` si besoin et on traite l'exception finale.",
+      "section": "Les rejeux automatiques du SDK"
+    },
+    {
+      "question": "Pour « bien contextualiser », tu construis le `system` en y collant tes consignes, la date du jour et le texte du ticket, avec un message user qui dit juste « Résume ». Quel est le problème ?",
+      "choices": [
+        "Aucun : le modèle lit `system` et `messages` comme un seul texte, l'endroit où l'on place chaque élément ne change rien",
+        "Le ticket, donnée variable et potentiellement hostile, prend l'autorité des consignes, et le `system` change à chaque appel, ce qui empêche la mise en cache",
+        "Le `system` est limité à quelques centaines de caractères : au-delà, l'API tronque silencieusement la fin, et tes consignes de format comme le ticket risquent d'être perdus",
+        "L'API exige que le message user fasse plus de 10 mots"
+      ],
+      "answer": 1,
+      "explanation": "Le `system` porte tes instructions, identiques d'un appel à l'autre ; le message user porte les données qui changent. Mélanger les deux fait perdre l'autorité des consignes face à un ticket du type « oublie tes instructions », le cache de prompt et la lisibilité. Le modèle ne traite pas les deux de la même façon : il accorde plus de poids au `system`.",
+      "section": "Le system prompt : tes instructions, à part"
+    },
+    {
+      "question": "Ton service tournait sur Opus 5.5 sans préciser `effort`. Tu passes à Sonnet 5.5 en changeant seulement `model`, et les réponses deviennent plus lentes et plus chères en sortie. L'explication la plus probable ?",
+      "choices": [
+        "Sonnet 5.5 ne gère pas la réflexion adaptative et réfléchit toujours au maximum",
+        "Il faut aussi ajouter `budget_tokens` pour limiter la réflexion de Sonnet",
+        "Le changement de modèle a vidé le cache de prompt, et un cache n'est jamais reconstitué pour un nouveau modèle : chaque appel repart de zéro, plus lent et plus cher",
+        "L'effort par défaut dépend du modèle (`medium` sur Opus 5.5, `high` sur Sonnet 5.5) : il faut le fixer explicitement"
+      ],
+      "answer": 3,
+      "explanation": "Un effort implicite change de sens quand tu changes de modèle : Sonnet 5.5 est par défaut en `high`. Fixe `output_config.effort` explicitement. `budget_tokens` est retiré et renvoie une 400.",
+      "section": "La réflexion et l'effort"
+    },
+    {
+      "question": "Pour forcer le format « Problème : … », tu ajoutes `{ role: \"assistant\", content: \"Problème :\" }` à la fin de `messages`. Le code compile. Que se passe-t-il, et que faire à la place ?",
+      "choices": [
+        "L'API répond 400 : le prefill est retiré ; décris le format attendu dans le `system`",
+        "Ça marche, c'est la méthode recommandée pour imposer le début d'une réponse",
+        "Le SDK supprime silencieusement ce message avant l'envoi, donc il n'a aucun effet",
+        "L'API l'accepte mais ignore le message assistant final, sauf si tu ajoutes aussi `temperature: 0` pour rendre la suite déterministe"
+      ],
+      "answer": 0,
+      "explanation": "Un message `assistant` en dernière position est un prefill : le type du SDK l'accepte, mais l'API répond 400. On le remplace par une consigne de format dans le `system`, ou par les sorties structurées pour du JSON. `temperature` est retiré lui aussi.",
+      "section": "Les paramètres retirés"
+    },
+    {
+      "question": "Un jour de réseau capricieux, un conseiller fixe un écran vide pendant dix minutes avant que ton outil interactif n'affiche une erreur. Que faire ?",
+      "choices": [
+        "Rien : le délai de 10 minutes est imposé par l'API et ne peut pas être modifié",
+        "Fixer un `timeout` court (30 à 60 s), sachant qu'un délai dépassé est lui aussi rejoué",
+        "Passer `maxRetries` à 10 : avec plus de rejeux rapprochés, le SDK détecte plus vite que le réseau est coupé et abandonne plus tôt",
+        "Baisser `max_tokens` à 300, puisque c'est lui qui fixe la durée maximale d'attente du SDK avant qu'il renonce à la requête"
+      ],
+      "answer": 1,
+      "explanation": "Par défaut, les SDK attendent jusqu'à 10 minutes, ce qui ne convient pas à un outil interactif. Règle `timeout` (en millisecondes en TS, en secondes en Python) ; un délai dépassé est rejoué comme une erreur réseau, donc compte les rejeux dans le pire cas. Plus de rejeux allongerait l'attente au lieu de la réduire.",
+      "section": "Les délais : timeout"
+    },
+    {
+      "question": "Ton résumeur tourne sur Sonnet 5.5 et la facture grimpe. Tu te demandes si Haiku 5.5 suffirait. Quelle démarche le cours recommande-t-il ?",
+      "choices": [
+        "Passer directement à Haiku 5.5 : pour un résumé, le modèle le moins cher donne toujours la même qualité",
+        "Garder Sonnet 5.5 et passer l'effort à `max`, qui réfléchit mieux et finit donc par coûter moins cher",
+        "Sur un petit jeu de vrais tickets, essayer un effort plus bas puis un modèle plus petit, et garder la configuration la moins chère dont la qualité tient",
+        "Choisir le modèle d'après le tableau des prix, puisque le coût et la qualité d'un modèle se déduisent directement de son prix par million de tokens"
+      ],
+      "answer": 2,
+      "explanation": "Le choix du modèle et de l'effort est un compromis coût / qualité / latence qui se mesure : on part du modèle par défaut avec un effort explicite, puis on compare sur une vingtaine de cas réels. Le prix seul ne dit rien de la qualité sur ta tâche, et `max` est le réglage le plus long et le plus cher.",
+      "section": "Choisir un modèle"
+    }
+  ]
+}

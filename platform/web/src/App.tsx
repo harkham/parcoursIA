@@ -11,6 +11,7 @@ import {
   type VerifyRecord,
 } from "./content";
 import { Markdown } from "./Markdown";
+import { Qcm } from "./Qcm";
 
 type Tab = "cours" | "exercice" | "suivi";
 
@@ -263,6 +264,7 @@ function ModulePage({ mod, tab, lang, progress }: { mod: ModuleContent; tab: Tab
             </ul>
           </section>
           <Markdown source={mod.cours} lang={lang} />
+          {mod.qcm.length > 0 && <Qcm moduleId={mod.id} questions={mod.qcm} />}
           <a className="cta cta-secondary" href={`#/${mod.id}/exercice`}>
             {mod.kind === "projet" ? "Passer au projet" : "Passer à l'exercice"} : {mod.exercise.title}
           </a>

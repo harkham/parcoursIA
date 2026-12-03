@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Claude Code est branché sur ton serveur stdio `catalogue-cordee`. Claude décide de vérifier un stock. Qui envoie la requête `tools/call` au serveur ?",
+      "choices": [
+        "Claude lui-même, directement depuis l'API, puisque le serveur est déclaré dans Claude Code",
+        "L'API Claude, qui se connecte aux serveurs MCP stdio de ta machine dès qu'un outil MCP est utilisé dans la conversation",
+        "L'hôte, via son client MCP : Claude produit un `tool_use`, que l'hôte traduit en `tools/call`",
+        "Le serveur MCP lui-même, qui interroge l'API Claude à intervalles réguliers pour savoir quels outils appeler"
+      ],
+      "answer": 2,
+      "explanation": "Claude ne parle jamais au serveur MCP : il ne voit que des outils, comme au module 05. L'hôte traduit `tools/list` en paramètre `tools`, puis chaque `tool_use` en `tools/call`, et le résultat en `tool_result`. Le connecteur MCP de l'API ne vise que des serveurs distants joignables par URL, pas un serveur stdio local.",
+      "section": "Hôte, client, serveur : qui parle à qui"
+    },
+    {
+      "question": "Ton serveur MCP stdio contient `console.log(\"Serveur démarré\")` au lancement. Une fois branché, le client reçoit une ligne illisible et la session échoue. Que faire ?",
+      "choices": [
+        "Écrire tous les logs sur stderr : en stdio, chaque ligne de stdout est lue comme un message JSON-RPC",
+        "Déplacer le message après `server.connect(...)`, pour qu'il arrive une fois la poignée de main terminée et la session ouverte",
+        "Passer en HTTP streamable, le seul transport qui accepte des logs à côté des messages",
+        "Ajouter une ligne vide après le message, pour que le client le sépare du protocole"
+      ],
+      "answer": 0,
+      "explanation": "En stdio, stdout appartient au protocole : toute ligne qui n'est pas un message JSON-RPC casse la session, avant comme après la poignée de main. Les logs vont sur stderr (`console.error`, `print(..., file=sys.stderr)` ou `logging`), partout.",
+      "section": "Les transports : stdio et HTTP streamable"
+    },
+    {
+      "question": "Tu branches ton serveur à Claude Code avec le chemin absolu du script, sans `cd`. Il démarre, mais chaque outil échoue : `data/` est introuvable. Pourquoi ?",
+      "choices": [
+        "Claude Code isole les serveurs MCP dans un bac à sable qui interdit toute lecture de fichiers, sauf autorisation explicite dans `.mcp.json`",
+        "Il faut déclarer `data/` comme ressource MCP pour que le serveur ait le droit de la lire",
+        "La portée `-s local` empêche le serveur d'accéder aux fichiers du projet : il faut `-s project`",
+        "Claude Code lance le serveur depuis son propre dossier courant, et ton serveur lit `data/` en chemin relatif"
+      ],
+      "answer": 3,
+      "explanation": "L'hôte choisit le dossier courant, pas le serveur : un chemin relatif se résout donc depuis le dossier de Claude Code. D'où le `sh -c 'cd … && exec …'` du cours. La portée (`local`, `project`, `user`) dit seulement où la configuration est enregistrée.",
+      "section": "Brancher le serveur à Claude Code"
+    },
+    {
+      "question": "Claude appelle `fiche_produit` avec un SKU qui n'existe pas. Que doit renvoyer ton serveur ?",
+      "choices": [
+        "Une erreur JSON-RPC `-32602 Invalid params`, puisque l'argument ne correspond à aucun produit",
+        "Un résultat normal avec `isError: true` et un message qui dit quoi faire (« utilise rechercher_produits… »)",
+        "Un résultat normal dont le texte vaut « Produit introuvable », sans autre indication, pour rester économe en tokens",
+        "Une erreur JSON-RPC `-32603 Internal error`, que l'hôte transmet toujours au modèle dans le `tool_result` pour qu'il corrige son appel"
+      ],
+      "answer": 1,
+      "explanation": "Un SKU inconnu est une erreur d'outil : l'appel a eu lieu mais a échoué, et le modèle doit pouvoir se corriger grâce au message. Les erreurs JSON-RPC sont réservées aux requêtes invalides et le modèle ne les voit pas forcément ; un succès sans `isError` qui contient « introuvable » fait croire que tout va bien.",
+      "section": "Résultats et erreurs"
+    },
+    {
+      "question": "Ton outil Python lève `KeyError` quand un magasin manque dans les données. Le modèle ne reçoit que « Error executing tool verifier_stock ». Que faire ?",
+      "choices": [
+        "Rien : le SDK masque toujours le message des erreurs au modèle, même celles levées avec `ToolError`, par mesure de sécurité",
+        "Renvoyer la chaîne « Erreur : magasin inconnu » comme résultat normal",
+        "Remplacer les `print` par `logging` pour que le message de l'exception parte au modèle",
+        "Traiter le cas et lever `ToolError` avec un message exploitable : le SDK renvoie `isError: true` avec ce message"
+      ],
+      "answer": 3,
+      "explanation": "Avec le SDK Python, une exception ordinaire donne `isError: true` mais seulement « Error executing tool … », le détail partant sur stderr. `ToolError` est fait pour les échecs prévus : son message est transmis au modèle. Un résultat normal qui contient une erreur, sans `isError`, dirait que tout va bien.",
+      "section": "Résultats et erreurs"
+    },
+    {
+      "question": "Ton client de test envoie deux requêtes (`id` 2 puis 3) et suppose que la première réponse lue correspond à la requête 2. Parfois, il mélange les résultats. Pourquoi ?",
+      "choices": [
+        "Les réponses peuvent arriver dans le désordre : associe chaque réponse à sa requête par son `id`",
+        "Le serveur réutilise les `id` d'une requête à l'autre : il faut ajouter un horodatage à chaque requête pour les distinguer de façon sûre",
+        "Le client doit attendre une notification `notifications/initialized` du serveur avant chaque nouvelle requête",
+        "JSON-RPC interdit d'envoyer une requête avant d'avoir reçu la réponse à la précédente"
+      ],
+      "answer": 0,
+      "explanation": "Une réponse JSON-RPC reprend l'`id` de sa requête, et les réponses peuvent arriver dans le désordre (le SDK TypeScript traite les requêtes en parallèle). On associe donc par `id`, jamais par ordre d'arrivée. `notifications/initialized` est envoyée une seule fois, par le client, à l'ouverture de la session.",
+      "section": "JSON-RPC 2.0 en cinq minutes"
+    },
+    {
+      "question": "Quelle est la bonne façon de tester automatiquement ton serveur MCP, d'après le cours ?",
+      "choices": [
+        "Le brancher à Claude Code avec `claude mcp add`, puis vérifier que Claude répond correctement à une série de questions types sur le catalogue",
+        "Le lancer, lui parler JSON-RPC sur stdin et vérifier ses réponses, y compris que chaque ligne de stdout est un message JSON-RPC",
+        "Appeler directement les fonctions des outils en test unitaire : le protocole est géré par le SDK, inutile de le tester",
+        "Passer par l'inspecteur MCP, seul outil capable de lancer un serveur stdio"
+      ],
+      "answer": 1,
+      "explanation": "Un serveur MCP se teste sans Claude et gratuitement, par le protocole, comme le verra un vrai client : poignée de main, `tools/list`, résultats, `isError`, et stdout propre. Appeler les fonctions directement ne verrait ni un `console.log` qui pollue stdout ni un schéma mal publié ; l'inspecteur n'est qu'un confort.",
+      "section": "Tester son serveur"
+    },
+    {
+      "question": "Pour « être souple », un collègue propose d'ajouter à ton serveur un outil `executer_sql(requete)` à côté des trois outils de lecture. Ton avis ?",
+      "choices": [
+        "Bonne idée, à condition de lui mettre l'annotation `readOnlyHint: true` : les clients la respectent et bloquent alors toute requête d'écriture",
+        "Bonne idée, car le SDK valide déjà les arguments contre le schéma avant d'appeler ta fonction",
+        "Non : moindre privilège. N'expose que le nécessaire, avec des outils étroits, et ne construis jamais de SQL à partir d'un argument",
+        "Non, car le protocole MCP n'autorise que des outils en lecture seule"
+      ],
+      "answer": 2,
+      "explanation": "Le modèle agit à partir de textes qui peuvent contenir une injection de prompt : chaque `tools/call` se traite comme une requête venue d'Internet. On n'expose que des outils étroits ; les annotations ne sont que des indices, et la validation du schéma ne rend pas sûre une requête SQL libre. MCP permet bien des écritures, via des outils dédiés avec confirmation.",
+      "section": "Sécurité : un serveur MCP est une porte d'entrée"
+    }
+  ]
+}

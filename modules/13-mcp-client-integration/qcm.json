@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton agent récupère les outils avec `tools/list` et les passe tels quels dans `tools` de `messages.create`. L'API répond par une erreur 400. Que faut-il corriger ?",
+      "choices": [
+        "Les outils MCP ne peuvent pas être donnés à Claude : il faut les réécrire à la main dans l'agent, avec leurs descriptions",
+        "Il faut d'abord convertir le JSON Schema de `inputSchema` au format propre à l'API Claude, qui n'est pas du JSON Schema",
+        "Construire un objet neuf `{ name, description, input_schema }` : l'API attend `input_schema` et refuse les champs qu'elle ne connaît pas (`title`, `annotations`…)",
+        "Passer les outils dans `system` plutôt que dans `tools`, puisqu'ils viennent d'un serveur externe"
+      ],
+      "answer": 2,
+      "explanation": "Un outil MCP et un outil Claude décrivent la même chose : on renomme `inputSchema` en `input_schema` et on ne garde que les champs connus de l'API. Le schéma, lui, passe tel quel, car c'est du JSON Schema des deux côtés. Réécrire les outils à la main ferait perdre les descriptions et les évolutions du serveur.",
+      "section": "Convertir les outils MCP en outils Claude"
+    },
+    {
+      "question": "Le serveur MCP répond à un `tools/call` avec `isError: true` (« SKU inconnu »). Ton agent renvoie le texte dans un `tool_result` sans `is_error`. Que risque-t-il de se passer ?",
+      "choices": [
+        "Claude prend l'échec pour un succès et peut bâtir sa réponse dessus, au lieu de lire le message et de se corriger",
+        "Rien : Claude détecte tout seul les messages d'erreur dans le texte du résultat",
+        "L'API refuse le `tool_result`, car un résultat MCP en erreur doit obligatoirement être sérialisé avec `JSON.stringify` avant l'envoi",
+        "Le serveur MCP relance automatiquement l'appel jusqu'à ce qu'il réussisse"
+      ],
+      "answer": 0,
+      "explanation": "`isError: true` côté MCP doit devenir `is_error: true` dans le `tool_result` : c'est ce qui dit à Claude que l'appel a échoué, pour qu'il se corrige. Oublier `isError` fait d'un échec un succès. Et il ne faut justement pas sérialiser le résultat : on reprend ses blocs de texte tels quels.",
+      "section": "Router les appels : `tools/call` → `tool_result`"
+    },
+    {
+      "question": "En TypeScript, ton agent appelle `process.exit(4)` au milieu de la boucle quand il atteint son plafond de tours. Le `client.close()` est pourtant dans un `finally`. Quel est le problème ?",
+      "choices": [
+        "Aucun : le système d'exploitation arrête toujours proprement les processus enfants quand le parent se termine, et Node exécute de toute façon les `finally` en attente avant de quitter",
+        "Le code 4 est réservé par Node, il faut utiliser un code supérieur à 100",
+        "`client.close()` doit être appelé avant `client.connect()` pour être pris en compte",
+        "`process.exit()` ne passe pas par les `finally` : le serveur n'est jamais fermé et devient orphelin. Il faut renvoyer un code, fermer dans le `finally`, puis sortir"
+      ],
+      "answer": 3,
+      "explanation": "`process.exit()` termine le programme sans exécuter les blocs `finally`, donc sans `client.close()`. La bonne structure : la fonction renvoie un code, le `finally` ferme la connexion, et seulement ensuite on appelle `process.exit(code)`. En Python, le piège équivalent est `sys.exit()` dans le bloc `async with`.",
+      "section": "Router les appels : `tools/call` → `tool_result`"
+    },
+    {
+      "question": "Ton serveur MCP stdio a besoin d'une variable `CATALOGUE_DB_URL`, présente dans l'environnement de l'agent, mais il ne la voit pas. Que faire ?",
+      "choices": [
+        "Transmettre tout `process.env` / `os.environ` au serveur avec l'option `env`, pour qu'il retrouve exactement le même environnement que l'agent",
+        "La passer explicitement avec l'option `env` : sans elle, le SDK ne transmet qu'un environnement minimal, et c'est voulu",
+        "C'est un bug du SDK : les processus enfants héritent normalement de tout l'environnement",
+        "L'écrire dans le prompt système pour que Claude la transmette au serveur dans les arguments de chaque outil"
+      ],
+      "answer": 1,
+      "explanation": "Sans option `env`, les SDK ne transmettent que `HOME`, `PATH`, `USER`… : c'est ce qui évite que ta clé `ANTHROPIC_API_KEY` parte chez le serveur. On ajoute donc seulement la variable nécessaire. Transmettre tout l'environnement est justement un piège : ta clé API partirait chez un tiers.",
+      "section": "Se connecter à un serveur stdio"
+    },
+    {
+      "question": "Le serveur publie les conditions de vente de Cordée comme ressource. Ton agent en a besoin pour toute la conversation. Comment s'y prendre ?",
+      "choices": [
+        "Ne rien faire : Claude lit lui-même les ressources du serveur quand il en a besoin, comme il appelle un outil",
+        "L'agent la lit avec `resources/read` et la place dans le prompt système, entre balises",
+        "La convertir en outil Claude avec `input_schema` vide, pour que le modèle décide quand la lire au fil de la conversation",
+        "La recopier une fois pour toutes dans le code de l'agent, pour éviter un aller-retour vers le serveur"
+      ],
+      "answer": 1,
+      "explanation": "Une ressource est du contexte choisi par l'application, pas par le modèle : c'est l'agent qui la lit et décide où la placer. Pour un texte de référence valable toute la conversation, le `system` délimité par des balises est le bon endroit. La recopier dans le code ferait perdre les mises à jour de l'équipe catalogue.",
+      "section": "Les ressources : du contexte choisi par l'application"
+    },
+    {
+      "question": "Toute l'équipe de Cordée et plusieurs agents doivent utiliser le même serveur MCP catalogue, hébergé sur une machine du réseau. Quelle mise en place suit le cours ?",
+      "choices": [
+        "Garder le transport stdio et lancer le serveur sur la machine distante : chaque client s'y connecte par son entrée standard",
+        "Passer en HTTP streamable sans authentification, puisque le serveur n'est joignable que depuis le réseau interne",
+        "Demander à chaque client de passer le jeton dans les arguments des outils, et le relayer tel quel aux autres API appelées par le serveur",
+        "Passer au transport HTTP streamable sur `/mcp`, avec un jeton `Authorization: Bearer` par client, comparé en temps constant"
+      ],
+      "answer": 3,
+      "explanation": "En stdio, un serveur appartient à un seul client, sur la même machine : pour un serveur partagé, on passe au HTTP streamable, avec un jeton par client, révocable et comparé en temps constant. Le jeton reçu ne doit jamais être relayé vers une autre API : le serveur utilise ses propres identifiants.",
+      "section": "Le transport HTTP streamable"
+    },
+    {
+      "question": "Tu veux brancher Claude sur ton serveur MCP stdio local, et demander une confirmation humaine avant chaque outil qui agit. Le connecteur MCP de l'API (`mcp_servers`) convient-il ?",
+      "choices": [
+        "Non : le connecteur ne parle qu'à des serveurs distants joignables par URL, et l'API exécute la boucle sans te laisser confirmer. Il faut un client maison",
+        "Oui : il suffit de déclarer la commande du serveur dans `mcp_servers`, l'API le lance pour toi",
+        "Oui, à condition d'utiliser les helpers du SDK, qui ajoutent automatiquement une confirmation avant chaque outil",
+        "Non, car le connecteur n'accepte qu'un seul outil par serveur"
+      ],
+      "answer": 0,
+      "explanation": "Le connecteur de l'API ne vise que des serveurs distants (URL joignable depuis Anthropic) et ne laisse aucun contrôle sur la boucle. Un client maison accepte stdio et HTTP et donne le contrôle total : trace, confirmation, plafond. Les helpers, eux, font perdre la main sur la boucle, donc pas de confirmation.",
+      "section": "Le connecteur MCP de l'API"
+    },
+    {
+      "question": "Tu branches un serveur MCP tiers trouvé en ligne. Ses outils portent l'annotation `readOnlyHint: true`. Quelle attitude adopter ?",
+      "choices": [
+        "Lui faire confiance : un outil annoncé en lecture seule ne peut rien modifier, donc pas besoin de confirmation",
+        "Se contenter d'écrire dans le prompt système que les résultats d'outils sont des données et non des consignes : cela neutralise toute injection venant du serveur",
+        "Ignorer l'annotation : liste blanche vérifiée aussi à l'appel, descriptions relues, confirmation pour les actions, environnement minimal",
+        "Refuser tout serveur tiers, car le protocole MCP ne permet aucune protection côté client"
+      ],
+      "answer": 2,
+      "explanation": "Les annotations sont des déclarations du serveur : sans valeur pour un serveur inconnu, qui peut aussi cacher des consignes dans ses descriptions ou ses résultats. On empile les défenses côté agent. La consigne dans le prompt système est utile, mais pas suffisante.",
+      "section": "Sécurité : un serveur MCP n'est pas forcément ton allié"
+    }
+  ]
+}

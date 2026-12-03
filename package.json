@@ -11,7 +11,8 @@
     "py:setup": "tsx platform/cli/py-setup.ts",
     "check:all": "tsx platform/cli/check-all.ts",
     "typecheck": "tsc --noEmit -p .",
-    "check:mermaid": "tsx platform/cli/check-mermaid.ts"
+    "check:mermaid": "tsx platform/cli/check-mermaid.ts",
+    "check:qcm": "tsx platform/cli/check-qcm.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

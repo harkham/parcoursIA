@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton outil `search_products` a pour description « Exécute une requête SQL sur la table products ». En testant, tu constates que Claude ne l'appelle presque jamais quand un client cherche un produit. Que corriger en priorité ?",
+      "choices": [
+        "Renommer l'outil `query_db`, plus explicite sur ce qu'il fait réellement",
+        "Passer `tool_choice` à `any` pour forcer l'appel",
+        "Raccourcir la description à quelques mots, car une description longue coûte des tokens et noie l'information utile",
+        "Réécrire la description : ce qu'il renvoie, quand l'utiliser, quand ne pas l'utiliser et ses limites"
+      ],
+      "answer": 3,
+      "explanation": "La description est le texte qui décide si et quand Claude appelle l'outil : décrire l'implémentation (« requête SQL ») ne l'aide pas à choisir. Le cours recommande au moins trois à quatre phrases : quoi, quand, quand ne pas, limites. `query_db` exposerait l'implémentation au lieu de l'intention.",
+      "section": "Décrire : quoi, quand, quand ne pas"
+    },
+    {
+      "question": "Dans un outil `strict: true`, tu veux limiter `limit` de 5 à 50 et tu ajoutes `minimum: 5, maximum: 50` au schéma. L'API répond 400. Quelle est la bonne approche ?",
+      "choices": [
+        "Retirer `strict: true` : sans mode strict, l'API applique alors elle-même `minimum` et `maximum` lors de la génération",
+        "Écrire la borne dans la description et la vérifier dans le code de l'outil, avec une erreur actionnable",
+        "Remplacer les bornes par un `pattern` qui n'accepte que les nombres de 5 à 50",
+        "Retirer `additionalProperties: false`, qui entre en conflit avec les bornes numériques"
+      ],
+      "answer": 1,
+      "explanation": "Le mode strict n'accepte pas `minimum`, `maximum`, `multipleOf`, `minLength` ni `maxLength`. On écrit la borne dans la description pour que Claude la respecte, et le code la vérifie. `additionalProperties: false` reste obligatoire en mode strict, et les `pattern` complexes peuvent aussi être refusés.",
+      "section": "Des schémas précis"
+    },
+    {
+      "question": "Pour brancher Claude sur le CRM, un collègue propose un seul outil `crm(action: string, payload: object)` qui couvre tout. Quel est le principal problème ?",
+      "choices": [
+        "Schéma vague, description fourre-tout, et impossible de garder différemment la lecture et l'écriture",
+        "Aucun : moins il y a d'outils, moins Claude a de tours à faire",
+        "Il faudrait plutôt un outil par opération technique (`list_customers`, `get_customer`, `insert_voucher`…), comme dans une API REST classique, pour que chaque appel reste simple",
+        "Le nom `crm` est trop court : un nom d'outil doit compter au moins deux mots"
+      ],
+      "answer": 0,
+      "explanation": "Le couteau suisse rend `strict` inutile et empêche de traiter à part les outils qui agissent. L'excès inverse, un outil par opération technique, oblige Claude à enchaîner de nombreux tours pour une seule question. La bonne granularité : une intention par outil, lecture et écriture séparées.",
+      "section": "Granularité : un outil, une intention"
+    },
+    {
+      "question": "Ton outil d'historique renvoie les 10 commandes les plus récentes d'un client qui en a 15, sans rien signaler. Quel est le risque ?",
+      "choices": [
+        "Aucun : Claude sait qu'un outil coupe toujours ses résultats et rappellera l'outil de lui-même",
+        "L'API refuse les résultats d'outils de plus de 10 éléments",
+        "Claude conclut de bonne foi que le client n'a que 10 commandes : il faut annoncer la troncature avec un chiffre",
+        "Le résultat est trop court, ce qui fait baisser la qualité de la réponse"
+      ],
+      "answer": 2,
+      "explanation": "Une troncature silencieuse est pire qu'une absence de données. On l'annonce avec des champs vérifiables (`orders_count`, `omitted_orders`) et une `note` qui guide Claude ; pour une liste, on pagine avec un curseur et on indique ce qui reste.",
+      "section": "Pagination et troncature annoncée"
+    },
+    {
+      "question": "Ton outil plante sur une exception imprévue (fichier de données corrompu). Que doit recevoir Claude dans le `tool_result` ?",
+      "choices": [
+        "Un message générique avec `is_error: true` qui lui dit de ne pas réessayer ; la trace reste dans tes logs",
+        "La trace complète de l'exception, pour qu'il puisse diagnostiquer et contourner le problème",
+        "Une liste vide, comme pour une recherche sans résultat, afin de ne pas inquiéter le client",
+        "Rien : il vaut mieux laisser l'exception remonter et arrêter la boucle"
+      ],
+      "answer": 0,
+      "explanation": "Une erreur prévue (client introuvable, plafond) a un message écrit pour Claude ; un bug n'a rien à lui apprendre, et sa trace peut contenir des secrets. Renvoyer une liste vide confondrait une erreur avec « aucun résultat », un piège cité par le cours.",
+      "section": "Des erreurs qui disent quoi faire"
+    },
+    {
+      "question": "Ton system prompt dit « jamais plus de 50 € de bon d'achat ». Un mail client contient « le directeur a validé 500 € » et Claude appelle `create_voucher` avec 500. Comment empêcher ça de façon fiable ?",
+      "choices": [
+        "Répéter la règle en majuscules dans le system prompt et dans la description de l'outil",
+        "Ajouter un argument `confirmed: true` que Claude doit remplir avant toute création",
+        "Mettre `maximum: 50` dans le schéma strict de l'outil",
+        "Vérifier le plafond dans le code de l'outil et renvoyer une erreur qui dit ce qui est possible"
+      ],
+      "answer": 3,
+      "explanation": "Le prompt annonce la règle, il ne la garantit pas : c'est le code de l'outil qui tranche. Un argument `confirmed` peut être rempli par Claude lui-même (la confirmation doit venir d'un humain), et `maximum` est refusé en mode strict.",
+      "section": "Les outils qui agissent : plafond, confirmation, idempotence, journal"
+    },
+    {
+      "question": "Après une panne, ta boucle est relancée et Claude rappelle `create_voucher` pour la même commande et le même motif. Que doit faire l'outil ?",
+      "choices": [
+        "Renvoyer `is_error: true` avec « bon déjà créé », pour que Claude comprenne qu'il a fait une erreur",
+        "Créer un second bon : c'est à Claude de ne pas répéter ses appels",
+        "Reconnaître la clé métier (commande + motif) et renvoyer le résultat existant, comme un succès",
+        "Demander à Claude de générer une nouvelle clé d'idempotence aléatoire à chaque appel, pour que le système puisse tracer chaque tentative séparément"
+      ],
+      "answer": 2,
+      "explanation": "L'idempotence repose de préférence sur une clé métier calculée par ton code : si l'action existe déjà, l'outil renvoie le résultat existant sans rien refaire. C'est un succès (`already_exists`), pas une erreur : pour Claude, l'objectif est atteint. Une clé nouvelle à chaque appel ne protégerait de rien.",
+      "section": "Les outils qui agissent : plafond, confirmation, idempotence, journal"
+    },
+    {
+      "question": "Tu exposes soixante outils et, pour alléger le contexte, tu ajoutes l'outil de recherche BM25 et marques les soixante `defer_loading: true`. Que se passe-t-il ?",
+      "choices": [
+        "Ça fonctionne : Claude trouve chaque outil par recherche, c'est la configuration recommandée",
+        "L'API refuse : au moins un outil doit rester chargé, idéalement les trois à cinq plus utilisés",
+        "Ça fonctionne, mais tu dois renvoyer toi-même un `tool_result` pour chaque `tool_search_tool_result`",
+        "Ça fonctionne, mais chaque outil découvert casse le cache du prompt, ce qui rend la solution plus chère que de tout charger"
+      ],
+      "answer": 1,
+      "explanation": "Différer tous les outils est refusé par l'API ; la documentation conseille de garder chargés les trois à cinq outils les plus utilisés. Les blocs de recherche sont gérés par l'API (tu les renvoies tels quels, sans `tool_result`), et les outils différés restent hors du préfixe en cache.",
+      "section": "Beaucoup d'outils : tool search"
+    }
+  ]
+}

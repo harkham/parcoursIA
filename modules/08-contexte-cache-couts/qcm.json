@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Avant de lancer un traitement de 2 000 requêtes, tu veux savoir ce que coûtera l'entrée. Quelle méthode le cours recommande-t-il ?",
+      "choices": [
+        "Compter les caractères et diviser par 4, une règle universelle valable pour tous les modèles et toutes les langues",
+        "Appeler `count_tokens` avec le même modèle et les mêmes paramètres : il renvoie les tokens d'entrée sans lancer de génération",
+        "Passer le texte dans le tokenizer open source d'un autre fournisseur, plus rapide qu'un appel réseau et tout aussi fiable pour une estimation",
+        "Envoyer une vraie requête avec `max_tokens: 1` et lire la facture dans la console le lendemain"
+      ],
+      "answer": 1,
+      "explanation": "`count_tokens` reçoit les mêmes paramètres qu'un appel et renvoie `input_tokens` sans génération ; le comptage dépend du modèle, il faut donc passer celui que tu utiliseras. Un tokenizer d'un autre fournisseur se trompe facilement de 15 à 20 %, davantage sur du code ou du français. La sortie, elle, ne se connaît qu'après coup.",
+      "section": "Compter avant d'envoyer : `count_tokens`"
+    },
+    {
+      "question": "Ton `system` commence par « Nous sommes le 3 décembre », suivi du manuel avec `cache_control`. Le lendemain, `cache_read_input_tokens` reste à 0 sur toutes les premières requêtes. Que faire ?",
+      "choices": [
+        "Passer au cache d'une heure (`ttl: \"1h\"`) pour que l'entrée survive plus longtemps",
+        "Ajouter un deuxième point `cache_control` sur la ligne de la date, pour qu'elle soit mise en cache séparément du manuel",
+        "Rien : le cache est vidé chaque nuit côté serveur, c'est normal",
+        "Déplacer la date dans le message user, après le point de cache, pour que le préfixe reste figé"
+      ],
+      "answer": 3,
+      "explanation": "Le cache est une correspondance de préfixe : la date en tête du `system` change le préfixe chaque jour (ou à chaque appel avec l'heure), donc rien n'est lu après elle. La correction est toujours la même : rendre la partie variable déterministe ou la déplacer après le point de cache. Une durée plus longue ou un point de plus n'y changent rien, puisque le début du préfixe diffère.",
+      "section": "Ce qui casse le cache sans prévenir"
+    },
+    {
+      "question": "Tu as ajouté `cache_control` sur ton `system`. Les requêtes réussissent et l'API ne signale aucune erreur. Comment savoir si le cache sert vraiment ?",
+      "choices": [
+        "Vérifier que `cache_read_input_tokens` est non nul dans `usage` sur les requêtes suivantes au même préfixe",
+        "L'absence d'erreur suffit : si le préfixe était trop court ou le bloc mal placé, l'API refuserait la requête avec une erreur 400",
+        "Comparer la longueur des réponses : une réponse servie depuis le cache est plus courte",
+        "Regarder si `input_tokens` augmente d'une requête à l'autre"
+      ],
+      "answer": 0,
+      "explanation": "Le cache n'affiche jamais d'erreur : quand il ne marche pas (préfixe trop court, invalidateur), les requêtes réussissent et la facture est juste plus lourde. La seule preuve est `usage.cache_read_input_tokens`. En dessous de 512 tokens de préfixe sur Opus 5.5, par exemple, rien n'est mis en cache, sans aucune erreur.",
+      "section": "Le cache de prompt : payer une fois le préfixe"
+    },
+    {
+      "question": "Ton agent affiche `input_tokens: 4000` après deux heures de travail, avec le cache activé. Tu veux calculer ce qu'aurait coûté le traitement sans cache. Sur quoi te bases-tu ?",
+      "choices": [
+        "Sur `input_tokens` seul, puisque c'est la taille réelle du prompt envoyé",
+        "Sur `input_tokens` multiplié par 20, l'écart de prix entre une lecture du cache et une entrée normale",
+        "Sur la somme `input_tokens` + `cache_creation_input_tokens` + `cache_read_input_tokens`, au tarif plein de l'entrée",
+        "Sur `cache_read_input_tokens` seul, car ce sont les seuls tokens qui auraient été payés plein tarif sans le cache"
+      ],
+      "answer": 2,
+      "explanation": "`input_tokens` ne compte que la partie non mise en cache : la taille réelle du prompt est la somme des trois compteurs, et c'est sur elle qu'on calcule le coût sans cache. Lire `input_tokens` comme la taille du prompt est un piège classique : cet agent a peut-être lu 300 000 tokens depuis le cache.",
+      "section": "Le cache de prompt : payer une fois le préfixe"
+    },
+    {
+      "question": "Pour aller vite, tu envoies d'un coup 10 requêtes en parallèle, toutes avec le même manuel en cache. Le rapport montre 10 écritures et aucune lecture. Pourquoi ?",
+      "choices": [
+        "Le cache n'est partagé qu'entre requêtes d'une même conversation : dix requêtes indépendantes ont chacune leur propre entrée, quel que soit leur préfixe",
+        "Une entrée de cache n'est lisible qu'une fois commencée la réponse qui l'écrit : il faut envoyer la première, attendre, puis les autres",
+        "Le cache est limité à une requête par seconde et par clé API, au-delà duquel il est désactivé pour éviter les abus",
+        "Il faut poser un point `cache_control` différent sur chacune des 10 requêtes pour qu'elles se partagent le manuel"
+      ],
+      "answer": 1,
+      "explanation": "Dix requêtes simultanées au même préfixe paient toutes l'écriture et n'en lisent aucune, car aucune entrée n'existe encore quand elles arrivent. On envoie la première, on attend son premier token (ou sa réponse), puis les autres. Le cache n'est pas lié à une conversation : sa portée est l'espace de travail et le modèle.",
+      "section": "Ce qui casse le cache sans prévenir"
+    },
+    {
+      "question": "Pour ta FAQ (un manuel commun, puis une question différente à chaque requête), tu utilises le `cache_control` automatique à la racine. Chaque requête écrit dans le cache, aucune ne lit. Pourquoi ?",
+      "choices": [
+        "Le cache automatique ne fonctionne qu'avec le cache d'une heure",
+        "Le manuel est trop long : au-delà d'un certain volume, le cache automatique se désactive",
+        "Le cache automatique ne prend en compte que les outils, pas le `system`, et il faudrait donc déclarer le manuel comme un outil",
+        "Le point automatique tombe après la question, qui change à chaque fois : il faut un point explicite à la fin du manuel"
+      ],
+      "answer": 3,
+      "explanation": "Le cache automatique place le point sur le dernier bloc possible, donc après la question : chaque requête paie une écriture que personne ne relira. Il convient à une conversation qui s'allonge ; pour un préfixe commun suivi d'une partie unique, on pose un point explicite à la frontière.",
+      "section": "Le cache de prompt : payer une fois le préfixe"
+    },
+    {
+      "question": "Tu passes le recalcul nocturne de 1 000 fiches produits en Batch API. Ton code associe les résultats aux fiches dans l'ordre où ils arrivent, et les descriptions sont mélangées. Qu'as-tu oublié ?",
+      "choices": [
+        "Les résultats arrivent dans n'importe quel ordre : il faut les ranger par `custom_id`",
+        "Il fallait activer le streaming pour garder l'ordre des requêtes, comme pour un appel normal",
+        "Le lot n'était pas terminé : les résultats partiels sont renvoyés au hasard, puis remis dans l'ordre quand le statut passe à `ended`",
+        "La Batch API ne garantit l'ordre qu'avec moins de 100 requêtes par lot"
+      ],
+      "answer": 0,
+      "explanation": "Les résultats d'un lot sont disponibles dans n'importe quel ordre : on les range par `custom_id`, puis on les traite dans l'ordre voulu. Le streaming n'est pas accepté dans un lot. La Batch API divise tout par deux, cache compris, mais ne sert jamais un utilisateur qui attend.",
+      "section": "La Batch API : moitié prix pour ce qui peut attendre"
+    },
+    {
+      "question": "La facture de l'assistant interne est trop élevée. Dans quel ordre appliquer les leviers, d'après le cours ?",
+      "choices": [
+        "Passer tout de suite à Haiku 5.5, jusqu'à 40 fois moins cher qu'Opus : c'est le levier le plus rapide à mettre en place, et le cache viendra ensuite",
+        "Activer le context editing à chaque tour pour effacer les vieux résultats d'outils, puis baisser l'effort au minimum",
+        "D'abord les leviers gratuits (cache, envoyer et répondre moins, lots), puis baisser l'effort, et changer de modèle en dernier, en mesurant",
+        "Baisser `max_tokens` pour forcer des réponses courtes, puis activer la compaction sur toutes les sessions, même courtes"
+      ],
+      "answer": 2,
+      "explanation": "Les leviers gratuits ne touchent pas à la qualité ; l'effort puis le modèle sont des compromis, à mesurer sur un jeu d'évaluation, car on optimise un coût par tâche réussie. Le context editing libère de la place mais casse le cache à chaque passe, et `max_tokens` trop bas coupe la réponse : c'est un filet, pas un réglage.",
+      "section": "Les leviers, par ordre d'impact"
+    }
+  ]
+}

@@ -10,13 +10,29 @@ export interface ModuleMeta {
   exercise: { dir: string; title: string; pitch: string };
 }
 
+/** Une question du QCM de fin de cours (modules/NN-slug/qcm.json, validé par pnpm check:qcm). */
+export interface QcmQuestion {
+  question: string;
+  choices: string[];
+  /** Index de la bonne réponse dans `choices`. */
+  answer: number;
+  explanation: string;
+  /** Titre exact de la section ## du cours à relire en cas d'erreur. */
+  section: string;
+}
+
 export interface ModuleContent extends ModuleMeta {
   folder: string;
   cours: string;
   exercice: string;
+  qcm: QcmQuestion[];
 }
 
 const metas = import.meta.glob<ModuleMeta>("../../../modules/*/module.json", { eager: true, import: "default" });
+const qcms = import.meta.glob<{ questions: QcmQuestion[] }>("../../../modules/*/qcm.json", {
+  eager: true,
+  import: "default",
+});
 const cours = import.meta.glob<string>("../../../modules/*/cours.md", { eager: true, query: "?raw", import: "default" });
 const exercices = import.meta.glob<string>("../../../modules/*/exercice.md", {
   eager: true,
@@ -35,6 +51,7 @@ export const MODULES: ModuleContent[] = Object.entries(metas)
       folder,
       cours: cours[`${base}/cours.md`] ?? "",
       exercice: exercices[`${base}/exercice.md`] ?? "",
+      qcm: qcms[`${base}/qcm.json`]?.questions ?? [],
     };
   })
   .sort((a, b) => a.id.localeCompare(b.id, "fr", { numeric: true }));

@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Tes 12 documents RH, stables et lisibles par tous, partent en entier dans le prompt avec le cache. Le service RH veut ajouter des documents réservés aux managers. Qu'est-ce que cela change ?",
+      "choices": [
+        "Rien : il suffit d'ajouter les nouveaux documents au prompt, la fenêtre d'un million de tokens les contient largement",
+        "Il suffit d'ajouter au prompt système une consigne ferme : « ne parle jamais des documents managers à un salarié qui n'est pas manager »",
+        "Tout ce qui est dans le prompt est visible par tous : il faut filtrer les documents selon les droits de l'utilisateur avant la recherche",
+        "Il faut réentraîner un modèle (fine-tuning) sur les documents managers et le réserver aux managers"
+      ],
+      "answer": 2,
+      "explanation": "Les droits d'accès font partie des critères qui imposent une recherche : un document qui ne doit pas être vu ne doit pas être envoyé, donc on filtre avant la recherche. Confier les droits au prompt est un piège : une consigne n'empêche pas la fuite. Le fine-tuning, lui, sert à changer un style, pas à apprendre une base documentaire.",
+      "section": "Quand le contexte ne suffit plus"
+    },
+    {
+      "question": "Un salarié demande « voiture perso remboursée ? » et ton BM25 ne retrouve pas la section qui parle de « véhicule personnel ». Quelle piste le cours propose-t-il ?",
+      "choices": [
+        "Appeler le modèle d'embeddings d'Anthropic, inclus dans l'API Messages, pour remplacer BM25 par une recherche par similarité cosinus",
+        "Baisser `k1` à 0 pour que chaque terme de la question pèse autant, qu'il soit rare ou fréquent",
+        "Augmenter le nombre de morceaux envoyés à Claude, jusqu'à 10, pour être sûr que le bon y soit",
+        "Ajouter une recherche par embeddings (fournisseur tiers) et fusionner les deux classements, par exemple avec RRF"
+      ],
+      "answer": 3,
+      "explanation": "BM25 ne comprend pas le sens : `voitur`/`perso` ne rencontrent pas `vehicu`/`person`. Les embeddings trouvent les reformulations, et la recherche hybride fusionne les classements par leurs rangs (RRF). Anthropic ne propose pas de modèle d'embeddings : sa documentation renvoie vers des fournisseurs tiers.",
+      "section": "Embeddings et recherche hybride"
+    },
+    {
+      "question": "Ta recherche BM25 renvoie un score de 0 à tous les morceaux pour « Frais kilométriques ? », alors que le mot figure dans les documents. Quelle est la cause la plus probable ?",
+      "choices": [
+        "Le terme est trop rare : son `idf` vaut 0 et annule le score",
+        "La question n'est pas tokenisée exactement comme les documents (minuscules, accents, mots vides, racinisation)",
+        "BM25 ne sait pas traiter le français, qui demande un modèle d'embeddings dès qu'un mot porte un accent ou un pluriel",
+        "Les morceaux sont trop courts : BM25 ne note que les morceaux de plus de 800 tokens"
+      ],
+      "answer": 1,
+      "explanation": "Le tokeniseur fait partie du contrat de l'index : la question doit subir exactement le même traitement que les documents, sinon les termes ne se rencontrent plus et la recherche rend des zéros. À l'inverse, un terme rare a un `idf` élevé ; c'est un terme présent partout qui a un `idf` proche de 0.",
+      "section": "La recherche lexicale : BM25"
+    },
+    {
+      "question": "Un collègue fixe le seuil de pertinence à 0,7, « parce qu'un score BM25 au-dessus de 70 % est fiable ». Qu'en penses-tu ?",
+      "choices": [
+        "Il a raison : BM25 renvoie une probabilité entre 0 et 1, et 0,7 est un seuil classique",
+        "Il faut plutôt 0,5, la valeur conseillée par la formule de BM25",
+        "Un score BM25 n'a pas d'échelle fixe : le seuil se calibre sur ton corpus et des questions réelles",
+        "Le seuil est inutile, car Claude ignore de toute façon les morceaux hors sujet et ne coûte rien de plus quand on lui en envoie trop"
+      ],
+      "answer": 2,
+      "explanation": "Un score BM25 dépend du corpus, de la longueur de la question et du nombre de termes rares : une question d'un seul mot plafonne bien plus bas qu'une question de cinq mots. Le seuil se calibre sur des questions réelles et se recalibre quand le corpus change. Envoyer des morceaux faibles distrait le modèle et coûte des tokens.",
+      "section": "La recherche lexicale : BM25"
+    },
+    {
+      "question": "Avec les citations activées, ton programme affiche chaque bloc `text` de la réponse avec un `console.log` (ou `print`). L'affichage est haché, les phrases coupées. Pourquoi ?",
+      "choices": [
+        "Avec les citations, la réponse est découpée en plusieurs blocs `text` là où les sources changent : il faut les recoller sans séparateur",
+        "Le modèle a atteint `max_tokens` et a coupé chaque phrase en morceaux, qu'il faut redemander un par un",
+        "Le champ `cited_text` est inséré automatiquement dans le texte de la réponse, au milieu des phrases, à chaque endroit où Claude s'appuie sur un document",
+        "Les citations ne fonctionnent qu'en streaming, et sans streaming les blocs arrivent dans le désordre"
+      ],
+      "answer": 0,
+      "explanation": "Les citations découpent la réponse : les blocs qui s'appuient sur un document portent un tableau `citations`. On recolle tous les blocs `text` sans séparateur, puis on construit la section Sources à partir des citations (`document_title`, `cited_text`), sans doublon. `cited_text` est à part, dans la citation, pas dans le texte.",
+      "section": "Les blocs document et les citations"
+    },
+    {
+      "question": "Tu veux une réponse en JSON (avec `output_config.format`) et les sources citées. Tu actives les citations sur les blocs document dans la même requête. Que se passe-t-il ?",
+      "choices": [
+        "Les citations sont insérées dans le JSON, dans un champ `sources` ajouté automatiquement à la fin du schéma que tu as fourni",
+        "Les citations sont ignorées silencieusement, et seul le JSON revient",
+        "Ça marche, à condition d'activer la bêta des citations dans l'en-tête de la requête",
+        "L'API répond par une erreur 400 : il faut deux étapes, ou une réponse en texte dont on extrait ensuite les données"
+      ],
+      "answer": 3,
+      "explanation": "Citations et sorties structurées sont incompatibles dans une même requête : erreur 400. Si tu veux du JSON et des sources, fais deux étapes, ou demande la réponse en texte et extrais ensuite. Les citations ne demandent aucune bêta : elles font partie de l'API standard.",
+      "section": "Les blocs document et les citations"
+    },
+    {
+      "question": "Ton assistant RH envoie toujours les 3 meilleurs morceaux à Claude. À « Qui va gagner le championnat de foot ? », il répond par une réponse plausible mais inventée. Que faire ?",
+      "choices": [
+        "Passer à un modèle plus puissant, qui saura reconnaître la question hors sujet et refusera d'y répondre de lui-même",
+        "Ne pas appeler l'API sous un seuil de score, et demander dans la consigne de dire « je ne sais pas » si les documents ne répondent pas",
+        "Envoyer 10 morceaux au lieu de 3 pour que Claude ait plus de contexte",
+        "Désactiver les citations, qui poussent Claude à combler les trous"
+      ],
+      "answer": 1,
+      "explanation": "Deux garde-fous travaillent ensemble : le seuil agit avant l'appel (sous le seuil, ton programme répond lui-même, sans dépenser un token), la consigne agit pendant la génération quand un morceau passe le seuil sans contenir la réponse. Compléter jusqu'à k envoie des morceaux faibles, et un bon modèle ne rattrape pas une recherche qui a ramené le mauvais passage.",
+      "section": "Quand ça rate : les échecs typiques"
+    },
+    {
+      "question": "Tu téléverses le livret d'accueil en PDF avec la Files API et tu le références par `file_id` dans 50 questions. Qu'en est-il du coût ?",
+      "choices": [
+        "Le fichier n'est plus retransmis, mais ses tokens sont facturés en entrée à chaque question : ajoute le cache de prompt",
+        "Le PDF n'est payé qu'une fois, au téléversement : les questions suivantes qui le référencent par `file_id` ne paient que leurs propres tokens",
+        "La Files API facture chaque téléversement et chaque lecture du fichier, mais pas ses tokens dans les messages",
+        "Les PDF sont gratuits en entrée, car Claude n'en lit que le texte extrait, sans les images des pages"
+      ],
+      "answer": 0,
+      "explanation": "La Files API évite de retransmettre le fichier, pas de le payer : téléverser, lister et supprimer est gratuit, mais le contenu utilisé dans un message est facturé comme des tokens d'entrée, à chaque requête. Pour un PDF interrogé souvent, on ajoute le cache de prompt. Claude lit chaque page comme du texte et comme une image.",
+      "section": "PDF et Files API"
+    }
+  ]
+}

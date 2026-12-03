@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Chez Cordée, chaque mail doit être trié, confié au bon rédacteur, puis relu selon la charte. Quelle architecture le cours recommande-t-il ?",
+      "choices": [
+        "Un agent avec des outils `trier`, `rediger` et `relire`, qui décide lui-même de l'ordre : c'est plus flexible, donc plus robuste",
+        "Un workflow : les étapes sont connues à l'avance, donc c'est ton code qui fixe l'enchaînement",
+        "Un système multi-agents, un agent par étape, pour que chacun garde son propre contexte",
+        "Un seul appel « classe, rédige, vérifie » sur le modèle le plus cher, plus simple à maintenir"
+      ],
+      "answer": 1,
+      "explanation": "Quand les étapes sont connues à l'avance, un workflow suffit : chaque étape appelle le modèle, mais l'enchaînement est écrit dans ton code, avec un coût prévisible et un débogage étape par étape. Un agent est superflu quand on sait quoi faire ; le prompt-fleuve, lui, tourne tout sur le modèle le plus cher sans point de contrôle.",
+      "section": "Un appel, un workflow ou un agent ?"
+    },
+    {
+      "question": "Dans ta chaîne extraire → rédiger, l'extraction échoue parfois (sortie inexploitable, client furieux) et le rédacteur produit alors une réponse fausse, avec beaucoup d'assurance. Que faut-il ajouter ?",
+      "choices": [
+        "Fusionner les deux étapes en un seul appel sur Opus 5.5, pour que le modèle corrige lui-même ses erreurs d'extraction au passage",
+        "Une consigne dans le prompt du rédacteur lui demandant de vérifier l'extraction avant d'écrire",
+        "Faire passer l'extraction sur le même modèle que la rédaction, pour éviter les incohérences entre les deux étapes",
+        "Une porte en code entre les deux étapes : vérifier `stop_reason` et l'extraction, et escalader sinon"
+      ],
+      "answer": 3,
+      "explanation": "Dans un chaînage, les erreurs se propagent : une extraction fausse donne une réponse fausse. Ton code place une porte entre les étapes (sortie valide ? client furieux ?) qui décide de continuer ou de passer la main à un humain. Fusionner les étapes supprimerait justement ce point de contrôle.",
+      "section": "Motif 1 : le chaînage"
+    },
+    {
+      "question": "Haiku 5.5 coûte beaucoup moins cher que Sonnet 5.5. Tu veux lui confier le routage des mails. Que faire d'abord ?",
+      "choices": [
+        "Comparer Haiku et un plus grand modèle sur 30 à 50 mails réels étiquetés (précision, matrice de confusion), cas difficiles compris",
+        "Rien de spécial : une classification est une tâche simple, et l'économie réalisée sur le tri compense largement les quelques mails mal routés vers un spécialiste",
+        "Ajouter « sois très précis » au prompt du routeur pour compenser la petite taille du modèle",
+        "Basculer directement en production, puis surveiller les plaintes des clients pendant une semaine"
+      ],
+      "answer": 0,
+      "explanation": "Une économie ne vaut que si la qualité suit : un mail mal routé part chez le mauvais spécialiste, la réponse est refusée puis réécrite, et l'erreur coûte plus que le tri n'a économisé. On mesure donc sur ses propres données, surtout sur les cas difficiles où les petits modèles décrochent.",
+      "section": "Motif 2 : le routage"
+    },
+    {
+      "question": "Pour traiter les 140 mails du lundi, tu lances un `Promise.all` (ou `asyncio.gather`) sur toute la boîte. Que risques-tu ?",
+      "choices": [
+        "Rien : le SDK met lui-même les requêtes en file d'attente pour respecter les limites de débit de ton organisation",
+        "Des réponses mélangées entre les mails, car le SDK partage une seule conversation entre les appels",
+        "Une rafale de requêtes et une tempête de 429 : borne la concurrence à N tâches (sémaphore ou ouvriers)",
+        "Une facture plus élevée, car les requêtes lancées en parallèle sont facturées plus cher que les requêtes séquentielles"
+      ],
+      "answer": 2,
+      "explanation": "L'API applique des limites de débit (RPM, ITPM, OTPM) : au-delà, `429 rate_limit_error`. Le SDK ne met rien en file d'attente, il rejoue les 429 deux fois puis lève `RateLimitError`. La solution : au plus N traitements en cours, le suivant démarre dès qu'une place se libère.",
+      "section": "Concurrence bornée : ne pas tout lancer d'un coup"
+    },
+    {
+      "question": "Ton lot de mails tourne en parallèle avec `Promise.all`. Un seul mail provoque une exception. Que se passe-t-il, et que faire ?",
+      "choices": [
+        "`Promise.all` rejette dès la première erreur et les autres résultats sont perdus : utilise `Promise.allSettled` ou un `try / catch` par mail",
+        "Le SDK rejoue l'exception jusqu'à ce que le mail passe, si bien que le lot finit toujours par aboutir sans rien perdre, quel que soit le type d'erreur rencontré",
+        "Les autres requêtes en cours sont annulées côté API et remboursées : il suffit de relancer le lot entier pour obtenir un rapport complet",
+        "Rien : `Promise.all` ignore les promesses rejetées et renvoie les autres"
+      ],
+      "answer": 0,
+      "explanation": "`Promise.all` rejette à la première erreur : les autres tâches continuent de tourner, mais leurs résultats sont perdus. Rattrape l'erreur au niveau de chaque mail et fais-en une ligne « échec » du rapport : le lot va au bout et l'échec reste visible. Rien n'est annulé ni remboursé côté API.",
+      "section": "Concurrence bornée : ne pas tout lancer d'un coup"
+    },
+    {
+      "question": "Dans ta boucle évaluateur-optimiseur, le relecteur valide presque tous les brouillons, même mauvais. Il tourne dans la même conversation que le rédacteur. Quel est le problème ?",
+      "choices": [
+        "Le relecteur doit tourner sur un modèle plus petit que le rédacteur, car un grand modèle est trop indulgent",
+        "Il manque un plafond de tours : sans lui, le relecteur finit par tout accepter pour sortir de la boucle",
+        "Le relecteur devrait recevoir ses remarques précédentes dans le `system`, pour se souvenir de ses critères d'un tour à l'autre",
+        "Il valide son propre travail : fais-en un appel séparé, avec son prompt et des critères écrits"
+      ],
+      "answer": 3,
+      "explanation": "Un évaluateur qui partage le prompt ou la conversation du rédacteur est complaisant : il faut un appel séparé, un prompt d'évaluateur et des critères écrits. Le plafond de tours est indispensable aussi, mais il sert à éviter une boucle infinie, pas à rendre le relecteur plus exigeant.",
+      "section": "Motif 5 : évaluateur-optimiseur"
+    },
+    {
+      "question": "Ton rapport de coût par étape donne : routage (Haiku) 0,3 %, rédaction 45 %, relecture 55 %. Où agir en priorité ?",
+      "choices": [
+        "Sur le routage, en le remplaçant par une expression régulière : c'est l'étape la plus facile à rendre gratuite",
+        "Sur la relecture : un effort réduit, ou le cache de la charte commune à tous les appels, rapporterait le plus",
+        "Sur la rédaction, en baissant fortement `max_tokens` pour plafonner la facture de chaque brouillon",
+        "D'abord retirer du tableau les réponses refusées ou tronquées, qui ne sont pas facturées et faussent la part de chaque étape"
+      ],
+      "answer": 1,
+      "explanation": "Le tableau dit où agir : le routage est négligeable, la relecture pèse le plus car elle relit le mail, le brouillon et la charte. Les réponses refusées ou tronquées sont facturées elles aussi : il faut les compter, pas les retirer.",
+      "section": "Agréger les tokens et le coût par étape"
+    },
+    {
+      "question": "Tu dois rédiger un document cohérent : une seule chaîne d'étapes dépendantes, qui tient dans un contexte. Un collègue propose un orchestrateur et cinq sous-agents. Ton avis ?",
+      "choices": [
+        "Bonne idée : plus il y a d'agents, meilleure est la qualité, et des sous-agents sur un petit modèle font baisser le coût",
+        "Bonne idée, à condition que chaque sous-agent reçoive tout le contexte de l'orchestrateur, ses consignes et les sorties des autres sous-agents pour rester cohérent",
+        "Mauvaise idée : sans nombreux morceaux indépendants ni contexte volumineux à isoler, un seul modèle à effort réduit fait mieux et moins cher",
+        "Mauvaise idée, uniquement parce que des sous-agents ne peuvent pas tourner en parallèle"
+      ],
+      "answer": 2,
+      "explanation": "Le multi-agents paie quand il y a beaucoup de morceaux indépendants ou des résultats volumineux à isoler. Pour une chaîne dépendante qui tient dans un contexte, chaque sous-agent relit ses consignes et la consommation de tokens se multiplie : le modèle de l'orchestrateur seul, avec un effort plus bas, fait mieux et moins cher.",
+      "section": "Multi-agents : quand ça vaut le coût"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "question": "Ton test d'erreur fait renvoyer une 500 par le faux serveur. Le test enregistre trois requêtes au lieu d'une et dure plusieurs secondes. Pourquoi ?",
+      "choices": [
+        "Ton programme contient forcément sa propre boucle de rejeu, car le SDK ne réessaie jamais de lui-même : c'est elle qu'il faut supprimer avant de tester",
+        "Le faux serveur répond trop lentement, et le SDK duplique la requête par précaution",
+        "Le SDK réessaie automatiquement les 5xx (2 fois) : renvoie `x-should-retry: false` ou une 400 pour tester l'erreur elle-même",
+        "Le faux serveur doit écouter sur un port fixe, sinon le SDK se reconnecte plusieurs fois"
+      ],
+      "answer": 2,
+      "explanation": "Sur une 408, 409, 429 ou 5xx, les SDK réessaient automatiquement deux fois, avec attente : une 500 donne donc trois requêtes. Ce n'est pas ton code qui rejoue ; pour tester l'erreur seule, renvoie `x-should-retry: false` (ou une 400), et pour tester le rejeu, compte les requêtes.",
+      "section": "Étage 1 : tester sans LLM, avec un faux serveur"
+    },
+    {
+      "question": "Pour évaluer Haiku 5.5 sur le tri, tu fais étiqueter tes 50 mails par Opus 5.5, puis tu compares les réponses de Haiku à ces étiquettes. Que mesure ce score ?",
+      "choices": [
+        "L'imitation d'Opus par Haiku, pas la justesse du tri : la vérité terrain doit venir d'humains du métier, et être vérifiée",
+        "La qualité réelle du tri, puisque Opus est le modèle le plus fort et sert de référence fiable dès qu'on dépasse 15 cas étiquetés",
+        "La qualité réelle du tri, à condition de répéter l'étiquetage trois fois et de garder pour chaque mail la catégorie majoritaire choisie par Opus",
+        "La qualité réelle du tri, car un jeu d'évaluation fiable s'étiquette de préférence avec un modèle"
+      ],
+      "answer": 0,
+      "explanation": "Si la vérité terrain sort d'un modèle, le score mesure à quel point l'autre modèle l'imite, erreurs comprises. Les étiquettes viennent d'humains qui connaissent le métier, et le jeu est relu par eux ; répéter l'étiquetage par Opus ne corrige pas ce biais.",
+      "section": "Étage 2 : évaluer la qualité"
+    },
+    {
+      "question": "Ton banc doit noter la catégorie prédite par le trieur (`retour`, `spam`…). Quel correcteur choisir ?",
+      "choices": [
+        "Un LLM-juge sur Opus 5.5 avec une grille détaillée, car c'est le correcteur le plus fiable dans tous les cas",
+        "Une notation humaine de chaque cas, seule à pouvoir trancher entre catégories voisines",
+        "Un LLM-juge du même modèle que le trieur, qui connaît déjà les catégories et notera de façon cohérente",
+        "Un correcteur exact, après normalisation (casse, espaces) : gratuit et sans ambiguïté"
+      ],
+      "answer": 3,
+      "explanation": "Prends le correcteur le moins cher qui mesure vraiment ce qui compte : une catégorie se compare à l'attendu, gratuitement. On ne paie pas un juge pour ce qu'une comparaison de chaînes sait faire ; le LLM-juge est réservé au texte libre, et jamais du même modèle que le système évalué.",
+      "section": "Étage 2 : évaluer la qualité"
+    },
+    {
+      "question": "Pour contrôler ton LLM-juge, tu lui soumets un résumé vide : il lui donne 4 sur 5. Que faut-il en conclure ?",
+      "choices": [
+        "Rien d'inquiétant : le juge a raison de ne pas sanctionner un résumé court, puisque la grille lui interdit de récompenser la longueur",
+        "Le juge est complaisant : retravaille la grille avant de laisser son score décider de quoi que ce soit",
+        "Le juge doit tourner sur le même modèle que le trieur évalué, pour mieux comprendre ce qu'on attend d'un résumé",
+        "Il faut remplacer la sortie structurée par un « réponds uniquement en JSON » dans le prompt, pour que le juge puisse justifier une note plus sévère"
+      ],
+      "answer": 1,
+      "explanation": "Des négatifs connus (sortie vide, « je ne sais pas », réponse à une autre question) doivent obtenir la note minimale : sinon le juge est complaisant et n'est pas calibré. « Ne pas récompenser la longueur » ne veut pas dire accepter du vide, et un juge du même modèle aggraverait le problème (auto-préférence).",
+      "section": "Étage 2 : évaluer la qualité"
+    },
+    {
+      "question": "Chez Cordée, des clients mécontents attendent dans la file des retours : leurs réclamations n'ont pas été reconnues par le trieur. Quelle métrique de la catégorie `reclamation` est trop basse ?",
+      "choices": [
+        "L'exactitude globale, le seul chiffre qui résume ce problème",
+        "La précision : parmi les mails prédits `reclamation`, trop peu en sont vraiment",
+        "Le support : il n'y a pas assez de réclamations dans le jeu pour les reconnaître",
+        "Le rappel : parmi les vraies réclamations, trop peu sont trouvées"
+      ],
+      "answer": 3,
+      "explanation": "Le rappel (bien classés `c` / attendus `c`) répond à « parmi les vraies réclamations, combien sont trouvées ? ». Une faible précision donnerait l'inverse : le conseiller réclamations perdrait son temps sur des faux positifs. L'exactitude globale ne montre pas où le trieur se trompe.",
+      "section": "Les métriques d'un classifieur"
+    },
+    {
+      "question": "Sur 28 mails, l'API renvoie une erreur 529 pour l'un d'eux, même après les rejeux du SDK. Comment ton banc doit-il le compter ?",
+      "choices": [
+        "Comme une panne, rangée dans `erreurs`, hors du dénominateur des métriques, et affichée à côté du score",
+        "Comme une mauvaise réponse du trieur (catégorie « aucune »), pour ne pas surestimer le score du modèle en production",
+        "En relançant tout le banc depuis le début, car un score auquel il manque un seul mail n'est plus comparable aux précédents",
+        "En l'ignorant silencieusement : un mail sur 28 ne change rien"
+      ],
+      "answer": 0,
+      "explanation": "Une panne d'infrastructure n'est pas une erreur du modèle : la compter comme mauvaise réponse fait baisser le score pour une raison sans rapport avec la qualité. On la sort des métriques et on l'affiche à part (« 74,1 % sur 27 mails évalués, 1 erreur d'exécution »).",
+      "section": "Une panne n'est pas une mauvaise réponse"
+    },
+    {
+      "question": "Le score de ton trieur oscille de ±5 points d'une passe à l'autre. Tu fixes le seuil bloquant de la CI à 1 point sous le score actuel. Que va-t-il se passer ?",
+      "choices": [
+        "Le seuil protège au mieux contre les régressions : plus il est proche du score actuel, plus il en attrape, sans aucun effet de bord",
+        "Le banc quittera avec le code 1, celui d'un plantage, à chaque passe sous le seuil",
+        "Une fusion sur deux environ sera bloquée par hasard : pars du score de référence moins la marge de bruit",
+        "Rien de particulier, car la CI fait d'elle-même la moyenne de plusieurs passes avant de comparer"
+      ],
+      "answer": 2,
+      "explanation": "Un score d'évaluation est une mesure bruitée : un seuil plus serré que le bruit bloque au hasard. On part du score de référence moins la marge de bruit, et on le remonte quand le jeu grandit. « Sous le seuil » a d'ailleurs son propre code (5 dans l'exercice), distinct du plantage (1).",
+      "section": "Régressions et seuil bloquant en CI"
+    },
+    {
+      "question": "Après une retouche du prompt, l'exactitude passe de 71 % à 75 % sur ton jeu de 28 mails, en une seule passe. Que peux-tu conclure ?",
+      "choices": [
+        "Le nouveau prompt est meilleur de 4 points : tu peux le livrer",
+        "Rien de solide : le bruit est d'environ ±19 points ; agrandis le jeu, répète, et compare sur les mêmes cas",
+        "Le nouveau prompt est meilleur, à condition que la hausse se retrouve aussi sur les cas ratés que tu as relus pour retoucher le prompt",
+        "L'ancien prompt était meilleur, car une hausse aussi faible trahit toujours un surapprentissage du jeu"
+      ],
+      "answer": 1,
+      "explanation": "L'incertitude vaut environ `1 / √(n × R)`, soit ±19 points pour 28 cas et une passe : 4 points ne prouvent rien. Mesurer sur les cas que tu as regardés pour retoucher le prompt serait pire : c'est le surapprentissage du jeu, d'où un jeu de test tiré au hasard que tu ne lis pas.",
+      "section": "Train, test et variance"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Apprends à construire de vrais services IA avec l'API Claude, du premier appel à la mise en production.**
 
-Pas de vidéos à regarder ni de quiz à cocher : à chaque module, tu codes un service qui fonctionne, des tests vérifient ton travail, puis un correcteur IA relit ton code et te dit quoi améliorer. À la fin, tu sais concevoir seul un agent, un serveur MCP, un pipeline multi-agents ou un service de production, en **TypeScript** ou en **Python**.
+Pas de vidéos à regarder : à chaque module, un QCM de fin de cours vérifie que tu as compris l'essentiel, puis tu codes un service qui fonctionne, des tests vérifient ton travail, et un correcteur IA relit ton code et te dit quoi améliorer. À la fin, tu sais concevoir seul un agent, un serveur MCP, un pipeline multi-agents ou un service de production, en **TypeScript** ou en **Python**.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -35,7 +35,7 @@ flowchart LR
     R --> P[Progression<br/>dans la plateforme]
 ```
 
-1. **Tu lis le cours** dans la plateforme web : schémas, extraits de code dans ton langage, pièges à éviter.
+1. **Tu lis le cours** dans la plateforme web : schémas, extraits de code dans ton langage, pièges à éviter. Un **QCM** de fin de cours, corrigé et expliqué, te dit si tu as retenu les points importants et quelles sections relire.
 2. **Tu codes l'exercice** dans `exercises/` : le point de départ fournit tout ce qui n'est pas de l'IA, tu te concentres sur l'essentiel.
 3. **Tu lances les tests**, gratuitement : ton programme parle à un faux serveur qui imite l'API Claude. Les tests vérifient ce que ton code **envoie** (le bon modèle, l'historique complet, les résultats d'outils dans un seul message…) et ce qu'il **produit**.
 4. **Le correcteur IA relit ton code** et te rend une note sur 20, tes points forts et ce qu'il faut retravailler, sans te donner la solution.
