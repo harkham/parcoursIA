@@ -6,13 +6,13 @@ _Mise à jour du 2 novembre 2026. Ce document détaille les engagements de la ch
 
 | Mode | Délai | Frais |
 |---|---|---|
-| Colis Alpins, standard (France métropolitaine) | 2 à 4 jours ouvrés | 4,90 €, offerts dès 100 € d'achat |
-| Rapide Sommet, express 24 h (France métropolitaine) | 1 jour ouvré si commande avant 13 h | 12,90 € |
-| Relais Cimes, point relais | 3 à 5 jours ouvrés | 3,90 € |
-| TransSavoie Fret, colis volumineux (tentes, crash pads) | 3 à 6 jours ouvrés | offerts |
-| Colis Alpins, international : Belgique, Luxembourg | 4 à 6 jours ouvrés | 14,90 € |
-| Colis Alpins, international : Italie, Espagne, Allemagne | 4 à 7 jours ouvrés | 14,90 € |
-| Suisse | 4 à 6 jours ouvrés | 19,90 € ; droits de douane et TVA suisse à la charge du client, payés à la livraison |
+| Colis Alpins, standard (France métropolitaine) | 2 à 4 jours ouvrés | 4,90 € + 0,50 € par kilo, offerts dès 80 € d'achat (après remises) |
+| Rapide Sommet, express 24 h (France métropolitaine) | 1 jour ouvré si commande avant 13 h | 12,90 € quel que soit le poids, jusqu'à 10 kg |
+| Relais Cimes, point relais | 3 à 5 jours ouvrés | 3,90 € quel que soit le poids, jusqu'à 20 kg |
+| TransSavoie Fret, colis volumineux (tentes, crash pads) | 3 à 6 jours ouvrés | 29 € en France métropolitaine, offerts dès 80 € d'achat (après remises) ; sur devis ailleurs |
+| Colis Alpins, international : Belgique, Luxembourg | 4 à 6 jours ouvrés | 9,90 € + 0,90 € par kilo |
+| Colis Alpins, international : Italie, Espagne | 4 à 7 jours ouvrés | 12,90 € + 1,10 € par kilo |
+| Suisse | 4 à 6 jours ouvrés | 14,90 € + 1,20 € par kilo ; droits de douane et TVA suisse à la charge du client, payés à la livraison |
 | Retrait en boutique (Annecy ou Chamonix) | dès le lendemain | gratuit |
 
 - Les articles en stock sont expédiés sous 24 heures ouvrées depuis notre entrepôt d'Annecy (site de Seynod) ; une commande passée avant 13 h un jour ouvré part le jour même, sauf en période de forte affluence (fin novembre et décembre : compter un jour de plus). Les délais du tableau courent à partir de l'expédition.

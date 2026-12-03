@@ -4,7 +4,7 @@ Mise à jour : 1er novembre 2026.
 
 ## Livraison
 
-- Livraison en France métropolitaine : 5,90 €, offerte dès 80 € d'achat.
+- Livraison en France métropolitaine : 4,90 € plus 0,50 € par kilo, offerte dès 80 € d'achat (après remises).
 - Délai : 2 à 4 jours ouvrés après l'expédition depuis l'entrepôt de Seynod.
 - Retrait gratuit en boutique (Annecy ou Chamonix) : le produit doit être en stock dans la boutique choisie, sinon compter 2 jours ouvrés de transfert depuis l'entrepôt.
 
