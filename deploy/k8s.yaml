@@ -1,0 +1,131 @@
+# Les cours du Parcours IA dans le cluster k3s de nipoji : https://parcours.fabienjegu.fr/
+# Privé : derrière le login du lobby (middleware auth-lobby), ouvrable temporairement depuis /espace.
+# Vit dans l'espace de noms « site » pour réutiliser ses middlewares Traefik (login, en-têtes de sécurité,
+# redirection HTTP vers HTTPS). Le certificat (parcours-tls) est demandé à Let's Encrypt par cert-manager.
+# deploy/deploy.sh (depuis le Mac) et deploy/serveur.sh (lancé par Hive) remplacent IMAGE_TAG par la version construite.
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcours
+  namespace: site
+spec:
+  selector:
+    app: parcours
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcours
+  namespace: site
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: parcours
+  template:
+    metadata:
+      labels:
+        app: parcours
+    spec:
+      containers:
+        - name: nginx
+          image: localhost:5000/parcours:IMAGE_TAG
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          # À l'arrêt, continuer à répondre quelques secondes : Traefik met un instant à apprendre que
+          # ce conteneur s'en va, et sans cette attente les requêtes en route recevraient une erreur 502.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+# L'espace de noms interdit tout trafic par défaut : seul Traefik, dans kube-system, peut joindre les cours.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: parcours
+  namespace: site
+spec:
+  podSelector:
+    matchLabels:
+      app: parcours
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - port: 8080
+          protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: parcours
+  namespace: site
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.middlewares: site-auth-lobby@kubernetescrd,site-security-headers@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [parcours.fabienjegu.fr]
+      secretName: parcours-tls
+  rules:
+    - host: parcours.fabienjegu.fr
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: parcours
+                port:
+                  number: 80
+---
+# HTTP : renvoyé vers le HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: parcours-http
+  namespace: site
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: site-redirect-https@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: parcours.fabienjegu.fr
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: parcours
+                port:
+                  number: 80
