@@ -53,7 +53,8 @@ Tout a été testé contre le faux serveur, pas contre la vraie API (sauf le cor
 ## Petites incohérences connues (données fictives)
 
 - [ ] **Geste commercial** : le module 06 a ses propres plafonds techniques (50 € par geste, 80 € par an) ; partout ailleurs, la politique est de 30 € par client et par an. Harmoniser demanderait de retoucher les tests du 06.
-- [ ] **Livraison en Suisse** : 14,90 € dans le manuel du module 08, 19,90 € dans les projets P1 et P3.
+- [x] **Frais de port harmonisés** (3 décembre 2026) : la grille du manuel du module 08 (forfait + prix au kilo par zone, livraison offerte dès 80 €) fait foi. P1, P3, la ressource du module 13, le rapport S47 du P4 et l'exemple « boucle-outils » du module 05 (la Suisse est desservie ; le pays non desservi devient le Royaume-Uni) la suivent désormais.
+- [ ] **Délais et heures limites de livraison** : encore divergents (express avant 12 h dans le manuel du 08, avant 13 h dans P1/P3 ; délai Italie/Espagne 5 à 7 jours contre 4 à 7 ; garde du colis pour adresse incomplète 5 jours ouvrés contre 7 jours).
 
 ## Idées pour la suite (optionnel)
 

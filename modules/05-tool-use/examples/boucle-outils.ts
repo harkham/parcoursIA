@@ -18,6 +18,7 @@ const TARIFS: Record<string, { base_eur: number; per_kg_eur: number; delay: stri
   Luxembourg: { base_eur: 9.9, per_kg_eur: 0.9, delay: "4 à 6 jours ouvrés" },
   Espagne: { base_eur: 12.9, per_kg_eur: 1.1, delay: "5 à 7 jours ouvrés" },
   Italie: { base_eur: 12.9, per_kg_eur: 1.1, delay: "5 à 7 jours ouvrés" },
+  Suisse: { base_eur: 14.9, per_kg_eur: 1.2, delay: "4 à 6 jours ouvrés, plus le dédouanement" },
 };
 
 const TOOLS: Anthropic.Tool[] = [
@@ -85,7 +86,7 @@ const client = new Anthropic();
 const messages: Anthropic.MessageParam[] = [
   {
     role: "user",
-    content: "J'habite à Bruxelles : combien me coûteraient deux cordes CRD-DYN-98-60, livraison comprise ? Et si je me faisais livrer chez ma sœur à Genève ?",
+    content: "J'habite à Bruxelles : combien me coûteraient deux cordes CRD-DYN-98-60, livraison comprise ? Et si je me faisais livrer chez ma sœur à Londres ?",
   },
 ];
 

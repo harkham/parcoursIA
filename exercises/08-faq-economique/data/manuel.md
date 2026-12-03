@@ -62,7 +62,7 @@ Le prix dépend de la zone et du poids total du colis :
 | Suisse | 14,90 € | 1,20 € |
 | Espagne, Italie | 12,90 € | 1,10 € |
 
-- Livraison offerte en France métropolitaine à partir de 80 € d'achat (après remises), hors express.
+- Livraison offerte en France métropolitaine à partir de 80 € d'achat (après remises), en standard (Colis Alpins) comme en colis volumineux (TransSavoie Fret, § 3.3) ; jamais en express ni en point relais.
 - Express Rapide Sommet : 12,90 € quel que soit le poids, jusqu'à 10 kg ; non disponible au-delà.
 - Point relais Relais Cimes : 3,90 € quel que soit le poids, jusqu'à 20 kg.
 
